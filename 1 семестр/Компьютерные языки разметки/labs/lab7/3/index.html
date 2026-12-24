@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 3</title>
+     <style>
+        *{
+    padding: 0;
+    margin: 0;
+}
+.pictures{
+    text-align: center;
+    margin-top:30px;
+    perspective: 300px;
+    margin-left:40px;
+    margin-right:40px;
+    perspective-origin: center;
+}
+.pictures img{
+    padding:50px;
+}
+.picture-1{
+    transform:rotateX(20deg);
+}
+.picture-2{
+    transform: rotateY(15deg);
+}
+.picture-3{
+    transform:rotateX(-40deg)
+}
+.picture-4{
+    transform: rotateY(-15deg);
+}
+
+h1 {
+    text-align: center;
+    animation: h1 4s linear infinite;
+}
+
+@keyframes h1 {
+    0% {
+        opacity: 0;
+}
+   50% {
+        opacity: 0.8;
+}
+   100% {
+        opacity: 0;
+}
+    }
+     </style>
+</head>
+<body>
+    <h1>Задание 4</h1>
+    <div class="pictures">
+        <img class="picture-1" src="../zvezdy-v-kosmose.jpg" alt="">
+        <img class="picture-2" src="../глубокий космос.jpg" alt="">
+        <img class="picture-3" src="../звёзды3.jpeg" alt="">
+        <img class="picture-4" src="../звёзды4.jpeg" alt="">
+    </div>
+</body>
+</html>

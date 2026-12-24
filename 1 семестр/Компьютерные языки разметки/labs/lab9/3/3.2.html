@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Задание 3</title>
+        <style>
+            .grid {
+                display: grid;
+                grid-gap: 10px;
+                width: 100vw;
+                height: 50vw;
+                grid-template-areas:
+                    "header header header"
+                    "nav article aside"
+                    "footer footer footer";
+            }
+            header {
+                grid-area: header;
+                background-color: wheat;
+            }
+            nav {
+                grid-area: nav;
+                background-color: wheat;
+            }
+            a {
+                text-decoration: none;
+            }
+            article {
+                grid-area: article;
+                background-color: wheat;
+            }
+            aside {
+                grid-area: aside;
+                background-color: wheat;
+            }
+            footer {
+                grid-area: footer;
+                background-color: wheat;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="grid">
+            <nav>
+                <a href="../1/1.html">HTML5</a>
+                <a href="../1/1_2.html">CSS3</a>
+                <a href="../3/3.1.html">Вёрстка</a>
+            </nav>
+            <header>Grid-Вёрстка</header>
+            <article>Система Skeleton — адаптивная система модульной верстки
+                веб-страниц. Система позволяет сверстать сетчатый макет струк-
+                турировав контент страницы в несколько колонок на планшетных
+                устройствах, ноутбуках и компьютерах. На смартфоне содержимое
+                страницы преобразуется в одноколоночный.</article>
+            <aside>Grid-верстка — это разбиение макета на области. Сетка (grid)
+                представляет собой совокупность пересекающихся горизонталь-
+                ных и вертикальных линий</aside>
+            <footer>Мирон Никита Витальевич 1-6</footer>
+        </div>
+    </body>
+</html>

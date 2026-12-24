@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <svg width="650" height="200">
+        <defs>
+        <path  id="line" d="M50,200 Q175,75 600,200" 
+        style="stroke:rgb(6, 6, 122); stroke-width:3; fill:none;"/>
+        </defs>
+        <use xlink:href="#line"/>
+
+        <text x="225">
+            <textPath xlink:href="#line" fill="red" font-size="36px">
+               Nikita      
+            </textPath> 
+        </text> 
+    </svg>
+
+    <svg width="900" height="450">
+        <circle r="70" fill="blue" cx="150" cy="250"></circle>
+        <rect x="250" y="190" width="200" height="120" fill="red"></rect>
+        <ellipse fill="green" cx="600" cy="250" rx="120" ry="60"></ellipse>
+        <polygon fill="yellow" points="730,300 820,170 900,300"></polygon>
+        <polyline stroke-width="4px" stroke="purple" fill="none" points="80,330 490,330 350,390 870,390"></polyline>
+    </svg>
+</body>
+</html>

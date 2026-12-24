@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 4</title>
+    <style>
+       img {
+    height: 100px;
+    width: 150px;
+    margin-top: 50px;
+    zoom:150%;
+}
+.images{
+    margin-left:200px;
+    margin-top: 40px;
+}
+.image-1{
+  animation: first 5s;  
+}
+.image-2{
+    animation: second 5s;
+}
+.image-3{
+    animation: third 5s;  
+  }
+.image-4{
+      animation: fourth 5s;
+}
+@keyframes first{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: 100px;
+    }
+    50%{
+        margin-left: 2px;
+    }
+    100%{
+        margin-left: 2px;
+    }
+}
+@keyframes second{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: -130px;
+    }
+    50%{
+        margin-left: -140px;
+    }
+    100%{
+        margin-left: 2px;
+        filter: blur(10px);
+    }
+}
+@keyframes third{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: -130px;
+    }
+    50%{
+        margin-left: -140px;
+    }
+    100%{
+        margin-left: 2px;
+        filter: grayscale(1);
+    }
+}
+@keyframes fourth{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: -130px;
+    }
+    50%{
+        margin-left: -140px;
+    }
+    100%{
+        margin-left: 2px;
+        filter: invert(1);
+    }
+}
+
+h1 {
+        text-align: center;
+        animation: h1 4s linear infinite;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Задание 4</h1>
+    <div class="images">
+        <img class="image-1" src="../zvezdy-v-kosmose.jpg" >
+        <img class="image-2" src="../глубокий космос.jpg" >
+        <img class="image-3" src="../звёзды3.jpeg" >
+        <img class="image-4" src="../звёзды4.jpeg" >
+    </div>
+</body>
+</html>

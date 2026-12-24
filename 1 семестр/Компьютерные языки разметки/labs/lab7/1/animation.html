@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>zadanie1</title>
+    <style>
+        .first:hover{
+            transform:scale(0.5);
+        }
+
+        .second:hover{
+            transform:rotate(45deg);
+        }
+
+        .third:hover{
+            transform:translate(50px);
+        }
+
+        div{
+            text-align: center;
+        }
+
+        .fourth:hover{
+            transform:skew(-20deg);
+        }
+
+        h1 {
+            text-align: center;
+            animation: h1 4s linear infinite;
+        }
+
+        @keyframes h1 {
+        0% {
+            opacity: 0;
+        }
+        50% {
+            opacity: 0.8;
+        }
+        100% {
+            opacity: 0;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Задание 1</h1>
+        <img class="first" src="../zvezdy-v-kosmose.jpg" alt="Медведь">
+        <img class="second" src="../глубокий космос.jpg" alt="Овца">
+        <img class="third" src="../звёзды3.jpeg" alt="Птица">
+        <img class="fourth" src="../звёзды4.jpeg" alt="Птица">
+    </div>   
+</body>
+</html>

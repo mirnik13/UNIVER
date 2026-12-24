@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="1.css"?>
+<!DOCTYPE body [
+<!ELEMENT body (product+)>
+<!ELEMENT product (name, type, model, cost)>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT type (#PCDATA)>
+<!ELEMENT model (#PCDATA)>
+<!ELEMENT cost (#PCDATA)>
+<!ENTITY xiaomi "xiaomi">
+<!ENTITY telephone "telephone">
+<!ENTITY mi5s "mi5s">
+<!ENTITY cost1 "200$">
+<!ENTITY apple "apple">
+<!ENTITY iphone15 "iphone15">
+<!ENTITY cost2 "1000$">
+<!ENTITY samsung "samsung">
+<!ENTITY a85 "a85">
+<!ENTITY cost3 "300$">
+<!ENTITY huawei "huawei">
+<!ENTITY honor7a "honor7a">
+<!ENTITY cost4 "250$">
+<!ENTITY oneplus "oneplus">
+<!ENTITY cost5 "450$">
+]>
+<body>
+    <product>
+        <name>&xiaomi;</name>
+        <type>&telephone;</type>
+        <model>&mi5s;</model>
+        <cost>&cost1;</cost>
+    </product>
+    <product>
+        <name>&apple;</name>
+        <type>&telephone;</type>
+        <model>&iphone15;</model>
+        <cost>&cost2;</cost>
+    </product>
+    <product>
+        <name>&samsung;</name>
+        <type>&telephone;</type>
+        <model>&a85;</model>
+        <cost>&cost3;</cost>
+    </product>
+    <product>
+        <name>&huawei;</name>
+        <type>&telephone;</type>
+        <model>&honor7a;</model>
+        <cost>&cost4;</cost>
+    </product>
+    <product>
+        <name>&oneplus;</name>
+        <type>&telephone;</type>
+        <model>5pro;</model>
+        <cost>&cost5;</cost>
+    </product>
+</body>

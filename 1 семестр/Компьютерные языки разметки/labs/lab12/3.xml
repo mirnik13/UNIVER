@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="1.css"?>
+<body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="3.2.xsd">
+ <product>
+        <name>xiaomi</name>
+        <type>telephone</type>
+        <model>mi5s</model>
+        <cost>200$</cost>
+    </product>
+    <product>
+        <name>apple</name>
+        <type>telephone</type>
+        <model>iphone15</model>
+        <cost>1000$</cost>
+    </product>
+    <product>
+        <name>samsung</name>
+        <type>telephone</type>
+        <model>a85</model>
+        <cost>300$</cost>
+    </product>
+    <product>
+        <name>huawei</name>
+        <type>telephone</type>
+        <model>honor7a</model>
+        <cost>250$</cost>
+    </product>
+    <product>
+        <name>oneplus</name>
+        <type>telephone</type>
+        <model>5pro</model>
+        <cost>450$</cost>
+    </product>
+</body>

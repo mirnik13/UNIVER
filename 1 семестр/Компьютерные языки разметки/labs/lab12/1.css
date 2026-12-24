@@ -1,0 +1,37 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+product {
+    background-color: #3498db;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px;
+    padding: 20px;
+    width: 400px;
+    text-align: center;
+}
+
+name, model, type, cost{
+    display: block;
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+name {
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+population {
+    font-size: 20px;
+    background-color: #e74c3c;
+    color: #fff;
+    padding: 8px;
+    border-radius: 5px;
+}

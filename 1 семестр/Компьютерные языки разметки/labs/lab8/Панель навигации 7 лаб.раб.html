@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Навигация лаб.раб. №7</title>
+        <style>
+            ul li { 
+                display: inline;
+                float: left;
+                zoom: 200%;
+            }
+            ul a {
+                display: inline-block;
+                border: 1px solid black;
+                padding: 5px 15px 5px 15px;
+                background-color: yellow;
+                text-decoration: none;
+                color: blue;
+            }
+            .first:hover{
+            transform:scale(0.5);
+        }
+
+        .second:hover{
+            transform:rotate(45deg);
+        }
+
+        .third:hover{
+            transform:translate(50px);
+        }
+
+        div{
+            text-align: center;
+        }
+
+        .fourth:hover{
+            transform:skew(-20deg);
+        }
+      
+        *{
+    margin: 0;
+    padding: 0;
+}
+.buttons{
+    text-align: center;
+    margin-top: 100px;
+}
+.button-1:hover {
+    background-color: #070506;
+    padding:10px;
+    margin-right: 30px;
+    width:150px;
+    height: auto;
+    color:white;
+
+  }
+.button-2:hover{
+    background-color: rgb(248, 246, 242);
+    padding:10px;
+    margin-right: 30px;
+    width:150px;
+    height: auto;
+    border:8px solid rgb(255, 102, 0);
+    outline:6px solid yellow;
+}
+.button-3:hover{
+    background-color: rgb(248, 246, 242);
+    padding:10px;
+    margin-right: 30px;
+    width:150px;
+    height: auto;
+    border-top:7px solid green;
+    border-bottom: 7px solid green;
+    border-right:0px;
+    border-left:0px;
+}
+.button-4:hover{
+    background-color: rgb(248, 246, 242);
+    padding:10px;
+    margin-right: 30px;
+    width:150px;
+    height: 40px;
+    border-top:0px;
+    border-bottom:0px;
+    border-right:7px solid blue;
+    border-left:7px solid blue;
+}
+.button-5:hover{
+    background-color: rgb(248, 246, 242);
+    padding:10px;
+    margin-right: 30px;
+    width:150px;
+    height: 40px;
+    background-image:radial-gradient( yellow 10%,orange 15%,rgb(247, 13, 196) 40%, rgb(156, 17, 243) 10%, rgb(27, 229, 236) 70%);
+}
+
+.pictures{
+    text-align: center;
+    margin-top:30px;
+    perspective: 1200px;
+    margin-left:40px;
+    margin-right:40px;
+    perspective-origin: center;
+}
+.pictures img{
+    padding:50px;
+}
+.picture-1{
+    transform: rotateX(40deg); 
+}
+.picture-2{
+    transform: rotateY(40deg);
+}
+.picture-3{
+    transform:rotateX(-40deg)
+}
+.picture-4{
+    transform: rotateY(-40deg);
+}
+img {
+    height: 100px;
+    width: 150px;
+    margin-top: 50px;
+    zoom:150%;
+}
+.images{
+    margin-left:200px;
+    margin-top: 40px;
+}
+.image-1{
+  animation: first 5s infinite;  
+}
+.image-2{
+    animation: second 5s infinite;
+}
+.image-3{
+    animation: third 5s infinite;  
+  }
+.image-4{
+      animation: fourth 5s infinite;
+}
+
+@keyframes first{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: 100px;
+    }
+    50%{
+        margin-left: 2px;
+    }
+    100%{
+        margin-left: 2px;
+    }
+}
+@keyframes second{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: -130px;
+    }
+    50%{
+        margin-left: -140px;
+    }
+    100%{
+        margin-left: 2px;
+        filter: blur(10px);
+    }
+}
+@keyframes third{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: -130px;
+    }
+    50%{
+        margin-left: -140px;
+    }
+    100%{
+        margin-left: 2px;
+        filter: grayscale(1);
+    }
+}
+@keyframes fourth{
+    0%{
+        transform: perspective(100px) rotateY(50deg);
+        margin-left: -130px;
+    }
+    50%{
+        margin-left: -140px;
+    }
+    100%{
+        margin-left: 2px;
+        filter: invert(1);
+    }
+}
+.painting {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        .paint {
+            width: 100px;
+            height: 100px;
+            border: 5px solid #ff0000; 
+            margin: 10px;
+            opacity: 0;
+            animation: imageAnimation 5s linear infinite;
+            background-size: cover;
+        }
+
+
+
+        @keyframes imgCont{
+    0%{
+        background-image: url(../lab7/zvezdy-v-kosmose.jpg) ;
+    }
+    25%{
+        background-image: url(../lab7/глубокий\ космос.jpg) ;
+    }
+    50%{
+        background-image: url(../lab7/звёзды3.jpeg) ;
+    }
+    75%{
+        background-image: url(../lab7/звёзды4.jpeg);
+    }
+    100%{
+        background-image: url(../lab7/звёзды5.jpg) ;
+    }
+}
+#imgCont{
+    width: 450px;
+    height: 270px;
+    animation: imgCont 5s linear infinite ;
+}
+        .image-container {
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+
+        .image {
+            width: 100px;
+            height: 100px;
+            background-image: url("../lab7/звёзды6.jpg"); 
+            background-size: cover;
+            position: absolute;
+            animation-duration: 5s;
+            animation-iteration-count: infinite;
+            margin:auto;
+            padding: auto;
+        }
+
+        /* 4.1: Перемещение по горизонтали */
+        @keyframes pervoe {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(10000px);
+            }
+        }
+
+        /*  4.2: Перемещение с изменением формы */
+        @keyframes vtoroe {
+            0% {
+                transform: scale(1);
+                right: 0;
+            }
+            50% {
+                border-radius: 30px ;
+                right: 100px;
+            }
+            100% {
+                border-radius: 50px;
+                right: 200px;
+            }
+        }
+
+        /* Появление и скрытие слева и справа */
+        @keyframes tretie {
+            0% {
+                left: -300px;
+                opacity: 1;
+            }
+            100% {
+                left: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Перемещение вниз */
+        @keyframes chetire {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(200px);
+            }
+        }
+
+        /*  Перемещение по траектории квадрата */
+        @keyframes piatoe {
+            0% {
+                left: 0;
+                top: 0;
+            }
+            25% {
+                left: 100px;
+                top: 0px;
+            }
+            50% {
+                left: 100px;
+                top: 100px;
+            }
+            75% {
+                left: 0;
+                top: 100px;
+            }
+            100% {
+                left: 0;
+                top: 0;
+            }
+        }
+
+        .image1 {
+            animation-name: pervoe;
+        }
+
+        .image2 {
+            animation-name: vtoroe;
+        }
+
+        .image3 {
+            animation-name: tretie;
+        }
+
+        .image4 {
+            animation-name: chetire;
+        }
+
+        .image5 {
+            animation-name: piatoe;
+        }
+      .block {
+        width: 300px;
+        height: 300px;
+        background-color: #ffc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        margin: 0 auto;
+        margin-top: 100px;
+      }
+
+      .block:hover {
+        color: #18f7b8;
+        background-color: #ffc;
+        transition: color 5s linear, background-color 5s linear;
+      }
+      h1 {
+        text-align: center;
+        /*animation: h1 4s linear infinite;*/
+        }
+
+       /* @keyframes h1 {
+        0% {
+            opacity: 0;
+        }
+        50% {
+            opacity: 0.8;
+        }
+        100% {
+        opacity: 0;
+        }
+    }*/
+
+        </style>
+    </head>
+    <body>
+        <ul>
+            <li><a href="#part">Задание 1</a></li>
+            <li><a href="#part2">Задание 2</a></li>
+            <li><a href="#part3">Задание 3</a></li>
+            <li><a href="#part4">Задание 4</a></li>
+            <li><a href="#part5">Задание 5</a></li>
+            <li><a href="#part6">Задание 6</a></li>
+            <li><a href="#part7">Задание 7</a></li>
+        </ul>
+        <div >
+            <h1><a name="part">Задание 1</a></h1>
+            <img class="first" src="../lab7/звёзды7.jpg" alt="звёзды7">
+            <img class="second" src="../lab7/звёзды8.jpg" alt="звёзды8">
+            <img class="third" src="../lab7/zvezdy-v-kosmose.jpg" alt="zvezdy-v-kosmose">
+            <img class="fourth" src="../lab7/глубокий космос.jpg" alt="глубокий космос">
+        </div>   
+        <h1 id="part2">Задание 2</h1>
+        <div class="buttons">
+        <button class="button-1">Button 1</button>
+        <button class="button-2">Button 2</button>
+        <button class="button-3">Button 3</button>
+        <button class="button-4">Button 4</button>
+        <button class="button-5">Button 5</button>
+        </div>
+        <h1 id="part3">Задание 3</h1>
+        <div class="pictures">
+            <img class="picture-1" src="../lab7/звёзды3.jpeg" alt="звёзды3">
+            <img class="picture-2" src="../lab7/звёзды4.jpeg" alt="звёзды4">
+            <img class="picture-3" src="../lab7/звёзды5.jpg" alt="звёзды5">
+            <img class="picture-4" src="../lab7/звёзды6.jpg" alt="звёзды6">
+        </div>
+        <h1 id="part4">Задание 4</h1>
+        <div class="images">
+            <img class="image-1" src="../lab7/звёзды7.jpg" alt="звёзды7">
+            <img class="image-2" src="../lab7/звёзды8.jpg" alt="звёзды8">
+            <img class="image-3" src="../lab7/zvezdy-v-kosmose.jpg" alt="zvezdy-v-kosmose">
+            <img class="image-4" src="../lab7/глубокий космос.jpg" alt="глубокий космос">
+        </div>
+        <h1 id="part5">Задание 5</h1>
+        <div id="imgCont">
+        
+        </div>
+        <h1 id="part6">Задание 6</h1>
+        <div class="image-container">
+            <div class="image image1"></div>
+            <div class="image image2"></div>
+            <div class="image image3"></div>
+            <div class="image image4"></div>
+            <div class="image image5"></div>
+        </div>
+        <h1 id="part7">Задание 7</h1>
+        <div class="block">
+          <p>
+            Last Christmas, I gave you my heart
+            But the very next day, you gave it away
+            This year, to save me from tears
+            I'll give it to someone special
+            Last Christmas, I gave you my heart
+            But the very next day, you gave it away (You gave it away)
+            This year, to save me from tears
+            I'll give it to someone special (Special)
+            
+            [Verse 1]
+            Once bitten and twice shy
+            I keep my distance, but you still catch my eye
+            Tell me, baby, do you recognise me?
+            Well, it's been a year, it doesn't surprise me
+            "Happy Christmas," I wrapped it up and sent it
+            With a note saying, "I love you," I meant it
+            Now I know what a fool I've been
+            But if you kissed me now, I know you'd fool me again
+            You might also like
+            Did you know that there’s a tunnel under Ocean Blvd
+            Lana Del Rey
+            All I Want for Christmas Is You
+            Mariah Carey
+            Nobody Gets Me
+            SZA
+            [Chorus]
+            Last Christmas, I gave you my heart
+            But the very next day, you gave it away (You gave it away)
+            This year, to save me from tears
+            I'll give it to someone special (Special)
+            Last Christmas, I gave you my heart
+            But the very next day, you gave it away
+            This year, to save me from tears
+            I'll give it to someone special (Special, oh)
+            Oh, oh, baby
+            
+            [Verse 2]
+            A crowded room, friends with tired eyes
+            I'm hiding from you and your soul of ice
+            My God, I thought you were someone to rely on
+            Me? I guess I was a shoulder to cry on
+            A face of a lover with a fire in his heart
+            A man undercover, but you tore me apart
+            Ooh-ooh
+            Now I've found a real love, you'll never fool me again
+            
+            [Chorus]
+            Last Christmas, I gave you my heart
+            But the very next day, you gave it away (You gave it away)
+            This year, to save me from tears
+            I'll give it to someone special (Special)
+            Last Christmas, I gave you my heart
+            But the very next day, you gave it away (You gave me away)
+            This year, to save me from tears
+            I'll give it to someone special (Special)
+            [Verse 3]
+            A face on a lover with a fire in his heart (I gave you my heart)
+            A man undercover, but you tore him apart
+            Maybe next year
+            I'll give it to someone, I'll give it to someone special
+            
+            [Bridge]
+            Special
+            Someone
+            Someone
+            I'll give it to someone, I'll give it to someone special
+            Who give me something in return
+            (I'll give it to someone, I'll give it to someone)
+            Hold my heart and watch it burn
+            I'll give it to someone, I'll give it to someone special
+            I thought you were here to stay
+            How could you love me for a day?
+            I thought you were someone special
+            I gave you my heart
+            I'll give it to someone, I'll give it to someone
+            
+            [Chorus]
+            Last Christmas, I gave you my heart
+            You gave it away
+            I'll give it to someone, I'll give it to someone
+            [Outro]
+            La-la
+            La-la-la-la-la
+            La-la
+            La-la-la-la-la
+            La-la-la-la-la-la-la
+            La-la-la-la-la-la-la-la
+            La-la-la
+            La-la-la-la-la
+            La-la-la-la-la
+            La-la-la-la-la-la-la
+            La-la-la-la-la-la-la-la
+          </p>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 5</title>
+    <style>
+       @keyframes imageContainer{
+    0%{
+        background-image: url(../zvezdy-v-kosmose.jpg) ;
+    }
+    25%{
+        background-image: url(../звёзды3.jpeg) ;
+    }
+    50%{
+        background-image: url(../звёзды4.jpeg) ;
+    }
+    75%{
+        background-image: url(../звёзды5.jpg);
+    }
+    100%{
+        background-image: url(../звёзды6.jpg) ;
+    }
+}
+#imageContainer{
+    width: 450px;
+    height: 270px;
+    animation: imageContainer 5s linear infinite ;
+    
+}
+    </style>
+</head>
+<body>
+    <div id="imageContainer">
+    </div>
+</body>
+</html>

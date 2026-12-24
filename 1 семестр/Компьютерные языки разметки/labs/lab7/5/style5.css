@@ -1,0 +1,69 @@
+body {
+    display: relative;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+
+.pictures {
+    width: 100px;
+    height: 100px;
+    border: 5px solid #ff0000; /* Цвет границы - красный (#ff0000) */
+    margin: 10px;
+    opacity: 0;
+    animation: imageAnimation 5s linear infinite;
+    display: absolute;
+}
+
+@keyframes imageAnimation {
+    0% {
+        opacity: 1;
+    }
+    20% {
+        opacity: 0;
+    }
+    25% {
+        opacity: 0;
+    }
+    45% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 0;
+    }
+    75% {
+        opacity: 0;
+    }
+    95% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+#image1 {
+    animation-delay: 0s;
+}
+
+#image2 {
+    animation-delay: 1s;
+}
+
+#image3 {
+    animation-delay: 2s;
+}
+
+#image4 {
+    animation-delay: 3s;
+}
+
+#image5 {
+    animation-delay: 4s;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Модульная верстка с Skeleton</title>
+    <link rel="stylesheet" href="skeleton.css">
+    <link rel="stylesheet" href="normalize.css">
+    <style>
+                .box{
+                border: 2px solid black;
+                }
+
+                nav li{
+                    margin: 10px;
+                }
+                img{
+                    width: 100px;
+                    height: 100px;
+                }     
+                           
+    </style>
+</head>
+<body>
+    <div class="row">
+        <div class="two columns">
+            <img src="../i.png" alt="Логотип факультета">
+        </div>
+        <div class="box ten columns">
+            <nav>
+                <li><a href="../1/1.html">HTML5</a></li>
+                <li><a href="../1_2.html">CSS3</a></li>
+                <li><a href="../3/3.1.html">Вёрстка</a></li>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="three columns">
+            <h2>Понятие модульной сетки</h2>
+        </div>
+        <div class="three columns">
+            <h2>Элементы сетки</h2>
+        </div>
+        <div class="three columns">
+            <h2>Система модульной верстки Skeleton</h2>
+        </div>
+        <div class="three columns">
+            <h2>Использование Grid-верстки</h2>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="box three columns">
+            <p>Модульные сетка определяет двумерную разметку колонок и
+                строк, в которые можно поместить в элементы. Страница по ши-
+                рине делится на определенное количество столбцов модульной
+                сетки, которые группируются для создания колонок контейнера.
+                Некоторые элементы заполняют только одну ячейку сетки, а дру-
+                гие способны расширяться и размещаться в соседних колонках и
+                строках.</p>
+        </div>
+        <div class="box three columns">
+            <p>Система модульной верстки основана на создании следующих
+                элементов:
+                1. Контейнера. Контейнер содержит одну или несколько
+                строк.
+                2. Строки. Это также элемент, помещенный в контейнер.
+                3. Колонки. Колонки определяются элементами  в строке.</p>
+        </div>
+        <div class="box three columns">
+            <p>Система Skeleton — адаптивная система модульной верстки
+                веб-страниц. Система позволяет сверстать сетчатый макет струк-
+                турировав контент страницы в несколько колонок на планшетных
+                устройствах, ноутбуках и компьютерах. На смартфоне содержимое
+                страницы преобразуется в одноколоночный.</p>
+        </div>
+        <div class="box three columns">
+            <p>Гриды подойдут и для верстки основных областей страницы, и небольших элементов пользовательского интерфейса.</p>
+        </div>
+    </div>
+</body>
+</html>
