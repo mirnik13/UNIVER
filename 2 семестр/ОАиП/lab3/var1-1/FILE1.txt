@@ -1,0 +1,4 @@
+karma pam
+baris
+fsfds fdsfsd
+puma
