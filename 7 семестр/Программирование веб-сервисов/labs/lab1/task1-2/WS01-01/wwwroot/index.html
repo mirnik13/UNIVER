@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WS01-01 Sticky Session </title>
+    <style>
+        body { font-family: sans-serif; margin: 30px; background: #f8f9fa; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); max-width: 720px; margin-bottom: 20px; }
+        button { padding: 8px 14px; margin: 4px; cursor: pointer; }
+        input { padding: 8px; margin: 4px; }
+        pre { background: #212529; color: #f8f9fa; padding: 12px; border-radius: 4px; overflow-x: auto; }
+        .note { background: #e7f1ff; padding: 10px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+        code { background: #eee; padding: 2px 4px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>WS01-01 — Sticky Session</h2>
+
+        <div>Нода ответа:</div>
+        <div>Cookie GATEWAY_STICKY: <span id="stickyCookie">—</span></div>
+        <div>Cookie сессии сервера .WS01.Session: <span id="sessionCookie">—</span></div>
+        <hr/>
+        <div>
+            <button onclick="getStack()">GET /stack</button>
+        </div>
+        <hr/>
+        <div>
+            <input type="number" id="postVal" placeholder="RESULT value" value="10">
+            <button onclick="postResult()">POST /stack</button>
+        </div>
+        <hr/>
+        <div>
+            <input type="number" id="putVal" placeholder="ADD value" value="5">
+            <button onclick="putStack()">PUT /stack?ADD=x</button>
+        </div>
+        <hr/>
+        <div>
+            <button onclick="deleteStack()">DELETE /stack</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Ответ сервера:</h3>
+        <pre id="output">{}</pre>
+    </div>
+
+    <script>
+        function cookieValue(name) {
+            const parts = document.cookie.split(';').map(s => s.trim());
+            const hit = parts.find(s => s.startsWith(name + '='));
+            return hit ? decodeURIComponent(hit.substring(name.length + 1)) : '(нет — обновите страницу после первого ответа)';
+        }
+
+        function refreshCookies() {
+            document.getElementById('stickyCookie').textContent = cookieValue('GATEWAY_STICKY');
+            document.getElementById('sessionCookie').textContent = cookieValue('.WS01.Session');
+        }
+
+        async function req(url, method, body = null) {
+            const opts = { method, headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin' };
+            if (body) opts.body = JSON.stringify(body);
+            const res = await fetch(url, opts);
+            const data = await res.json();
+            document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+            document.getElementById('nodeId').textContent = data.node || data.server || res.headers.get('X-Server-Name') || 'N/A';
+            refreshCookies();
+        }
+
+        function getStack() { req('/stack', 'GET'); }
+        function postResult() { req('/stack', 'POST', { result: parseInt(document.getElementById('postVal').value) }); }
+        function putStack() { req(`/stack?ADD=${document.getElementById('putVal').value}`, 'PUT'); }
+        function deleteStack() { req('/stack', 'DELETE'); }
+
+        window.onload = getStack;
+    </script>
+</body>
+</html>

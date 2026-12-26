@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+// Опции для генерации кода в C# и Go
+option csharp_namespace = "gRPCServer01";
+option go_package = "./pb";
+
+package calculator;
+
+// Описание сервиса и его методов (процедур)
+service CalculatorService {
+  rpc SUM (TwoNumbersRequest) returns (MathResponse);
+  rpc SUB (TwoNumbersRequest) returns (MathResponse);
+  rpc MUL (TwoNumbersRequest) returns (MathResponse);
+  rpc DIV (TwoNumbersRequest) returns (MathResponse);
+  rpc FACT (FactRequest) returns (FactResponse);
+}
+
+// Сообщения для передачи двух чисел (double)
+message TwoNumbersRequest {
+  double x = 1;
+  double y = 2;
+}
+
+// Сообщение для результата (double)
+message MathResponse {
+  double result = 1;
+}
+
+// Сообщение для передачи одного числа (int)
+message FactRequest {
+  int32 x = 1;
+}
+
+// Сообщение для результата факториала (int)
+message FactResponse {
+  int32 result = 1;
+}

@@ -1,0 +1,23 @@
+services:
+  ws02-node1:
+    build:
+      context: ./WS01-02
+    hostname: ws02-node-1
+    restart: unless-stopped
+
+  ws02-node2:
+    build:
+      context: ./WS01-02
+    hostname: ws02-node-2
+    restart: unless-stopped
+
+  api-gateway-rr:
+    image: nginx:alpine
+    container_name: roundrobin-api-gateway
+    ports:
+      - "8090:80"
+    volumes:
+      - ./nginx-rr.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - ws02-node1
+      - ws02-node2

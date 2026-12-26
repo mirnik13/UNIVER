@@ -1,0 +1,23 @@
+services:
+  ws01-node1:
+    build:
+      context: ./WS01-01
+    hostname: ws01-node-1
+    restart: unless-stopped
+
+  ws01-node2:
+    build:
+      context: ./WS01-01
+    hostname: ws01-node-2
+    restart: unless-stopped
+
+  api-gateway:
+    image: haproxy:2.8-alpine
+    container_name: sticky-api-gateway
+    ports:
+      - "8085:80"
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on:
+      - ws01-node1
+      - ws01-node2

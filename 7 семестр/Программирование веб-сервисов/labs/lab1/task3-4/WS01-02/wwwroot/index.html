@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WS01-02 Клиент</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 30px; background: #eef2f7; }
+        input[type="number"] { width: 100px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 8px 16px; cursor: pointer; border: none; border-radius: 4px; background: #198754; color: white; font-weight: bold; }
+        pre { background: #212529; color: #a6e22e; padding: 15px; border-radius: 6px; overflow-x: auto; }
+        .note { background: #fff3cd; color: #664d03; padding: 10px; border-radius: 6px; margin-bottom: 15px; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Тестирование WS01-02</h2>
+        <p>Ответ пришел от ноды: <span id="serverBadge" class="badge">Ожидание...</span></p>
+        <p>Cookie WS02_STATE: <span id="stateCookie">—</span></p>
+        <hr>
+
+        <div class="control-group">
+            <button class="btn-get" onclick="sendGet()">GET /stack</button>
+            <span>Нажми подряд</span>
+        </div>
+
+        <div class="control-group">
+            <input type="number" id="postValue" value="20">
+            <button onclick="sendPost()">POST /stack</button>
+            <span>Задать базовый RESULT</span>
+        </div>
+
+        <div class="control-group">
+            <input type="number" id="putValue" value="7">
+            <button onclick="sendPut()">PUT /stack?ADD=...</button>
+            <span>PUSH в стек клиента</span>
+        </div>
+
+        <div class="control-group">
+            <button class="btn-del" onclick="sendDelete()">DELETE /stack</button>
+            <span>POP из стека клиента</span>
+        </div>
+
+        <h3>Ответ сервера (JSON):</h3>
+        <pre id="logOutput">{}</pre>
+    </div>
+
+    <script>
+        async function makeRequest(url, method, body = null) {
+            const options = {
+                method: method,
+                headers: { 'Content-Type': 'application/json' }
+            };
+            if (body) {
+                options.body = JSON.stringify(body);
+            }
+
+            try {
+                const response = await fetch(url, options);
+                const data = await response.json();
+                document.getElementById('logOutput').textContent = JSON.stringify(data, null, 2);
+                document.getElementById('serverBadge').textContent = data.server || response.headers.get('X-Server-Name') || 'Local';
+                const hit = document.cookie.split(';').map(s => s.trim()).find(s => s.startsWith('WS02_STATE='));
+                document.getElementById('stateCookie').textContent = hit ? decodeURIComponent(hit.split('=').slice(1).join('=')) : '(нет)';
+            } catch (err) {
+                document.getElementById('logOutput').textContent = "Ошибка: " + err;
+            }
+        }
+
+        function sendGet() { makeRequest('/stack', 'GET'); }
+        function sendPost() {
+            const val = parseInt(document.getElementById('postValue').value) || 0;
+            makeRequest('/stack', 'POST', { result: val });
+        }
+        function sendPut() {
+            const val = parseInt(document.getElementById('putValue').value) || 0;
+            makeRequest(`/stack?ADD=${val}`, 'PUT');
+        }
+        function sendDelete() { makeRequest('/stack', 'DELETE'); }
+
+        window.onload = sendGet;
+    </script>
+</body>
+</html>
