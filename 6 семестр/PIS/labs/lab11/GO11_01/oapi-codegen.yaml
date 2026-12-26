@@ -1,0 +1,7 @@
+# go generate: oapi-codegen -config oapi-codegen.yaml openapi.yaml
+package: api
+output: api/api.gen.go
+generate:
+  models: true
+  std-http-server: true
+  embedded-spec: true

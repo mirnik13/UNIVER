@@ -1,0 +1,26 @@
+создание папки
+go run main.go MKCOL http://localhost:8080/my_new_folder/
+проверка
+ls -l /var/www/dav
+удалить
+sudo rm -rf /var/www/dav/test
+
+go build -o client.exe main.go
+
+запуск кадавера 
+cadaver http://localhost:8080/dav
+
+клиент-nginx
+go run main.go MKCOL http://localhost:8080/nginx_test/
+go run main.go PUT http://localhost:8080/nginx_test/note.txt ./test.txt
+go run main.go GET http://localhost:8080/nginx_test/note.txt
+go run main.go DELETE http://localhost:8080/nginx_test/
+go run main.go DELETE http://localhost:8080/nginx_test/
+клиент-сервер
+go run main.go MKCOL http://localhost:8085/test/
+go run main.go PUT http://localhost:8085/test/data.txt ./test.txt
+go run main.go COPY http://localhost:8085/test/data.txt http://localhost:8085/test/backup.txt
+go run main.go MOVE http://localhost:8085/test/backup.txt http://localhost:8085/moved_data.txt
+go run main.go GET http://localhost:8085/moved_data.txt
+go run main.go DELETE http://localhost:8085/moved_data.txt
+go run main.go DELETE http://localhost:8085/test/

@@ -1,0 +1,20 @@
+# GO11_01 — REST + OpenAPI UI (порт 3000), БД Lab5DB
+
+cd lab11/GO11_01
+go run .
+
+OpenAPI UI (Swagger): http://localhost:3000/swagger
+Спецификация:         http://localhost:3000/openapi.yaml
+
+REST (как GO05_01):
+  GET    /Celebrities/All
+  GET    /Celebrities/{id}
+  POST   /Celebrities
+  PUT    /Celebrities/{id}
+  DELETE /Celebrities/{id}
+
+Перегенерация кода из openapi.yaml:
+  go generate ./...
+
+Сборка:
+  go build -o GO11_01.exe .

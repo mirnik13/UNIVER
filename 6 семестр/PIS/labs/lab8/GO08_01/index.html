@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket JS Client</title>
+</head>
+<body>
+    <h2>WebSocket JS Client</h2>
+    <div id="output"></div>
+
+    <script>
+        const output = document.getElementById('output');
+        const socket = new WebSocket("ws://localhost:3000/"); 
+
+        function log(msg) {
+            output.innerHTML += msg + "<br>"; //вывод 
+            console.log(msg);
+        }
+
+        socket.onopen = function(e) {
+            log("[open] Соединение установлено");
+            
+            let count = 1;
+            let interval = setInterval(() => {
+                if (count <= 5) {
+                    let msg = `JS Сообщение №${count}`;
+                    log(`Отправка: ${msg}`);
+                    socket.send(msg);
+                    count++;
+                } else {
+                    clearInterval(interval);
+                    log("Все сообщения отправлены. Закрытие...");
+                    socket.close();
+                }
+            }, 1000);
+        };
+
+        socket.onmessage = function(event) {
+            log(`[message] Данные с сервера: ${event.data}`);
+        };
+
+        socket.onclose = function(event) {
+            if (event.wasClean) {
+                log(`[close] Соединение закрыто чисто, код=${event.code}`);
+            } else {
+                log('[close] Соединение прервано');
+            }
+        };
+
+        socket.onerror = function(error) {
+            log(`[error] Ошибка: ${error.message}`);
+        };
+    </script>
+</body>
+</html>
