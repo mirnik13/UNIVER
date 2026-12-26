@@ -1,0 +1,82 @@
+[
+  {
+    "result": "PASS",
+    "expected": 1,
+    "ready": 1,
+    "stage": "Initial"
+  },
+  {
+    "result": "PASS",
+    "expected": 3,
+    "ready": 3,
+    "stage": "ScaleUp"
+  },
+  {
+    "result": "PASS",
+    "expected": 2,
+    "ready": 2,
+    "stage": "ScaleDown"
+  },
+  {
+    "result": "PASS",
+    "expected": 3,
+    "ready": 3,
+    "stage": "ScaleRestored"
+  },
+  {
+    "result": "PASS",
+    "expected": 3,
+    "ready": 3,
+    "stage": "PodReplacement"
+  },
+  {
+    "newPod": "riot-server-6cc9cb6f68-tvcm4",
+    "stage": "ReplacementUID",
+    "deleted": "riot-server-6cc9cb6f68-2g9l9",
+    "deletedUID": "b831b228-a8e8-4492-a0e9-b63bb78d1b65",
+    "result": "PASS",
+    "newUID": "5c02837c-f5c5-4028-a3e3-41d7f04094b5"
+  },
+  {
+    "result": "PASS",
+    "expected": 3,
+    "ready": 3,
+    "stage": "ConfigMapUpdated"
+  },
+  {
+    "result": "PASS",
+    "mode": "kubernetes-updated",
+    "pod": "riot-server-754686b847-6bnfx",
+    "stage": "APP_MODE"
+  },
+  {
+    "result": "PASS",
+    "mode": "kubernetes-updated",
+    "pod": "riot-server-754686b847-8rjs7",
+    "stage": "APP_MODE"
+  },
+  {
+    "result": "PASS",
+    "mode": "kubernetes-updated",
+    "pod": "riot-server-754686b847-cvhtq",
+    "stage": "APP_MODE"
+  },
+  {
+    "reason": "ErrImagePull",
+    "result": "PASS",
+    "pod": "riot-server-dcff87646-88xm4",
+    "stage": "BadImage"
+  },
+  {
+    "result": "PASS",
+    "expected": 3,
+    "ready": 3,
+    "stage": "ImageRestored"
+  },
+  {
+    "result": "PASS",
+    "expected": 3,
+    "ready": 3,
+    "stage": "ConfigMapRestored"
+  }
+]

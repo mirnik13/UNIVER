@@ -1,0 +1,16 @@
+[20:18:28.463] Node 1 → AVAILABLE
+[20:18:28.473] Node 2 → AVAILABLE
+[20:18:28.473] Node 3 → AVAILABLE
+[20:18:28.473] Node 4 → AVAILABLE
+[20:18:28.473] Node 5 → AVAILABLE
+[20:18:28.474] Election started
+[20:18:28.474] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+[DB] При установлении соединения с SQL Server произошла ошибка, связанная с сетью или с определенным экземпляром. Сервер не найден или недоступен. Убедитесь, что имя экземпляра указано правильно и что на SQL Server разрешены удаленные соединения. (provider: Поставщик TCP, error: 0 - Время ожидания операции истекло.)
+[PASS] Обработчик возвращает DATABASE_UNAVAILABLE
+Результат: успешно 1, ошибок 0

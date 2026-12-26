@@ -1,0 +1,148 @@
+Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+NAME             STATUS   ROLES           AGE     VERSION
+docker-desktop   Ready    control-plane   2m25s   v1.32.2
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 507B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#3 DONE 0.3s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#2 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 115B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [runtime 1/3] FROM mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1
+#6 resolve mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1 0.0s done
+#6 DONE 0.0s
+
+#7 [build 1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#7 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#7 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.54kB done
+#5 DONE 0.0s
+
+#8 [build 6/8] COPY Contracts/ Contracts/
+#8 CACHED
+
+#9 [build 8/8] RUN dotnet publish Server/Server.csproj -c Release -o /app/publish --no-restore
+#9 CACHED
+
+#10 [build 3/8] COPY Contracts/Contracts.csproj Contracts/
+#10 CACHED
+
+#11 [build 4/8] COPY Server/Server.csproj Server/
+#11 CACHED
+
+#12 [build 7/8] COPY Server/ Server/
+#12 CACHED
+
+#13 [runtime 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [build 5/8] RUN dotnet restore Server/Server.csproj
+#14 CACHED
+
+#15 [build 2/8] WORKDIR /src
+#15 CACHED
+
+#16 [runtime 3/3] COPY --from=build /app/publish/ .
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:0a8328654f1b3f75e4cd00e0399c7bb3399f04fc820dfd82f1f53bf608e59129 done
+#17 exporting config sha256:f63ece75be766be9cde0446592d303d319f0ac9260770868749528dc271feb79 done
+#17 exporting attestation manifest sha256:3f9dd11631ebfe26452808119919ba0b76c1e87a10adc6a56070db940fc7c489 0.0s done
+#17 exporting manifest list sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802 0.0s done
+#17 naming to docker.io/library/riot-server:lab9 done
+#17 unpacking to docker.io/library/riot-server:lab9 done
+#17 DONE 0.1s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.tests
+#1 transferring dockerfile: 331B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 115B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#4 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 29.36kB done
+#5 DONE 0.0s
+
+#6 [6/8] COPY Tests/ Tests/
+#6 CACHED
+
+#7 [5/8] COPY Client/ Client/
+#7 CACHED
+
+#8 [2/8] WORKDIR /src
+#8 CACHED
+
+#9 [3/8] COPY Contracts/ Contracts/
+#9 CACHED
+
+#10 [4/8] COPY Server/ Server/
+#10 CACHED
+
+#11 [7/8] RUN dotnet publish Tests/Lab01.Tests.csproj -c Release -o /app
+#11 CACHED
+
+#12 [8/8] WORKDIR /app
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:68ea0fb072617fca9de258ae838d562cea0ec93ad4a681937cb1af088ed7c96c done
+#13 exporting config sha256:1c390b6a2b8a604a05e410ab316c5aeb42201180fd89f66e977d512371239177 done
+#13 exporting attestation manifest sha256:61661aa833362d14e163dba2b8f0d1746a25f9792b6a6b0d793c76e0325e5454 0.0s done
+#13 exporting manifest list sha256:33fe2207fd5feea51f8298083864781a36a07d33c559fffde0e4c1ef04b9c3f2
+#13 exporting manifest list sha256:33fe2207fd5feea51f8298083864781a36a07d33c559fffde0e4c1ef04b9c3f2 0.0s done
+#13 naming to docker.io/library/riot-tests:lab9 done
+#13 unpacking to docker.io/library/riot-tests:lab9 0.0s done
+#13 DONE 0.1s
+namespace/lab9 unchanged
+configmap/riot-config unchanged
+service/rental-db unchanged
+statefulset.apps/rental-db configured
+partitioned roll out complete: 1 new pods have been updated...
+deployment.apps/riot-server unchanged
+service/riot-server unchanged
+deployment "riot-server" successfully rolled out
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/rental-db-0                   1/1     Running   0          49s
+pod/riot-server-c84b5b6c5-p4gj6   1/1     Running   0          39s
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/riot-server   1/1     1            1           39s
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/rental-db     ClusterIP   None            <none>        1433/TCP   49s
+service/riot-server   ClusterIP   10.110.140.36   <none>        5000/TCP   39s
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-rental-db-0   Bound    pvc-2ffd7eb4-7b17-40fd-8ced-e676d4a81809   2Gi        RWO            hostpath       <unset>                 49s

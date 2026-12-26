@@ -1,0 +1,5 @@
+[PASS] Domain integration suite
+[PASS] Malformed JSON and null over TCP
+[PASS] Two processes cannot rent the same car
+[PASS] Persistence after process replacement
+[PASS] Final request after experiments

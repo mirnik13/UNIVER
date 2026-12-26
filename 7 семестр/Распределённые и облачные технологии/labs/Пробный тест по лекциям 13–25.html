@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пробный тест — лекции 13–25</title>
+<style>
+:root { color-scheme: light; --paper:#f7f5ef; --ink:#172a2b; --muted:#465b59; --green:#07483f; --line:#cad6cf; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:var(--paper); font:1rem/1.55 system-ui,sans-serif; }
+main { width:min(100% - 2rem, 780px); margin:auto; padding:2.5rem 0 4rem; }
+h1,h2 { font-family:Georgia,serif; line-height:1.13; }
+h1 { margin:0 0 .65rem; font-size:clamp(2rem,6vw,4rem); letter-spacing:-.04em; }
+h2 { margin:1.65rem 0 1.1rem; font-size:1.55rem; }
+header p { color:var(--muted); margin:0 0 1rem; }
+.progress { position:sticky; top:0; z-index:1; padding:.75rem .85rem; margin:1rem 0; background:#e4efe8; border:1px solid var(--line); border-radius:12px; display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:center; justify-content:space-between; }
+progress { accent-color:var(--green); min-width:6rem; width:45%; }
+section { scroll-margin-top:5rem; }
+fieldset { min-width:0; margin:0 0 1.1rem; padding:.45rem 1rem .7rem; border:1px solid var(--line); border-radius:12px; background:#fff; }
+legend { max-width:100%; padding:0 .4rem; font-weight:700; }
+.choice { display:flex; align-items:baseline; gap:.6rem; padding:.47rem .5rem; border-radius:7px; cursor:pointer; }
+.choice:hover,.choice:has(input:checked) { background:#ebf4ef; }
+input { accent-color:var(--green); flex:none; }
+:focus-visible { outline:3px solid #296cbc; outline-offset:3px; }
+fieldset[data-state=correct] { border-color:#28713d; }
+fieldset[data-state=wrong] { border-color:#9b3b24; }
+.feedback { margin:.25rem .5rem 0; font-size:.94rem; font-weight:650; }
+.feedback:empty { display:none; }
+.actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+button { font:inherit; font-weight:650; cursor:pointer; color:white; background:var(--green); border:1px solid var(--green); border-radius:8px; padding:.65rem .95rem; }
+button[type=reset] { background:white; color:var(--green); }
+#result { color:var(--green); font-weight:700; scroll-margin-top:5rem; }
+details { margin-top:1.25rem; padding:.8rem 1rem; border:1px solid var(--line); border-radius:12px; background:white; }
+summary { cursor:pointer; font-weight:700; }
+li { margin:.55rem 0; }
+@media print { .progress,.actions { display:none; } fieldset { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Пробный тест по лекциям 13–25</h1>
+<p>26 вопросов по распределённым и облачным технологиям. Выбери один вариант в каждом вопросе и нажми «Проверить ответы».</p>
+</header>
+<form id="quiz">
+<div class="progress"><span id="counter">Отвечено 0 из 26</span><progress id="progress" max="26" value="0" aria-label="Количество отвеченных вопросов"></progress></div>
+<div id="questions"></div>
+<div class="actions"><button type="submit">Проверить ответы</button><button type="reset">Начать заново</button></div>
+<p id="result" role="status" tabindex="-1"></p>
+</form>
+<details id="key"><summary>Правильные ответы с пояснениями</summary><ol id="answers"></ol></details>
+<noscript><p>Для интерактивного теста включи JavaScript в браузере.</p></noscript>
+</main>
+<script>
+const questions = [["Какое сообщение является событием?",["CreateOrder","OrderCreated","SendNotification","ProcessPayment"],1,"OrderCreated сообщает об уже созданном заказе."],["Обработчик списал деньги, но завершился до отправки ACK. Брокер доставил сообщение повторно. Как предотвратить второе списание?",["Увеличить время ожидания ACK.","Добавить ещё одного потребителя в очередь.","Увеличить число попыток доставки.","Сделать обработку идемпотентной по идентификатору операции."],3,"Идемпотентность защищает от повторного эффекта операции."],["Топик Kafka содержит четыре партиции. В одной группе шесть потребителей, и группа подписана только на этот топик. Сколько потребителей будут одновременно читать партиции после распределения?",["4","6","2","1"],0,"В группе только один потребитель читает каждую партицию в конкретный момент."],["Какой тип Exchange в RabbitMQ направляет сообщение во все связанные с ним очереди независимо от ключа маршрутизации?",["Direct","Topic","Fanout","Headers"],2,"Fanout рассылает сообщение во все связанные очереди."],["Центральный сервер хранит каталог файлов. После поиска узлы передают файлы напрямую друг другу. Какой вариант P2P описан?",["Полностью децентрализованная сеть с DHT.","Неструктурированная сеть с рассылкой поисковых запросов соседям.","Клиент-серверная система с передачей файлов через центральный сервер.","Централизованная P2P-архитектура с общим каталогом."],3,"Каталог централизован, а файлы передаются между узлами напрямую."],["Что позволяет делать DHT в структурированной P2P-сети?",["Планировать одновременную передачу всех файлов по расписанию.","Находить ответственный за ключ узел по правилам распределённой структуры.","Хранить полный каталог ресурсов на каждом узле.","Искать ресурс только через центральный сервер."],1,"DHT распределяет ответственность за ключи между участниками."],["Событие A получило отметку Лэмпорта 4, событие B — 8. Что можно заключить из этих отметок?",["A причинно предшествует B.","Между событиями прошло 4 миллисекунды.","Отметка A меньше отметки B, но причинную связь по ним установить нельзя.","События обязательно конкурентны."],2,"Меньшая отметка Лэмпорта сама по себе не доказывает причинную связь."],["Для обмена NTP получены отметки T₁ = 1000, T₂ = 1025, T₃ = 1030, T₄ = 1060 мс. Какова оценка суммарной сетевой задержки без времени обработки на сервере?",["55 мс","60 мс","5 мс","27,5 мс"],0,"(1060 − 1000) − (1030 − 1025) = 55 мс."],["Клиент получил тайм-аут после вызова удалённой процедуры оплаты. Что ему известно?",["Сервер точно не получил запрос.","Клиент не получил ответ вовремя. Оплата могла пройти.","Сервер точно отменил операцию.","Повторный вызов всегда безопасен."],1,"Тайм-аут говорит об отсутствии своевременного ответа."],["Кластер из пяти узлов разделился на группы из трёх и двух. Решение о записи требует простого большинства. Какая группа может собрать кворум?",["Обе группы.","Ни одна группа.","Только группа из двух узлов.","Только группа из трёх узлов."],3,"Простое большинство из пяти — три узла."],["Что означает ответ Promise на этапе Prepare в базовом Paxos?",["Acceptor обещает не принимать предложения с меньшим номером и сообщает сведения о ранее принятом предложении, если оно есть.","Большинство уже выбрало предложенное значение.","Learner записал окончательное решение и завершил выборы.","Proposer стал лидером, получив единственный голос."],0,"Promise ограничивает дальнейшие действия Acceptor."],["Какое сопоставление правильное?",["Paxos использует ZXID, а Zab — роли Proposer и Learner.","Raft использует ZXID, а Zab — состояния Candidate и Follower.","Raft использует term и выборы лидера, а Zab — ZXID и упорядоченную доставку транзакций ZooKeeper.","Zab выбирает одно значение через Prepare и Accept, а Paxos реплицирует журнал через AppendEntries."],2,"Term относится к Raft, ZXID — к Zab."],["В чём основное архитектурное различие между виртуальной машиной и обычным контейнером?",["Контейнер всегда имеет собственное ядро, а ВМ использует ядро хоста.","И ВМ, и контейнер всегда работают с собственным ядром.","И ВМ, и контейнер используют ядро хоста без гостевой ОС.","ВМ имеет гостевую ОС, а контейнер обычно использует ядро хоста."],3,"У ВМ есть гостевая ОС, контейнер обычно разделяет ядро хоста."],["Виртуальному диску задан размер 100 ГБ, но физическое место выделяется по мере записи данных. Как называется этот подход?",["Thick provisioning","Thin provisioning","Noisy Neighbor","Virtual Desktop Infrastructure"],1,"При thin provisioning физическое место расходуется по мере записи."],["Приложение хранит изображения товаров, обращается к ним по ключу через API и сохраняет метаданные. Какой тип хранилища подходит?",["Block Storage","File Storage","Object Storage","Локальный диск виртуальной машины"],2,"Объектное хранилище предоставляет доступ к объектам по ключу через API."],["Хранилище временно недоступно из-за сетевого сбоя, но данные сохранились. Какое свойство затронуто напрямую?",["Availability","Durability","Confidentiality","Consistency"],0,"Availability определяет возможность обратиться к данным в нужный момент."],["В какой строке перечислены сервисы управляемого Kubernetes в порядке AWS → Azure → Google Cloud?",["EC2 → Azure Virtual Machines → Compute Engine","S3 → Blob Storage → Cloud Storage","RDS → Azure SQL Database → Cloud SQL","EKS → AKS → GKE"],3,"EKS — AWS, AKS — Azure, GKE — Google Cloud."],["Приложение должно продолжить работу при отказе одной зоны доступности. Какое размещение лучше соответствует требованию?",["Два экземпляра приложения на одной ВМ.","Экземпляры приложения и необходимые зависимости в нескольких зонах одного региона.","Несколько экземпляров приложения в одной зоне с балансировщиком.","Один экземпляр приложения и резервные копии его диска в той же зоне."],1,"Экземпляры в исправной зоне могут принять трафик отказавшей зоны."],["Команда загружает собственный код, а провайдер обслуживает ОС и среду выполнения. Какая это модель?",["IaaS","SaaS","PaaS","Локальная инфраструктура"],2,"PaaS предоставляет управляемую среду для кода клиента."],["За что обычно отвечает клиент при использовании SaaS?",["За учётные записи, настройки прав и использование своих данных.","За обновление гипервизора.","За обновление ОС серверов провайдера.","За развёртывание новой версии серверного приложения."],0,"Клиент управляет пользователями, доступами и работой с данными."],["Пользователь уже вошёл в систему. Теперь система проверяет, может ли он удалить запись. Что это за проверка?",["Аутентификация.","Шифрование данных.","Многофакторная аутентификация.","Авторизация."],3,"Авторизация определяет разрешённые действия."],["Компания допускает потерю не более 15 минут изменений, а сервис должен заработать в течение двух часов. Какие цели заданы?",["RPO = 2 часа, RTO = 15 минут.","RPO = 15 минут, RTO = 2 часа.","RPO = 15 минут, RTO = 15 минут.","RPO = 2 часа, RTO = 2 часа."],1,"RPO задаёт допустимую потерю данных во времени, RTO — целевое время восстановления."],["После автоматических проверок версия готова к выпуску, но запуск в production должен подтвердить сотрудник. Как называется подход?",["Continuous Delivery","Continuous Deployment","Infrastructure as Code","Continuous Integration"],0,"При Continuous Delivery выпуск может требовать ручного подтверждения."],["Какой пример показывает декларативный подход к Infrastructure as Code?",["Администратор вручную создаёт ВМ через веб-консоль.","Скрипт последовательно создаёт ВМ, подключает диск и запускает приложение.","В конфигурации задано желаемое состояние ресурсов, а инструмент приводит инфраструктуру к этому состоянию.","Pipeline запускает модульные тесты и сохраняет отчёт об их выполнении."],2,"Декларативная конфигурация описывает конечное состояние."],["Сотруднику нужно добавить право на редактирование конкретного объекта без изменения его базового профиля. Что применить?",["Role","Permission Set","Validation Rule","Salesforce Org"],1,"Permission Set добавляет разрешения пользователю."],["Несколько компаний работают на общей платформе Salesforce, при этом у каждой свои пользователи, записи и конфигурация. Какой принцип это описывает?",["Репликацию журнала.","Master-Detail.","Непрерывное развёртывание.","Многоарендную архитектуру."],3,"Multi-tenancy сочетает общую платформу с логической изоляцией организаций."]];
+const topics = [
+  'Publish–Subscribe', 'Kafka, RabbitMQ и ActiveMQ', 'Peer-to-Peer', 'Синхронизация времени',
+  'RPC, отказоустойчивость и CAP', 'Paxos, Raft и Zab', 'Виртуализация облачных ресурсов',
+  'Cloud Storage', 'AWS, Azure и Google Cloud', 'IaaS, PaaS и SaaS', 'Cloud Security',
+  'DevOps, CI/CD и IaC', 'Salesforce и SaaS'
+];
+const form = document.querySelector('#quiz');
+const container = document.querySelector('#questions');
+const key = document.querySelector('#key');
+const answers = document.querySelector('#answers');
+const result = document.querySelector('#result');
+const counter = document.querySelector('#counter');
+const progress = document.querySelector('#progress');
+const letters = ['А', 'Б', 'В', 'Г'];
+
+function append(parent, tag, content) {
+  const element = document.createElement(tag);
+  if (content !== undefined) element.textContent = content;
+  parent.append(element);
+  return element;
+}
+
+let section;
+const fields = questions.map(([prompt, choices, correct, explanation], index) => {
+  if (index % 2 === 0) {
+    section = append(container, 'section');
+    append(section, 'h2', 'Лекция ' + (13 + index / 2) + '. ' + topics[index / 2]);
+  }
+  const fieldset = append(section, 'fieldset');
+  append(fieldset, 'legend', (index + 1) + '. ' + prompt);
+  choices.forEach((choice, option) => {
+    const label = append(fieldset, 'label');
+    label.className = 'choice';
+    const radio = append(label, 'input');
+    radio.type = 'radio';
+    radio.name = 'question-' + (index + 1);
+    radio.value = option;
+    append(label, 'span', letters[option] + '. ' + choice);
+  });
+  const feedback = append(fieldset, 'p');
+  feedback.className = 'feedback';
+  const item = append(answers, 'li');
+  append(item, 'strong', letters[correct] + '. ');
+  append(item, 'span', explanation);
+  return { fieldset, feedback };
+});
+
+function updateProgress() {
+  const count = form.querySelectorAll('input:checked').length;
+  counter.textContent = 'Отвечено ' + count + ' из ' + questions.length;
+  progress.value = count;
+}
+
+function clearResult() {
+  result.textContent = '';
+  fields.forEach(({ fieldset, feedback }) => {
+    delete fieldset.dataset.state;
+    feedback.textContent = '';
+  });
+}
+
+form.addEventListener('change', () => {
+  clearResult();
+  updateProgress();
+});
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  let passed = 0;
+  let skipped = 0;
+  fields.forEach(({ fieldset, feedback }, index) => {
+    const selected = fieldset.querySelector('input:checked');
+    const correct = questions[index][2];
+    if (!selected) {
+      skipped++;
+      delete fieldset.dataset.state;
+      feedback.textContent = 'Без ответа';
+    } else if (Number(selected.value) === correct) {
+      passed++;
+      fieldset.dataset.state = 'correct';
+      feedback.textContent = 'Верно';
+    } else {
+      fieldset.dataset.state = 'wrong';
+      feedback.textContent = 'Ошибка. Правильный вариант — ' + letters[correct] + '.';
+    }
+  });
+  result.textContent = 'Результат — ' + passed + ' из ' + questions.length +
+    ' (' + Math.round(passed * 100 / questions.length) + ' %).' +
+    (skipped ? ' Без ответа: ' + skipped + '.' : '');
+  key.open = true;
+  result.focus();
+});
+
+form.addEventListener('reset', () => {
+  clearResult();
+  key.open = false;
+  setTimeout(updateProgress, 0);
+  window.scrollTo(0, 0);
+});
+</script>
+</body>
+</html>

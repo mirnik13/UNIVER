@@ -1,0 +1,4231 @@
+Kubernetes experiments started
+Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+NAME             STATUS   ROLES           AGE     VERSION
+docker-desktop   Ready    control-plane   2m44s   v1.32.2
+deployment.apps/riot-server scaled
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 1,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "705",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 1,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:26:55Z",
+                "lastUpdateTime": "2026-11-30T17:26:55Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:26:55Z",
+                "message": "ReplicaSet \"riot-server-c84b5b6c5\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 1,
+        "readyReplicas": 1,
+        "replicas": 1,
+        "updatedReplicas": 1
+    }
+}
+NAME                          READY   STATUS    RESTARTS   AGE   IP         NODE             NOMINATED NODE   READINESS GATES
+riot-server-c84b5b6c5-p4gj6   1/1     Running   0          55s   10.1.0.7   docker-desktop   <none>           <none>
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 95 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+deployment.apps/riot-server scaled
+Waiting for deployment "riot-server" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "riot-server" rollout to finish: 2 of 3 updated replicas are available...
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 2,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "795",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 3,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:26:55Z",
+                "message": "ReplicaSet \"riot-server-c84b5b6c5\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:28:04Z",
+                "lastUpdateTime": "2026-11-30T17:28:04Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            }
+        ],
+        "observedGeneration": 2,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+    }
+}
+NAME                          READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-c84b5b6c5-787hr   1/1     Running   0          7s    10.1.0.9    docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-p4gj6   1/1     Running   0          76s   10.1.0.7    docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-sk697   1/1     Running   0          7s    10.1.0.10   docker-desktop   <none>           <none>
+job.batch "riot-smoke" deleted
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 31 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+deployment.apps/riot-server scaled
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 3,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "847",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 2,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 2,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:26:55Z",
+                "message": "ReplicaSet \"riot-server-c84b5b6c5\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:28:04Z",
+                "lastUpdateTime": "2026-11-30T17:28:04Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            }
+        ],
+        "observedGeneration": 3,
+        "readyReplicas": 2,
+        "replicas": 2,
+        "updatedReplicas": 2
+    }
+}
+NAME                          READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-c84b5b6c5-787hr   1/1     Terminating   0          19s   10.1.0.9    docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-p4gj6   1/1     Running       0          88s   10.1.0.7    docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-sk697   1/1     Running       0          19s   10.1.0.10   docker-desktop   <none>           <none>
+deployment.apps/riot-server scaled
+Waiting for deployment "riot-server" rollout to finish: 2 of 3 updated replicas are available...
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 4,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "886",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 3,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:26:55Z",
+                "message": "ReplicaSet \"riot-server-c84b5b6c5\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:28:24Z",
+                "lastUpdateTime": "2026-11-30T17:28:24Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            }
+        ],
+        "observedGeneration": 4,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+    }
+}
+NAME                          READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-c84b5b6c5-cql8j   1/1     Running   0          6s    10.1.0.12   docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-p4gj6   1/1     Running   0          95s   10.1.0.7    docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-sk697   1/1     Running   0          26s   10.1.0.10   docker-desktop   <none>           <none>
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:28:18Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-cql8j",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "882",
+                "uid": "9b3edf8c-f200-4778-85f9-c31e21d0ed37"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-lmr8w",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-lmr8w",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:19Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:18Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:24Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:24Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:18Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://89f1303a3a3e98b20ad62dc65f34f406becf213197858df1da2a3f4037dd2dda",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:28:19Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-lmr8w",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.12",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.12"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:28:18Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:26:49Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-p4gj6",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "634",
+                "uid": "429579aa-aa9e-4193-af01-6aba39f62b8a"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-xtkv6",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-xtkv6",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:51Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:49Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:55Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:55Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:49Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://01f8d01913479368737f997f29ec8948252b8ef8247fa112890aa6ee0d97fe22",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:d1da067ad398b983f2c988c349fc0fc1c981e427ea521ab10a9e3d8a4ca3e833",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:26:50Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-xtkv6",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.7",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.7"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:26:49Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:27:58Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-sk697",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "786",
+                "uid": "b9c1759a-3ed2-4885-8605-9c509f491afb"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-kfhv9",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-kfhv9",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:00Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:27:58Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:04Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:04Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:27:58Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://6f20ffc9bead241c23e331d708c7406fe6323f23aeec4ace9d9b91be9f8b6974",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:27:59Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-kfhv9",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.10",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.10"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:27:58Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+pod "riot-server-c84b5b6c5-cql8j" deleted
+NAME                          READY   STATUS              RESTARTS   AGE
+riot-server-c84b5b6c5-cql8j   1/1     Terminating         0          7s
+riot-server-c84b5b6c5-h6pcp   0/1     ContainerCreating   0          0s
+riot-server-c84b5b6c5-p4gj6   1/1     Running             0          96s
+riot-server-c84b5b6c5-sk697   1/1     Running             0          27s
+pod/riot-server-c84b5b6c5-cql8j condition met
+Waiting for deployment "riot-server" rollout to finish: 2 of 3 updated replicas are available...
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "1",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 4,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "922",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 3,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:26:55Z",
+                "message": "ReplicaSet \"riot-server-c84b5b6c5\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:28:31Z",
+                "lastUpdateTime": "2026-11-30T17:28:31Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            }
+        ],
+        "observedGeneration": 4,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+    }
+}
+NAME                          READY   STATUS    RESTARTS   AGE    IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-c84b5b6c5-h6pcp   1/1     Running   0          6s     10.1.0.13   docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-p4gj6   1/1     Running   0          102s   10.1.0.7    docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-sk697   1/1     Running   0          33s    10.1.0.10   docker-desktop   <none>           <none>
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:28:25Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-h6pcp",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "918",
+                "uid": "632c8a2b-e612-4017-a447-3de4ec6c8a86"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-bdsb8",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-bdsb8",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:26Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:25Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:31Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:31Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:25Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://7ec3c83b11eb8b106815c0ca4e9962d7feb2944195ab663159e77c00e7e39076",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:28:25Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-bdsb8",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.13",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.13"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:28:25Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:26:49Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-p4gj6",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "634",
+                "uid": "429579aa-aa9e-4193-af01-6aba39f62b8a"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-xtkv6",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-xtkv6",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:51Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:49Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:55Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:55Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:49Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://01f8d01913479368737f997f29ec8948252b8ef8247fa112890aa6ee0d97fe22",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:d1da067ad398b983f2c988c349fc0fc1c981e427ea521ab10a9e3d8a4ca3e833",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:26:50Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-xtkv6",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.7",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.7"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:26:49Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:27:58Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-sk697",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "786",
+                "uid": "b9c1759a-3ed2-4885-8605-9c509f491afb"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-kfhv9",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-kfhv9",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:00Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:27:58Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:04Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:04Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:27:58Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://6f20ffc9bead241c23e331d708c7406fe6323f23aeec4ace9d9b91be9f8b6974",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:27:59Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-kfhv9",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.10",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.10"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:27:58Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+job.batch "riot-smoke" deleted
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 53 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+apiVersion: v1
+data:
+  APP_MODE: kubernetes-updated
+  SERVER_PORT: "5000"
+kind: ConfigMap
+metadata:
+  creationTimestamp: null
+  name: riot-config
+  namespace: lab9
+deployment.apps/riot-server restarted
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "2",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 5,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "1095",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-11-30T20:28:44+03:00"
+                },
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 3,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:28:31Z",
+                "lastUpdateTime": "2026-11-30T17:28:31Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:29:01Z",
+                "message": "ReplicaSet \"riot-server-84c459487f\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 5,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+    }
+}
+NAME                           READY   STATUS        RESTARTS   AGE     IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-84c459487f-jxj4k   1/1     Running       0          12s     10.1.0.16   docker-desktop   <none>           <none>
+riot-server-84c459487f-m4cnk   1/1     Running       0          18s     10.1.0.15   docker-desktop   <none>           <none>
+riot-server-84c459487f-mqt6p   1/1     Running       0          6s      10.1.0.17   docker-desktop   <none>           <none>
+riot-server-c84b5b6c5-p4gj6    1/1     Terminating   0          2m13s   10.1.0.7    docker-desktop   <none>           <none>
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-11-30T20:28:44+03:00"
+                },
+                "creationTimestamp": "2026-11-30T17:28:50Z",
+                "generateName": "riot-server-84c459487f-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "84c459487f"
+                },
+                "name": "riot-server-84c459487f-jxj4k",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-84c459487f",
+                        "uid": "0571a3dd-fedd-4619-afc6-643742bd354c"
+                    }
+                ],
+                "resourceVersion": "1039",
+                "uid": "a4b4a591-d88e-41e2-9354-b4e0fae2477c"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-dvhtr",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-dvhtr",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:51Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:50Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:56Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:56Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:50Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://3c1a3da9aadb88d7beb8d278a38c1981441b070ec6cd3ef4ab2a35fe46ed927c",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:28:50Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-dvhtr",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.16",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.16"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:28:50Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-11-30T20:28:44+03:00"
+                },
+                "creationTimestamp": "2026-11-30T17:28:44Z",
+                "generateName": "riot-server-84c459487f-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "84c459487f"
+                },
+                "name": "riot-server-84c459487f-m4cnk",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-84c459487f",
+                        "uid": "0571a3dd-fedd-4619-afc6-643742bd354c"
+                    }
+                ],
+                "resourceVersion": "992",
+                "uid": "075840c8-08d7-4714-9930-85971e0dcad4"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6w6l4",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-6w6l4",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:45Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:44Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:49Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:49Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:44Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://d3cf3be624dda115418bf9cff89b9b620b987ef46f17d3ec72cece1e04019fdd",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:28:44Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-6w6l4",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.15",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.15"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:28:44Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-11-30T20:28:44+03:00"
+                },
+                "creationTimestamp": "2026-11-30T17:28:56Z",
+                "generateName": "riot-server-84c459487f-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "84c459487f"
+                },
+                "name": "riot-server-84c459487f-mqt6p",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-84c459487f",
+                        "uid": "0571a3dd-fedd-4619-afc6-643742bd354c"
+                    }
+                ],
+                "resourceVersion": "1081",
+                "uid": "b2ad0e7c-4509-4a66-8625-7eae9ae6607b"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-4f6xx",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-4f6xx",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:57Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:56Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:29:01Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:29:01Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:28:56Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://639c79d876c17163071d8a2350651fd388cc00e330e8b731fe7b001d757d0087",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:1e639822ea7b8d89e96274c088f76136d441762f8c347267b735d8c671896802",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:28:57Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-4f6xx",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.17",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.17"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:28:56Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "creationTimestamp": "2026-11-30T17:26:49Z",
+                "deletionGracePeriodSeconds": 30,
+                "deletionTimestamp": "2026-11-30T17:29:31Z",
+                "generateName": "riot-server-c84b5b6c5-",
+                "labels": {
+                    "app": "riot-server",
+                    "pod-template-hash": "c84b5b6c5"
+                },
+                "name": "riot-server-c84b5b6c5-p4gj6",
+                "namespace": "lab9",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "ReplicaSet",
+                        "name": "riot-server-c84b5b6c5",
+                        "uid": "5f426452-1e35-4e94-8f19-ad042790b2e0"
+                    }
+                ],
+                "resourceVersion": "1087",
+                "uid": "429579aa-aa9e-4193-af01-6aba39f62b8a"
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-xtkv6",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": true,
+                "nodeName": "docker-desktop",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "terminationGracePeriodSeconds": 30,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "kube-api-access-xtkv6",
+                        "projected": {
+                            "defaultMode": 420,
+                            "sources": [
+                                {
+                                    "serviceAccountToken": {
+                                        "expirationSeconds": 3607,
+                                        "path": "token"
+                                    }
+                                },
+                                {
+                                    "configMap": {
+                                        "items": [
+                                            {
+                                                "key": "ca.crt",
+                                                "path": "ca.crt"
+                                            }
+                                        ],
+                                        "name": "kube-root-ca.crt"
+                                    }
+                                },
+                                {
+                                    "downwardAPI": {
+                                        "items": [
+                                            {
+                                                "fieldRef": {
+                                                    "apiVersion": "v1",
+                                                    "fieldPath": "metadata.namespace"
+                                                },
+                                                "path": "namespace"
+                                            }
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:51Z",
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:49Z",
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:55Z",
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:55Z",
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-11-30T17:26:49Z",
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "containerID": "docker://01f8d01913479368737f997f29ec8948252b8ef8247fa112890aa6ee0d97fe22",
+                        "image": "riot-server:lab9",
+                        "imageID": "docker-pullable://riot-server@sha256:d1da067ad398b983f2c988c349fc0fc1c981e427ea521ab10a9e3d8a4ca3e833",
+                        "lastState": {},
+                        "name": "server",
+                        "ready": true,
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-11-30T17:26:50Z"
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                                "name": "kube-api-access-xtkv6",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "192.168.65.3",
+                "hostIPs": [
+                    {
+                        "ip": "192.168.65.3"
+                    }
+                ],
+                "phase": "Running",
+                "podIP": "10.1.0.7",
+                "podIPs": [
+                    {
+                        "ip": "10.1.0.7"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-11-30T17:26:49Z"
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
+[CONFIG] Application mode: kubernetes-updated; Instance: riot-server-84c459487f-jxj4k; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:28:51.477] Node 1 → AVAILABLE
+[17:28:51.481] Node 2 → AVAILABLE
+[17:28:51.481] Node 3 → AVAILABLE
+[17:28:51.481] Node 4 → AVAILABLE
+[17:28:51.481] Node 5 → AVAILABLE
+[17:28:51.482] Election started
+[17:28:51.483] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+Client 3 подключился
+Client 3 отключился
+Client 4 подключился
+Client 4 отключился
+[CONFIG] Application mode: kubernetes-updated; Instance: riot-server-84c459487f-m4cnk; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:28:45.366] Node 1 → AVAILABLE
+[17:28:45.371] Node 2 → AVAILABLE
+[17:28:45.371] Node 3 → AVAILABLE
+[17:28:45.371] Node 4 → AVAILABLE
+[17:28:45.371] Node 5 → AVAILABLE
+[17:28:45.372] Election started
+[17:28:45.373] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+Client 3 подключился
+Client 3 отключился
+Client 4 подключился
+Client 4 отключился
+Client 5 подключился
+Client 5 отключился
+[CONFIG] Application mode: kubernetes-updated; Instance: riot-server-84c459487f-mqt6p; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:28:57.945] Node 1 → AVAILABLE
+[17:28:57.950] Node 2 → AVAILABLE
+[17:28:57.950] Node 3 → AVAILABLE
+[17:28:57.950] Node 4 → AVAILABLE
+[17:28:57.950] Node 5 → AVAILABLE
+[17:28:57.951] Election started
+[17:28:57.952] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.304] Client 85 → END (Op: SearchCar, TaskId: 89, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.304] Client 84 → END (Op: SearchCar, TaskId: 88, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.305] Client 86 → START (Op: SearchCar, TaskId: 90, ThreadId: 13)
+Client 87 подключился
+Client 88 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.305] Client 88 → START (Op: SearchCar, TaskId: 91, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.305] Client 86 → END (Op: SearchCar, TaskId: 90, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.306] Client 88 → END (Op: SearchCar, TaskId: 91, ThreadId: 9)
+Client 85 отключился
+Client 84 отключился
+Client 86 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.306] Client 87 → START (Op: SearchCar, TaskId: 92, ThreadId: 9)
+Client 89 подключился
+Client 88 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.307] Client 89 → START (Op: SearchCar, TaskId: 93, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.307] Client 87 → END (Op: SearchCar, TaskId: 92, ThreadId: 9)
+Client 87 отключился
+Client 90 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.307] Client 89 → END (Op: SearchCar, TaskId: 93, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.308] Client 90 → START (Op: SearchCar, TaskId: 94, ThreadId: 9)
+Client 89 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.308] Client 90 → END (Op: SearchCar, TaskId: 94, ThreadId: 9)
+Client 90 отключился
+Client 91 подключился
+Client 92 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.310] Client 91 → START (Op: SearchCar, TaskId: 95, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.310] Client 92 → START (Op: SearchCar, TaskId: 96, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.311] Client 92 → END (Op: SearchCar, TaskId: 96, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.312] Client 91 → END (Op: SearchCar, TaskId: 95, ThreadId: 9)
+Client 93 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.312] Client 93 → START (Op: SearchCar, TaskId: 97, ThreadId: 9)
+Client 92 отключился
+Client 91 отключился
+Client 94 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.313] Client 93 → END (Op: SearchCar, TaskId: 97, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.313] Client 94 → START (Op: SearchCar, TaskId: 98, ThreadId: 9)
+Client 93 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.314] Client 94 → END (Op: SearchCar, TaskId: 98, ThreadId: 9)
+Client 94 отключился
+Client 95 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.316] Client 95 → START (Op: SearchCar, TaskId: 99, ThreadId: 13)
+Client 96 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.316] Client 95 → END (Op: SearchCar, TaskId: 99, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.316] Client 96 → START (Op: SearchCar, TaskId: 100, ThreadId: 9)
+Client 95 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.317] Client 96 → END (Op: SearchCar, TaskId: 100, ThreadId: 9)
+Client 96 отключился
+Client 97 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.319] Client 97 → START (Op: SearchCar, TaskId: 101, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.320] Client 97 → END (Op: SearchCar, TaskId: 101, ThreadId: 9)
+Client 97 отключился
+Client 98 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.323] Client 98 → START (Op: SearchCar, TaskId: 102, ThreadId: 9)
+Client 99 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.324] Client 98 → END (Op: SearchCar, TaskId: 102, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.324] Client 99 → START (Op: SearchCar, TaskId: 103, ThreadId: 13)
+Client 98 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:14.325] Client 99 → END (Op: SearchCar, TaskId: 103, ThreadId: 13)
+Client 99 отключился
+Client 100 подключился
+Client 100 отключился
+Client 101 подключился
+Client 101 отключился
+Client 102 подключился
+Client 102 отключился
+Client 103 подключился
+Client 103 отключился
+Client 104 подключился
+Client 104 отключился
+Client 105 подключился
+Client 105 отключился
+Client 106 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:32.852] Client 106 → START (Op: SearchCar, TaskId: 110, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:32.853] Client 106 → END (Op: SearchCar, TaskId: 110, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:32.864] Client 106 → START (Op: CreateRental, TaskId: 110, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:32.866] Client 106 → LOCK WAIT (Op: CreateRental, TaskId: 111, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:32.866] Client 106 → LOCK ENTERED (Op: CreateRental, TaskId: 111, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:32.866] Client 106 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 111, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.904] Client 106 → COMMIT SUCCESS (Op: CreateRental, TaskId: 111, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.909] Client 106 → Данные скопированы в REPLICA (Op: Replication, TaskId: 111, ThreadId: 9)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.909] Client 106 → UNLOCK (Op: CreateRental, TaskId: 111, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.909] Client 106 → END (Op: CreateRental, TaskId: 110, ThreadId: 9)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:7 Time:17:28:35.909
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.910] Client 106 → START (Op: SearchCar, TaskId: 110, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.911] Client 106 → END (Op: SearchCar, TaskId: 110, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.917] Client 106 → START (Op: ReturnCar, TaskId: 110, ThreadId: 9)
+[PUBLISHER] Публикация события CarReturned...
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.925] System → COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.925] Client 106 → END (Op: ReturnCar, TaskId: 110, ThreadId: 9)
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:7 Time:17:28:35.925
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.926] Client 106 → START (Op: SearchCar, TaskId: 110, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.926] Client 106 → END (Op: SearchCar, TaskId: 110, ThreadId: 9)
+Client 106 отключился
+Client 107 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.934] Client 107 → START (Op: SearchCar, TaskId: 112, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:35.934] Client 107 → END (Op: SearchCar, TaskId: 112, ThreadId: 9)
+Client 107 отключился
+Client 108 подключился
+Client 108 отключился
+   -> [LoggerService] Записано в лог: RentalCreated для ID 7
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: CarReturned для ID 7
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+Client 109 подключился
+Client 109 отключился
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 7
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+Client 110 подключился
+Client 110 отключился
+Client 111 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.727] Client 111 → START (Op: SearchCar, TaskId: 116, ThreadId: 18)
+Client 112 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.729] Client 112 → START (Op: SearchCar, TaskId: 117, ThreadId: 9)
+Client 113 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.729] Client 111 → END (Op: SearchCar, TaskId: 116, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.730] Client 113 → START (Op: SearchCar, TaskId: 118, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.730] Client 112 → END (Op: SearchCar, TaskId: 117, ThreadId: 9)
+Client 114 подключился
+Client 111 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.730] Client 114 → START (Op: SearchCar, TaskId: 119, ThreadId: 19)
+Client 112 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.731] Client 113 → END (Op: SearchCar, TaskId: 118, ThreadId: 18)
+Client 113 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.731] Client 114 → END (Op: SearchCar, TaskId: 119, ThreadId: 19)
+Client 114 отключился
+Client 115 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.734] Client 115 → START (Op: SearchCar, TaskId: 120, ThreadId: 18)
+Client 116 подключился
+Client 117 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.735] Client 115 → END (Op: SearchCar, TaskId: 120, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.736] Client 117 → START (Op: SearchCar, TaskId: 122, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.736] Client 116 → START (Op: SearchCar, TaskId: 121, ThreadId: 9)
+Client 118 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.737] Client 118 → START (Op: SearchCar, TaskId: 123, ThreadId: 20)
+Client 115 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.737] Client 117 → END (Op: SearchCar, TaskId: 122, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.738] Client 116 → END (Op: SearchCar, TaskId: 121, ThreadId: 9)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.738] Client 118 → END (Op: SearchCar, TaskId: 123, ThreadId: 20)
+Client 119 подключился
+Client 120 подключился
+Client 121 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.744] Client 119 → START (Op: SearchCar, TaskId: 124, ThreadId: 13)
+Client 117 отключился
+Client 116 отключился
+Client 118 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.745] Client 121 → START (Op: SearchCar, TaskId: 126, ThreadId: 20)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.745] Client 120 → START (Op: SearchCar, TaskId: 125, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.745] Client 119 → END (Op: SearchCar, TaskId: 124, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.749] Client 121 → END (Op: SearchCar, TaskId: 126, ThreadId: 20)
+Client 119 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.751] Client 120 → END (Op: SearchCar, TaskId: 125, ThreadId: 18)
+Client 121 отключился
+Client 120 отключился
+Client 122 подключился
+Client 123 подключился
+Client 124 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.758] Client 122 → START (Op: SearchCar, TaskId: 127, ThreadId: 19)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.758] Client 123 → START (Op: SearchCar, TaskId: 129, ThreadId: 18)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.758] Client 124 → START (Op: SearchCar, TaskId: 128, ThreadId: 22)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.759] Client 122 → END (Op: SearchCar, TaskId: 127, ThreadId: 19)
+Client 122 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.760] Client 123 → END (Op: SearchCar, TaskId: 129, ThreadId: 18)
+Client 123 отключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.763] Client 124 → END (Op: SearchCar, TaskId: 128, ThreadId: 22)
+Client 124 отключился
+Client 125 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.767] Client 125 → START (Op: SearchCar, TaskId: 130, ThreadId: 22)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.768] Client 125 → END (Op: SearchCar, TaskId: 130, ThreadId: 22)
+Client 125 отключился
+Client 126 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.769] Client 126 → START (Op: SearchCar, TaskId: 131, ThreadId: 13)
+Client 127 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.770] Client 127 → START (Op: SearchCar, TaskId: 132, ThreadId: 19)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.770] Client 126 → END (Op: SearchCar, TaskId: 131, ThreadId: 13)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.771] Client 127 → END (Op: SearchCar, TaskId: 132, ThreadId: 19)
+Client 126 отключился
+Client 127 отключился
+Client 128 подключился
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.774] Client 128 → START (Op: SearchCar, TaskId: 133, ThreadId: 22)
+[Instance: riot-server-c84b5b6c5-p4gj6] [17:28:40.775] Client 128 → END (Op: SearchCar, TaskId: 133, ThreadId: 22)
+Client 128 отключился
+Client 129 подключился
+Client 129 отключился
+Client 130 подключился
+Client 130 отключился
+Client 131 подключился
+Client 131 отключился
+Client 132 подключился
+Client 132 отключился
+Client 133 подключился
+Client 133 отключился
+Client 134 подключился
+Client 134 отключился
+configmap/riot-config configured
+deployment.apps/riot-server restarted
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+deployment "riot-server" successfully rolled out
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "3",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"riot-server\",\"namespace\":\"lab9\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"riot-server\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"riot-server\"}},\"spec\":{\"containers\":[{\"env\":[{\"name\":\"APP_MODE\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"APP_MODE\",\"name\":\"riot-config\"}}},{\"name\":\"SERVER_PORT\",\"valueFrom\":{\"configMapKeyRef\":{\"key\":\"SERVER_PORT\",\"name\":\"riot-config\"}}},{\"name\":\"RENTAL_DB_CONNECTION\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"connection\",\"name\":\"rental-db-secret\"}}},{\"name\":\"POD_NAME\",\"valueFrom\":{\"fieldRef\":{\"fieldPath\":\"metadata.name\"}}}],\"image\":\"riot-server:lab9\",\"imagePullPolicy\":\"IfNotPresent\",\"livenessProbe\":{\"failureThreshold\":3,\"periodSeconds\":10,\"tcpSocket\":{\"port\":\"tcp\"}},\"name\":\"server\",\"ports\":[{\"containerPort\":5000,\"name\":\"tcp\"}],\"readinessProbe\":{\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"startupProbe\":{\"failureThreshold\":60,\"periodSeconds\":5,\"tcpSocket\":{\"port\":\"tcp\"}}}],\"terminationGracePeriodSeconds\":30}}}}\n"
+        },
+        "creationTimestamp": "2026-11-30T17:26:49Z",
+        "generation": 6,
+        "name": "riot-server",
+        "namespace": "lab9",
+        "resourceVersion": "1233",
+        "uid": "9f7283e8-9172-403b-9dd5-a6fc88671af0"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 3,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "riot-server"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": 1,
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/restartedAt": "2026-11-30T20:29:02+03:00"
+                },
+                "creationTimestamp": null,
+                "labels": {
+                    "app": "riot-server"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "env": [
+                            {
+                                "name": "APP_MODE",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "APP_MODE",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "SERVER_PORT",
+                                "valueFrom": {
+                                    "configMapKeyRef": {
+                                        "key": "SERVER_PORT",
+                                        "name": "riot-config"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "RENTAL_DB_CONNECTION",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "connection",
+                                        "name": "rental-db-secret"
+                                    }
+                                }
+                            },
+                            {
+                                "name": "POD_NAME",
+                                "valueFrom": {
+                                    "fieldRef": {
+                                        "apiVersion": "v1",
+                                        "fieldPath": "metadata.name"
+                                    }
+                                }
+                            }
+                        ],
+                        "image": "riot-server:lab9",
+                        "imagePullPolicy": "IfNotPresent",
+                        "livenessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "name": "server",
+                        "ports": [
+                            {
+                                "containerPort": 5000,
+                                "name": "tcp",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 3,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "startupProbe": {
+                            "failureThreshold": 60,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "tcpSocket": {
+                                "port": "tcp"
+                            },
+                            "timeoutSeconds": 1
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {},
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 3,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-30T17:28:31Z",
+                "lastUpdateTime": "2026-11-30T17:28:31Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            },
+            {
+                "lastTransitionTime": "2026-11-30T17:26:49Z",
+                "lastUpdateTime": "2026-11-30T17:29:20Z",
+                "message": "ReplicaSet \"riot-server-6cc9cb6f68\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            }
+        ],
+        "observedGeneration": 6,
+        "readyReplicas": 3,
+        "replicas": 3,
+        "updatedReplicas": 3
+    }
+}
+NAME                           READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-2g9l9   1/1     Running       0          17s   10.1.0.18   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-4sdfn   1/1     Running       0          13s   10.1.0.19   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-zv7w6   1/1     Running       0          6s    10.1.0.20   docker-desktop   <none>           <none>
+riot-server-84c459487f-jxj4k   1/1     Terminating   0          30s   10.1.0.16   docker-desktop   <none>           <none>

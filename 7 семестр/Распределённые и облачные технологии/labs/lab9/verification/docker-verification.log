@@ -1,0 +1,51 @@
+**********************
+PowerShell transcript start
+Start time: 20261130201409
+Username: DESKTOP-32GPDPG\Никита Мирон
+RunAs User: DESKTOP-32GPDPG\Никита Мирон
+Configuration Name: 
+Machine: DESKTOP-32GPDPG (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Users\Никита Мирон\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+& ./lab9/Lab01/scripts/verify-docker.ps1
+Process ID: 23572
+PSVersion: 7.6.9
+PSEdition: Core
+GitCommitId: 7.6.9
+OS: Microsoft Windows 10.0.19045
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\verification\docker-verification.log
+5806f7bf89924e0a4062abf66e5d10053de10150e3bffa6dacac84d9f8445096
+85ecb31358b6b7e81b2bd9aee072384ea04b4de02b7d17ee0a8f665723a9b6dc
+6d161157dc92a0a3dc23c3f30aa24e9b1bb5162d88326770ba546d6e63d17ade
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 46 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+lab9-check-24c46d37de-db
+[PASS] Понятная ошибка при недоступной БД
+Результат: успешно 1, ошибок 0
+lab9-check-24c46d37de-db
+[PASS] Готовность предметных операций после восстановления БД
+Результат: успешно 1, ошибок 0
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 58 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+PASS: Linux containers, domain operations, database outage and recovery, APP_MODE
+**********************
+PowerShell transcript end
+End time: 20261130201500
+**********************

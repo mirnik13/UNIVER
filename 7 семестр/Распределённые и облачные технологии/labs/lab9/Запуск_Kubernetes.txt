@@ -1,0 +1,90 @@
+КАК ЗАПУСТИТЬ KUBERNETES ДЛЯ ЛР9
+
+Итоговая проверка 30 ноября 2026 года
+Кластер docker-desktop v1.32.2 уже работает, узел Ready.
+В namespace lab9 оставлены три готовых серверных Pod, SQL Server и PVC Bound.
+Масштабирование, замена Pod, ConfigMap и ошибка образа проверены успешно.
+Повторно включать Kubernetes и менять память для текущего запуска не требуется.
+Разделы 1–3 ниже служат справкой для первоначальной настройки новой среды.
+Для работы с уже запущенным приложением переходите к разделу 6.
+
+1. ПАМЯТЬ
+На компьютере 15,4 GiB RAM, Docker видит около 3,8 GiB.
+Для Kubernetes вместе с SQL Server рекомендуется 8 GB для WSL.
+Откройте файл %USERPROFILE%\.wslconfig, например
+C:\Users\Никита Мирон\.wslconfig.
+Если файла нет — создайте его без расширения .txt.
+В существующем разделе [wsl2] добавьте или измените параметр memory,
+сохранив остальные настройки:
+
+[wsl2]
+memory=8GB
+
+Сохраните работу в Ubuntu и других WSL-дистрибутивах, полностью завершите
+Docker Desktop через Quit. В PowerShell выполните:
+
+wsl --shutdown
+
+Эта команда останавливает все WSL-дистрибутивы. Затем снова откройте Docker Desktop.
+Проверьте доступную память:
+
+docker info --format '{{.MemTotal}}'
+
+2. ВКЛЮЧЕНИЕ КЛАСТЕРА
+Откройте Docker Desktop → Settings (шестеренка) → Kubernetes.
+Включите Enable Kubernetes и нажмите Apply или Apply & Restart.
+Если предлагается выбор провайдера, выберите kubeadm, один узел.
+Дождитесь завершения загрузки образов и состояния Kubernetes Running.
+Первое включение может занять несколько минут и требует доступа в интернет.
+
+3. ПРОВЕРКА
+В PowerShell:
+
+kubectl config get-contexts
+kubectl --context docker-desktop cluster-info
+kubectl --context docker-desktop get nodes
+kubectl --context docker-desktop get storageclass
+
+Должен появиться контекст docker-desktop, узел должен стать Ready,
+должен быть доступен StorageClass для автоматического создания PVC.
+До появления контекста запуск deploy.ps1 не сможет обратиться к кластеру.
+
+4. РАЗВЕРТЫВАНИЕ
+Перейдите в папку проекта:
+
+cd 'E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\Lab01'
+./scripts/deploy.ps1 -Context docker-desktop
+
+Сценарий попросит придумать пароль SQL Server. Используйте не менее 12 символов,
+буквы разного регистра, цифры и специальный символ. Пароль вводится скрыто.
+Дождитесь успешного завершения развертывания.
+
+5. ЭКСПЕРИМЕНТЫ
+Из той же папки:
+
+./scripts/experiments.ps1 -Context docker-desktop
+
+Сценарий выполнит 1 → 3 → 2 → 3 реплики, удаление и замену Pod,
+ConfigMap, ошибку образа и исправление, запросы через внутрикластерный Service.
+Журналы сохраняются в lab9/verification/kubernetes-experiments.log
+и lab9/verification/kubernetes-native.log.
+После успешного завершения останутся три серверные реплики.
+
+6. РУЧНОЙ КЛИЕНТ
+В отдельном терминале оставьте работающим:
+
+kubectl --context docker-desktop -n lab9 port-forward service/riot-server 15000:5000
+
+В другом терминале из lab9/Lab01:
+
+$env:SERVER_HOST='127.0.0.1'
+$env:SERVER_PORT='15000'
+dotnet run --project Client
+
+Выполните поиск Toyota Corolla, аренду для Ivan Petrov и возврат по RentalId.
+После удаления выбранного Pod port-forward может потребоваться запустить заново.
+
+ИСТОЧНИКИ
+https://docs.docker.com/desktop/use-desktop/kubernetes/
+https://docs.docker.com/desktop/features/vmm/
+https://learn.microsoft.com/en-us/windows/wsl/wsl-config

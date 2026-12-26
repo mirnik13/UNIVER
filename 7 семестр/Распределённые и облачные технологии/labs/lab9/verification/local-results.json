@@ -1,0 +1,26 @@
+[
+  {
+    "test": "Domain integration suite",
+    "result": "PASS"
+  },
+  {
+    "test": "Malformed JSON and null over TCP",
+    "result": "PASS"
+  },
+  {
+    "test": "Two processes cannot rent the same car",
+    "result": "PASS"
+  },
+  {
+    "test": "Persistence after process replacement",
+    "result": "PASS"
+  },
+  {
+    "test": "DATABASE_UNAVAILABLE handler with unreachable SQL endpoint",
+    "result": "PASS"
+  },
+  {
+    "test": "Final request after experiments",
+    "result": "PASS"
+  }
+]

@@ -1,0 +1,215 @@
+LAST SEEN   TYPE      REASON                  OBJECT                                   MESSAGE
+6m34s       Normal    SuccessfulCreate        statefulset/rental-db                    create Claim data-rental-db-0 Pod rental-db-0 in StatefulSet rental-db success
+6m34s       Normal    Provisioning            persistentvolumeclaim/data-rental-db-0   External provisioner is provisioning volume for claim "lab9/data-rental-db-0"
+6m34s       Normal    ProvisioningSucceeded   persistentvolumeclaim/data-rental-db-0   Successfully provisioned volume pvc-2ffd7eb4-7b17-40fd-8ced-e676d4a81809
+6m34s       Warning   FailedScheduling        pod/rental-db-0                          0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+6m34s       Normal    ExternalProvisioning    persistentvolumeclaim/data-rental-db-0   Waiting for a volume to be created either by the external provisioner 'docker.io/hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+6m34s       Normal    SuccessfulCreate        statefulset/rental-db                    create Pod rental-db-0 in StatefulSet rental-db successful
+6m33s       Normal    Scheduled               pod/rental-db-0                          Successfully assigned lab9/rental-db-0 to docker-desktop
+6m32s       Normal    Pulled                  pod/rental-db-0                          Container image "mcr.microsoft.com/mssql/server:2022-latest" already present on machine
+6m32s       Normal    Started                 pod/rental-db-0                          Started container sqlserver
+6m32s       Normal    Created                 pod/rental-db-0                          Created container: sqlserver
+6m29s       Warning   Unhealthy               pod/rental-db-0                          Startup probe failed: dial tcp 10.1.0.6:1433: connect: connection refused
+6m24s       Normal    Scheduled               pod/riot-server-c84b5b6c5-p4gj6          Successfully assigned lab9/riot-server-c84b5b6c5-p4gj6 to docker-desktop
+6m24s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-c84b5b6c5 from 0 to 1
+6m24s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-p4gj6
+6m23s       Normal    Created                 pod/riot-server-c84b5b6c5-p4gj6          Created container: server
+6m23s       Normal    Started                 pod/riot-server-c84b5b6c5-p4gj6          Started container server
+6m23s       Normal    Pulled                  pod/riot-server-c84b5b6c5-p4gj6          Container image "riot-server:lab9" already present on machine
+5m29s       Normal    Scheduled               pod/riot-smoke-snlgc                     Successfully assigned lab9/riot-smoke-snlgc to docker-desktop
+5m29s       Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-snlgc
+5m28s       Normal    Created                 pod/riot-smoke-snlgc                     Created container: tests
+5m28s       Normal    Pulled                  pod/riot-smoke-snlgc                     Container image "riot-tests:lab9" already present on machine
+5m28s       Normal    Started                 pod/riot-smoke-snlgc                     Started container tests
+5m15s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-c84b5b6c5 from 1 to 3
+5m15s       Normal    Scheduled               pod/riot-server-c84b5b6c5-787hr          Successfully assigned lab9/riot-server-c84b5b6c5-787hr to docker-desktop
+5m15s       Normal    Scheduled               pod/riot-server-c84b5b6c5-sk697          Successfully assigned lab9/riot-server-c84b5b6c5-sk697 to docker-desktop
+5m15s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-sk697
+5m15s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-787hr
+5m15s       Normal    Completed               job/riot-smoke                           Job completed
+5m14s       Normal    Started                 pod/riot-server-c84b5b6c5-sk697          Started container server
+5m14s       Normal    Started                 pod/riot-server-c84b5b6c5-787hr          Started container server
+5m14s       Normal    Created                 pod/riot-server-c84b5b6c5-sk697          Created container: server
+5m14s       Normal    Pulled                  pod/riot-server-c84b5b6c5-787hr          Container image "riot-server:lab9" already present on machine
+5m14s       Normal    Created                 pod/riot-server-c84b5b6c5-787hr          Created container: server
+5m14s       Normal    Pulled                  pod/riot-server-c84b5b6c5-sk697          Container image "riot-server:lab9" already present on machine
+5m8s        Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-n2tl4
+5m8s        Normal    Scheduled               pod/riot-smoke-n2tl4                     Successfully assigned lab9/riot-smoke-n2tl4 to docker-desktop
+5m7s        Normal    Created                 pod/riot-smoke-n2tl4                     Created container: tests
+5m7s        Normal    Started                 pod/riot-smoke-n2tl4                     Started container tests
+5m7s        Normal    Pulled                  pod/riot-smoke-n2tl4                     Container image "riot-tests:lab9" already present on machine
+4m56s       Normal    Killing                 pod/riot-server-c84b5b6c5-787hr          Stopping container server
+4m56s       Normal    Completed               job/riot-smoke                           Job completed
+4m23s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled down replica set riot-server-c84b5b6c5 from 3 to 2
+4m56s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-787hr
+4m55s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-c84b5b6c5 from 2 to 3
+4m55s       Normal    Scheduled               pod/riot-server-c84b5b6c5-cql8j          Successfully assigned lab9/riot-server-c84b5b6c5-cql8j to docker-desktop
+4m55s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-cql8j
+4m54s       Normal    Pulled                  pod/riot-server-c84b5b6c5-cql8j          Container image "riot-server:lab9" already present on machine
+4m54s       Normal    Created                 pod/riot-server-c84b5b6c5-cql8j          Created container: server
+4m54s       Normal    Started                 pod/riot-server-c84b5b6c5-cql8j          Started container server
+4m48s       Normal    Pulled                  pod/riot-server-c84b5b6c5-h6pcp          Container image "riot-server:lab9" already present on machine
+4m48s       Normal    Created                 pod/riot-server-c84b5b6c5-h6pcp          Created container: server
+4m48s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-h6pcp
+4m48s       Normal    Scheduled               pod/riot-server-c84b5b6c5-h6pcp          Successfully assigned lab9/riot-server-c84b5b6c5-h6pcp to docker-desktop
+4m47s       Normal    Started                 pod/riot-server-c84b5b6c5-h6pcp          Started container server
+4m47s       Normal    Killing                 pod/riot-server-c84b5b6c5-cql8j          Stopping container server
+4m42s       Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-kfbgg
+4m42s       Normal    Scheduled               pod/riot-smoke-kfbgg                     Successfully assigned lab9/riot-smoke-kfbgg to docker-desktop
+4m41s       Normal    Started                 pod/riot-smoke-kfbgg                     Started container tests
+4m41s       Normal    Pulled                  pod/riot-smoke-kfbgg                     Container image "riot-tests:lab9" already present on machine
+4m41s       Normal    Created                 pod/riot-smoke-kfbgg                     Created container: tests
+4m30s       Normal    Completed               job/riot-smoke                           Job completed
+4m29s       Normal    Scheduled               pod/riot-server-84c459487f-m4cnk         Successfully assigned lab9/riot-server-84c459487f-m4cnk to docker-desktop
+4m29s       Normal    SuccessfulCreate        replicaset/riot-server-84c459487f        Created pod: riot-server-84c459487f-m4cnk
+4m29s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-84c459487f from 0 to 1
+4m29s       Normal    Started                 pod/riot-server-84c459487f-m4cnk         Started container server
+4m29s       Normal    Created                 pod/riot-server-84c459487f-m4cnk         Created container: server
+4m29s       Normal    Pulled                  pod/riot-server-84c459487f-m4cnk         Container image "riot-server:lab9" already present on machine
+4m23s       Normal    Started                 pod/riot-server-84c459487f-jxj4k         Started container server
+4m23s       Normal    Scheduled               pod/riot-server-84c459487f-jxj4k         Successfully assigned lab9/riot-server-84c459487f-jxj4k to docker-desktop
+4m23s       Normal    Created                 pod/riot-server-84c459487f-jxj4k         Created container: server
+4m23s       Normal    Pulled                  pod/riot-server-84c459487f-jxj4k         Container image "riot-server:lab9" already present on machine
+4m23s       Normal    SuccessfulCreate        replicaset/riot-server-84c459487f        Created pod: riot-server-84c459487f-jxj4k
+4m23s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-h6pcp
+4m23s       Normal    Killing                 pod/riot-server-c84b5b6c5-h6pcp          Stopping container server
+4m23s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-84c459487f from 1 to 2
+4m17s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-84c459487f from 2 to 3
+4m17s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-sk697
+4m17s       Normal    Killing                 pod/riot-server-c84b5b6c5-sk697          Stopping container server
+4m17s       Normal    SuccessfulCreate        replicaset/riot-server-84c459487f        Created pod: riot-server-84c459487f-mqt6p
+4m17s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled down replica set riot-server-c84b5b6c5 from 2 to 1
+4m17s       Normal    Scheduled               pod/riot-server-84c459487f-mqt6p         Successfully assigned lab9/riot-server-84c459487f-mqt6p to docker-desktop
+4m16s       Normal    Started                 pod/riot-server-84c459487f-mqt6p         Started container server
+4m16s       Normal    Created                 pod/riot-server-84c459487f-mqt6p         Created container: server
+4m16s       Normal    Pulled                  pod/riot-server-84c459487f-mqt6p         Container image "riot-server:lab9" already present on machine
+4m12s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-p4gj6
+4m12s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled down replica set riot-server-c84b5b6c5 from 1 to 0
+4m12s       Normal    Killing                 pod/riot-server-c84b5b6c5-p4gj6          Stopping container server
+4m10s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-2g9l9         Successfully assigned lab9/riot-server-6cc9cb6f68-2g9l9 to docker-desktop
+87s         Normal    ScalingReplicaSet       deployment/riot-server                   (combined from similar events): Scaled up replica set riot-server-65d4f657f from 0 to 1
+4m10s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-2g9l9         Container image "riot-server:lab9" already present on machine
+4m10s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-2g9l9
+4m10s       Normal    Created                 pod/riot-server-6cc9cb6f68-2g9l9         Created container: server
+4m10s       Normal    Started                 pod/riot-server-6cc9cb6f68-2g9l9         Started container server
+4m6s        Normal    Killing                 pod/riot-server-84c459487f-mqt6p         Stopping container server
+4m6s        Normal    SuccessfulDelete        replicaset/riot-server-84c459487f        Deleted pod: riot-server-84c459487f-mqt6p
+4m6s        Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-4sdfn
+4m6s        Normal    Scheduled               pod/riot-server-6cc9cb6f68-4sdfn         Successfully assigned lab9/riot-server-6cc9cb6f68-4sdfn to docker-desktop
+4m5s        Normal    Started                 pod/riot-server-6cc9cb6f68-4sdfn         Started container server
+4m5s        Normal    Pulled                  pod/riot-server-6cc9cb6f68-4sdfn         Container image "riot-server:lab9" already present on machine
+4m5s        Normal    Created                 pod/riot-server-6cc9cb6f68-4sdfn         Created container: server
+3m59s       Normal    SuccessfulDelete        replicaset/riot-server-84c459487f        Deleted pod: riot-server-84c459487f-m4cnk
+3m59s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-zv7w6         Successfully assigned lab9/riot-server-6cc9cb6f68-zv7w6 to docker-desktop
+3m59s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-zv7w6         Container image "riot-server:lab9" already present on machine
+3m59s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-zv7w6
+3m59s       Normal    Killing                 pod/riot-server-84c459487f-m4cnk         Stopping container server
+3m59s       Normal    Created                 pod/riot-server-6cc9cb6f68-zv7w6         Created container: server
+3m58s       Normal    Started                 pod/riot-server-6cc9cb6f68-zv7w6         Started container server
+3m53s       Normal    SuccessfulDelete        replicaset/riot-server-84c459487f        Deleted pod: riot-server-84c459487f-jxj4k
+3m53s       Normal    Killing                 pod/riot-server-84c459487f-jxj4k         Stopping container server
+3m6s        Normal    Killing                 pod/riot-server-6cc9cb6f68-zv7w6         Stopping container server
+3m6s        Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-4sdfn
+3m6s        Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-zv7w6
+3m6s        Normal    Scheduled               pod/riot-smoke-kv5jh                     Successfully assigned lab9/riot-smoke-kv5jh to docker-desktop
+3m6s        Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-kv5jh
+3m6s        Normal    Killing                 pod/riot-server-6cc9cb6f68-4sdfn         Stopping container server
+3m5s        Normal    Started                 pod/riot-smoke-kv5jh                     Started container tests
+3m5s        Normal    Pulled                  pod/riot-smoke-kv5jh                     Container image "riot-tests:lab9" already present on machine
+3m5s        Normal    Created                 pod/riot-smoke-kv5jh                     Created container: tests
+2m53s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-nmndb         Successfully assigned lab9/riot-server-6cc9cb6f68-nmndb to docker-desktop
+2m53s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-9fhr4
+2m53s       Normal    Completed               job/riot-smoke                           Job completed
+2m53s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-9fhr4         Successfully assigned lab9/riot-server-6cc9cb6f68-9fhr4 to docker-desktop
+2m53s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-nmndb
+2m52s       Normal    Started                 pod/riot-server-6cc9cb6f68-nmndb         Started container server
+2m52s       Normal    Created                 pod/riot-server-6cc9cb6f68-nmndb         Created container: server
+2m52s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-nmndb         Container image "riot-server:lab9" already present on machine
+2m52s       Normal    Started                 pod/riot-server-6cc9cb6f68-9fhr4         Started container server
+2m52s       Normal    Created                 pod/riot-server-6cc9cb6f68-9fhr4         Created container: server
+2m52s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-9fhr4         Container image "riot-server:lab9" already present on machine
+2m46s       Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-nn7bt
+2m46s       Normal    Scheduled               pod/riot-smoke-nn7bt                     Successfully assigned lab9/riot-smoke-nn7bt to docker-desktop
+2m45s       Normal    Created                 pod/riot-smoke-nn7bt                     Created container: tests
+2m45s       Normal    Pulled                  pod/riot-smoke-nn7bt                     Container image "riot-tests:lab9" already present on machine
+2m45s       Normal    Started                 pod/riot-smoke-nn7bt                     Started container tests
+2m34s       Normal    Completed               job/riot-smoke                           Job completed
+2m33s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-v8vsh
+2m33s       Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-nmndb
+2m33s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-v8vsh         Successfully assigned lab9/riot-server-6cc9cb6f68-v8vsh to docker-desktop
+2m33s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-6cc9cb6f68 from 2 to 3
+2m33s       Normal    Killing                 pod/riot-server-6cc9cb6f68-nmndb         Stopping container server
+2m32s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-v8vsh         Container image "riot-server:lab9" already present on machine
+2m32s       Normal    Created                 pod/riot-server-6cc9cb6f68-v8vsh         Created container: server
+2m32s       Normal    Started                 pod/riot-server-6cc9cb6f68-v8vsh         Started container server
+2m26s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-tvcm4
+2m26s       Normal    Killing                 pod/riot-server-6cc9cb6f68-2g9l9         Stopping container server
+2m26s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-tvcm4         Successfully assigned lab9/riot-server-6cc9cb6f68-tvcm4 to docker-desktop
+2m25s       Warning   Unhealthy               pod/riot-server-6cc9cb6f68-2g9l9         Readiness probe failed: dial tcp 10.1.0.18:5000: connect: connection refused
+2m19s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-tvcm4         Container image "riot-server:lab9" already present on machine
+2m19s       Normal    Started                 pod/riot-server-6cc9cb6f68-tvcm4         Started container server
+2m19s       Normal    Created                 pod/riot-server-6cc9cb6f68-tvcm4         Created container: server
+2m14s       Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-wts82
+2m14s       Normal    Pulled                  pod/riot-smoke-wts82                     Container image "riot-tests:lab9" already present on machine
+2m14s       Normal    Scheduled               pod/riot-smoke-wts82                     Successfully assigned lab9/riot-smoke-wts82 to docker-desktop
+2m13s       Normal    Created                 pod/riot-smoke-wts82                     Created container: tests
+2m13s       Normal    Started                 pod/riot-smoke-wts82                     Started container tests
+2m3s        Normal    Completed               job/riot-smoke                           Job completed
+2m2s        Normal    Scheduled               pod/riot-server-754686b847-cvhtq         Successfully assigned lab9/riot-server-754686b847-cvhtq to docker-desktop
+2m2s        Normal    SuccessfulCreate        replicaset/riot-server-754686b847        Created pod: riot-server-754686b847-cvhtq
+2m1s        Normal    Started                 pod/riot-server-754686b847-cvhtq         Started container server
+2m1s        Normal    Pulled                  pod/riot-server-754686b847-cvhtq         Container image "riot-server:lab9" already present on machine
+2m1s        Normal    Created                 pod/riot-server-754686b847-cvhtq         Created container: server
+116s        Normal    SuccessfulCreate        replicaset/riot-server-754686b847        Created pod: riot-server-754686b847-8rjs7
+116s        Normal    Scheduled               pod/riot-server-754686b847-8rjs7         Successfully assigned lab9/riot-server-754686b847-8rjs7 to docker-desktop
+116s        Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-tvcm4
+116s        Normal    Killing                 pod/riot-server-6cc9cb6f68-tvcm4         Stopping container server
+115s        Normal    Started                 pod/riot-server-754686b847-8rjs7         Started container server
+115s        Normal    Created                 pod/riot-server-754686b847-8rjs7         Created container: server
+115s        Normal    Pulled                  pod/riot-server-754686b847-8rjs7         Container image "riot-server:lab9" already present on machine
+110s        Normal    Killing                 pod/riot-server-6cc9cb6f68-9fhr4         Stopping container server
+110s        Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-9fhr4
+110s        Normal    SuccessfulCreate        replicaset/riot-server-754686b847        Created pod: riot-server-754686b847-6bnfx
+110s        Normal    Scheduled               pod/riot-server-754686b847-6bnfx         Successfully assigned lab9/riot-server-754686b847-6bnfx to docker-desktop
+109s        Normal    Started                 pod/riot-server-754686b847-6bnfx         Started container server
+109s        Normal    Pulled                  pod/riot-server-754686b847-6bnfx         Container image "riot-server:lab9" already present on machine
+109s        Normal    Created                 pod/riot-server-754686b847-6bnfx         Created container: server
+105s        Normal    Killing                 pod/riot-server-6cc9cb6f68-v8vsh         Stopping container server
+105s        Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-v8vsh
+104s        Normal    SuccessfulCreate        replicaset/riot-server-dcff87646         Created pod: riot-server-dcff87646-88xm4
+104s        Normal    Scheduled               pod/riot-server-dcff87646-88xm4          Successfully assigned lab9/riot-server-dcff87646-88xm4 to docker-desktop
+103s        Normal    Pulling                 pod/riot-server-dcff87646-88xm4          Pulling image "riot-server:missing-lab9"
+102s        Warning   Failed                  pod/riot-server-dcff87646-88xm4          Error: ImagePullBackOff
+102s        Warning   Failed                  pod/riot-server-dcff87646-88xm4          Failed to pull image "riot-server:missing-lab9": Error response from daemon: pull access denied for riot-server, repository does not exist or may require 'docker login'
+102s        Warning   Failed                  pod/riot-server-dcff87646-88xm4          Error: ErrImagePull
+102s        Normal    BackOff                 pod/riot-server-dcff87646-88xm4          Back-off pulling image "riot-server:missing-lab9"
+101s        Normal    SuccessfulDelete        replicaset/riot-server-dcff87646         Deleted pod: riot-server-dcff87646-88xm4
+100s        Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-fbk76
+100s        Normal    Started                 pod/riot-smoke-fbk76                     Started container tests
+100s        Normal    Created                 pod/riot-smoke-fbk76                     Created container: tests
+100s        Normal    Pulled                  pod/riot-smoke-fbk76                     Container image "riot-tests:lab9" already present on machine
+100s        Normal    Scheduled               pod/riot-smoke-fbk76                     Successfully assigned lab9/riot-smoke-fbk76 to docker-desktop
+88s         Normal    Completed               job/riot-smoke                           Job completed
+87s         Normal    Scheduled               pod/riot-server-65d4f657f-k4zq8          Successfully assigned lab9/riot-server-65d4f657f-k4zq8 to docker-desktop
+87s         Normal    SuccessfulCreate        replicaset/riot-server-65d4f657f         Created pod: riot-server-65d4f657f-k4zq8
+86s         Normal    Created                 pod/riot-server-65d4f657f-k4zq8          Created container: server
+86s         Normal    Started                 pod/riot-server-65d4f657f-k4zq8          Started container server
+86s         Normal    Pulled                  pod/riot-server-65d4f657f-k4zq8          Container image "riot-server:lab9" already present on machine
+81s         Normal    SuccessfulDelete        replicaset/riot-server-754686b847        Deleted pod: riot-server-754686b847-8rjs7
+81s         Normal    SuccessfulCreate        replicaset/riot-server-65d4f657f         Created pod: riot-server-65d4f657f-m7tfc
+81s         Normal    Created                 pod/riot-server-65d4f657f-m7tfc          Created container: server
+81s         Normal    Killing                 pod/riot-server-754686b847-8rjs7         Stopping container server
+81s         Normal    Pulled                  pod/riot-server-65d4f657f-m7tfc          Container image "riot-server:lab9" already present on machine
+81s         Normal    Scheduled               pod/riot-server-65d4f657f-m7tfc          Successfully assigned lab9/riot-server-65d4f657f-m7tfc to docker-desktop
+80s         Normal    Started                 pod/riot-server-65d4f657f-m7tfc          Started container server
+80s         Warning   Unhealthy               pod/riot-server-754686b847-8rjs7         Readiness probe failed: dial tcp 10.1.0.29:5000: i/o timeout
+75s         Normal    Scheduled               pod/riot-server-65d4f657f-lc9tq          Successfully assigned lab9/riot-server-65d4f657f-lc9tq to docker-desktop
+75s         Normal    Pulled                  pod/riot-server-65d4f657f-lc9tq          Container image "riot-server:lab9" already present on machine
+75s         Normal    Created                 pod/riot-server-65d4f657f-lc9tq          Created container: server
+75s         Normal    Started                 pod/riot-server-65d4f657f-lc9tq          Started container server
+75s         Normal    SuccessfulCreate        replicaset/riot-server-65d4f657f         Created pod: riot-server-65d4f657f-lc9tq
+75s         Normal    SuccessfulDelete        replicaset/riot-server-754686b847        Deleted pod: riot-server-754686b847-6bnfx
+75s         Warning   Unhealthy               pod/riot-server-754686b847-6bnfx         Readiness probe failed: dial tcp 10.1.0.30:5000: connect: connection refused
+75s         Normal    Killing                 pod/riot-server-754686b847-6bnfx         Stopping container server
+69s         Normal    Killing                 pod/riot-server-754686b847-cvhtq         Stopping container server
+69s         Normal    SuccessfulDelete        replicaset/riot-server-754686b847        Deleted pod: riot-server-754686b847-cvhtq

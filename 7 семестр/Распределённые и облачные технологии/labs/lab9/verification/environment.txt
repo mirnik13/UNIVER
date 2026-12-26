@@ -1,0 +1,16 @@
+Итоговая проверка 30 ноября 2026 года
+Docker Engine 28.3.2: OK
+Kubernetes v1.32.2: OK
+Context docker-desktop; node Ready
+StorageClass hostpath; PVC Bound
+Ready replicas: 3
+Ready Service endpoints: 3
+APP_MODE=kubernetes
+Image riot-server:lab9
+Scaling 1-3-2-3: PASS
+Pod replacement with new UID: PASS
+ConfigMap update in 3 Pods: PASS
+Bad image and recovery: PASS
+In-cluster checks: 24 PASS
+Host port-forward checks: 6 PASS
+Kubernetes allocatable memory: 3907456Ki

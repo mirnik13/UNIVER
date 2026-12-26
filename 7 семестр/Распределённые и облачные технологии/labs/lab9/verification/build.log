@@ -1,0 +1,13 @@
+  Определение проектов для восстановления...
+  Все проекты обновлены для восстановления.
+  Contracts -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\Lab01\Contracts\bin\Debug\net8.0\Contracts.dll
+  ServerSemaphore -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\Lab01\Semaphore\bin\Debug\net8.0\ServerSemaphore.dll
+  Server -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\Lab01\Server\bin\Debug\net8.0\Server.dll
+  Client -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\Lab01\Client\bin\Debug\net8.0\Client.dll
+  Lab01.Tests -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\Lab01\Tests\bin\Debug\net8.0\Lab01.Tests.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:03.45

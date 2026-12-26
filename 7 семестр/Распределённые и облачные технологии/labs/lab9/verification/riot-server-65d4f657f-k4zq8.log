@@ -1,0 +1,363 @@
+[CONFIG] Application mode: kubernetes; Instance: riot-server-65d4f657f-k4zq8; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:31:48.113] Node 1 → AVAILABLE
+[17:31:48.118] Node 2 → AVAILABLE
+[17:31:48.118] Node 3 → AVAILABLE
+[17:31:48.118] Node 4 → AVAILABLE
+[17:31:48.118] Node 5 → AVAILABLE
+[17:31:48.119] Election started
+[17:31:48.120] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+Client 3 подключился
+Client 3 отключился
+Client 4 подключился
+Client 4 отключился
+Client 5 подключился
+Client 5 отключился
+Client 6 подключился
+Client 6 отключился
+Client 7 подключился
+Client 7 отключился
+Client 8 подключился
+Client 8 отключился
+Client 9 подключился
+Client 9 отключился
+Client 10 подключился
+Client 10 отключился
+Client 11 подключился
+Client 11 отключился
+Client 12 подключился
+Client 12 отключился
+Client 13 подключился
+Client 13 отключился
+Client 14 подключился
+Client 14 отключился
+Client 15 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:26.765] Client 15 → START (Op: SearchCar, TaskId: 15, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:26.787] Client 15 → END (Op: SearchCar, TaskId: 15, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:26.802] Client 15 → START (Op: CreateRental, TaskId: 15, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:26.813] Client 15 → LOCK WAIT (Op: CreateRental, TaskId: 16, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:26.813] Client 15 → LOCK ENTERED (Op: CreateRental, TaskId: 16, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:26.813] Client 15 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 16, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.877] Client 15 → COMMIT SUCCESS (Op: CreateRental, TaskId: 16, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.883] Client 15 → Данные скопированы в REPLICA (Op: Replication, TaskId: 16, ThreadId: 6)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.883] Client 15 → UNLOCK (Op: CreateRental, TaskId: 16, ThreadId: 6)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:22 Time:17:32:28.883
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.889] Client 15 → END (Op: CreateRental, TaskId: 15, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.892] Client 15 → START (Op: SearchCar, TaskId: 15, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.893] Client 15 → END (Op: SearchCar, TaskId: 15, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.900] Client 15 → START (Op: ReturnCar, TaskId: 15, ThreadId: 8)
+[PUBLISHER] Публикация события CarReturned...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.911] System → COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 8)
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:22 Time:17:32:28.911
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.911] Client 15 → END (Op: ReturnCar, TaskId: 15, ThreadId: 8)
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.913] Client 15 → START (Op: SearchCar, TaskId: 15, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.915] Client 15 → END (Op: SearchCar, TaskId: 15, ThreadId: 6)
+Client 15 отключился
+Client 16 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.931] Client 16 → START (Op: SearchCar, TaskId: 17, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.932] Client 16 → END (Op: SearchCar, TaskId: 17, ThreadId: 8)
+Client 16 отключился
+Client 17 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.946] Client 17 → START (Op: SearchCar, TaskId: 18, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.947] Client 17 → END (Op: SearchCar, TaskId: 18, ThreadId: 6)
+Client 17 отключился
+Client 18 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.960] Client 18 → START (Op: CreateRental, TaskId: 19, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.962] Client 18 → LOCK WAIT (Op: CreateRental, TaskId: 20, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.962] Client 18 → LOCK ENTERED (Op: CreateRental, TaskId: 20, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:28.962] Client 18 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 20, ThreadId: 6)
+Client 19 подключился
+Client 19 отключился
+   -> [LoggerService] Записано в лог: RentalCreated для ID 22
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: CarReturned для ID 22
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 22
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.970] Client 18 → COMMIT SUCCESS (Op: CreateRental, TaskId: 20, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.975] Client 18 → Данные скопированы в REPLICA (Op: Replication, TaskId: 20, ThreadId: 6)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.975] Client 18 → UNLOCK (Op: CreateRental, TaskId: 20, ThreadId: 6)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:23 Time:17:32:31.975
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.975] Client 18 → END (Op: CreateRental, TaskId: 19, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.977] Client 18 → START (Op: CancelRental, TaskId: 19, ThreadId: 6)
+[PUBLISHER] Публикация события RentalCancelled...
+[BROKER 'MainBroker'] Получено событие: [RentalCancelled] ID:23 Time:17:32:31.987
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.987] System → COMMIT SUCCESS (Op: RentalCancelled, TaskId: N/A, ThreadId: 6)
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику NotificationService (Попытка 1)...
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.988] Client 18 → END (Op: CancelRental, TaskId: 19, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.990] Client 18 → START (Op: CancelRental, TaskId: 19, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:31.995] Client 18 → END (Op: CancelRental, TaskId: 19, ThreadId: 6)
+Client 18 отключился
+Client 20 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:32.008] Client 20 → START (Op: CreateRental, TaskId: 22, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:32.013] Client 20 → LOCK WAIT (Op: CreateRental, TaskId: 23, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:32.013] Client 20 → LOCK ENTERED (Op: CreateRental, TaskId: 23, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:32.013] Client 20 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 23, ThreadId: 6)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 23
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: RentalCancelled для ID 23
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 23
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 23
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCancelled.
+Client 21 подключился
+Client 21 отключился
+Client 22 подключился
+Client 22 отключился
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.017] Client 20 → ROLLBACK: Искусственный сбой БД! (Op: CreateRental, TaskId: 23, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.017] Client 20 → UNLOCK (Op: CreateRental, TaskId: 23, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.017] Client 20 → END (Op: CreateRental, TaskId: 22, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.019] Client 20 → START (Op: SearchCar, TaskId: 22, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.021] Client 20 → END (Op: SearchCar, TaskId: 22, ThreadId: 6)
+Client 20 отключился
+Client 23 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.048] Client 23 → START (Op: SearchCar, TaskId: 26, ThreadId: 9)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.050] Client 23 → END (Op: SearchCar, TaskId: 26, ThreadId: 9)
+Client 24 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.053] Client 24 → START (Op: SearchCar, TaskId: 27, ThreadId: 9)
+Client 25 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.055] Client 25 → START (Op: SearchCar, TaskId: 28, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.056] Client 24 → END (Op: SearchCar, TaskId: 27, ThreadId: 9)
+Client 26 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.059] Client 26 → START (Op: SearchCar, TaskId: 29, ThreadId: 9)
+Client 27 подключился
+Client 28 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.060] Client 28 → START (Op: SearchCar, TaskId: 30, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.060] Client 27 → START (Op: SearchCar, TaskId: 31, ThreadId: 6)
+Client 29 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.062] Client 29 → START (Op: SearchCar, TaskId: 32, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.064] Client 25 → END (Op: SearchCar, TaskId: 28, ThreadId: 10)
+Client 30 подключился
+Client 23 отключился
+Client 31 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.068] Client 31 → START (Op: SearchCar, TaskId: 34, ThreadId: 12)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.068] Client 30 → START (Op: SearchCar, TaskId: 33, ThreadId: 10)
+Client 32 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.069] Client 28 → END (Op: SearchCar, TaskId: 30, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.069] Client 32 → START (Op: SearchCar, TaskId: 35, ThreadId: 13)
+Client 24 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.073] Client 27 → END (Op: SearchCar, TaskId: 31, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.076] Client 29 → END (Op: SearchCar, TaskId: 32, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.078] Client 30 → END (Op: SearchCar, TaskId: 33, ThreadId: 10)
+Client 33 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.080] Client 33 → START (Op: SearchCar, TaskId: 36, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.081] Client 31 → END (Op: SearchCar, TaskId: 34, ThreadId: 12)
+Client 28 отключился
+Client 34 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.081] Client 34 → START (Op: SearchCar, TaskId: 37, ThreadId: 10)
+Client 25 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.083] Client 32 → END (Op: SearchCar, TaskId: 35, ThreadId: 13)
+Client 35 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.084] Client 35 → START (Op: SearchCar, TaskId: 38, ThreadId: 13)
+Client 36 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.087] Client 33 → END (Op: SearchCar, TaskId: 36, ThreadId: 6)
+Client 37 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.090] Client 34 → END (Op: SearchCar, TaskId: 37, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.090] Client 26 → END (Op: SearchCar, TaskId: 29, ThreadId: 9)
+Client 38 подключился
+Client 39 подключился
+Client 40 подключился
+Client 41 подключился
+Client 42 подключился
+Client 43 подключился
+Client 44 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.099] Client 36 → START (Op: SearchCar, TaskId: 39, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.099] Client 43 → START (Op: SearchCar, TaskId: 46, ThreadId: 9)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.099] Client 44 → START (Op: SearchCar, TaskId: 47, ThreadId: 14)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.099] Client 39 → START (Op: SearchCar, TaskId: 42, ThreadId: 12)
+Client 30 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.102] Client 38 → START (Op: SearchCar, TaskId: 41, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.102] Client 37 → START (Op: SearchCar, TaskId: 40, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.102] Client 40 → START (Op: SearchCar, TaskId: 43, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.104] Client 44 → END (Op: SearchCar, TaskId: 47, ThreadId: 14)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.104] Client 36 → END (Op: SearchCar, TaskId: 39, ThreadId: 6)
+Client 29 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.106] Client 41 → START (Op: SearchCar, TaskId: 44, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.106] Client 42 → START (Op: SearchCar, TaskId: 45, ThreadId: 15)
+Client 27 отключился
+Client 31 отключился
+Client 45 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.106] Client 45 → START (Op: SearchCar, TaskId: 48, ThreadId: 14)
+Client 33 отключился
+Client 46 подключился
+Client 47 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.110] Client 47 → START (Op: SearchCar, TaskId: 49, ThreadId: 16)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.110] Client 39 → END (Op: SearchCar, TaskId: 42, ThreadId: 12)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.110] Client 46 → START (Op: SearchCar, TaskId: 50, ThreadId: 12)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.111] Client 43 → END (Op: SearchCar, TaskId: 46, ThreadId: 9)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.112] Client 38 → END (Op: SearchCar, TaskId: 41, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.112] Client 40 → END (Op: SearchCar, TaskId: 43, ThreadId: 11)
+Client 48 подключился
+Client 49 подключился
+Client 50 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.112] Client 37 → END (Op: SearchCar, TaskId: 40, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.113] Client 48 → START (Op: SearchCar, TaskId: 52, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.113] Client 50 → START (Op: SearchCar, TaskId: 51, ThreadId: 9)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.113] Client 49 → START (Op: SearchCar, TaskId: 53, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.113] Client 41 → END (Op: SearchCar, TaskId: 44, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.113] Client 42 → END (Op: SearchCar, TaskId: 45, ThreadId: 15)
+Client 51 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.115] Client 47 → END (Op: SearchCar, TaskId: 49, ThreadId: 16)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.115] Client 45 → END (Op: SearchCar, TaskId: 48, ThreadId: 14)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.115] Client 51 → START (Op: SearchCar, TaskId: 54, ThreadId: 15)
+Client 52 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.117] Client 52 → START (Op: SearchCar, TaskId: 55, ThreadId: 16)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.117] Client 50 → END (Op: SearchCar, TaskId: 51, ThreadId: 9)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.118] Client 46 → END (Op: SearchCar, TaskId: 50, ThreadId: 12)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.118] Client 48 → END (Op: SearchCar, TaskId: 52, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.119] Client 49 → END (Op: SearchCar, TaskId: 53, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.120] Client 52 → END (Op: SearchCar, TaskId: 55, ThreadId: 16)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.121] Client 51 → END (Op: SearchCar, TaskId: 54, ThreadId: 15)
+Client 53 подключился
+Client 54 подключился
+Client 55 подключился
+Client 56 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.121] Client 53 → START (Op: SearchCar, TaskId: 56, ThreadId: 15)
+Client 42 отключился
+Client 38 отключился
+Client 37 отключился
+Client 50 отключился
+Client 46 отключился
+Client 43 отключился
+Client 39 отключился
+Client 48 отключился
+Client 40 отключился
+Client 45 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.123] Client 56 → START (Op: SearchCar, TaskId: 57, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.123] Client 54 → START (Op: SearchCar, TaskId: 58, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.125] Client 55 → START (Op: SearchCar, TaskId: 59, ThreadId: 16)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.125] Client 53 → END (Op: SearchCar, TaskId: 56, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.125] Client 56 → END (Op: SearchCar, TaskId: 57, ThreadId: 8)
+Client 36 отключился
+Client 57 подключился
+Client 58 подключился
+Client 59 подключился
+Client 60 подключился
+Client 49 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.127] Client 57 → START (Op: SearchCar, TaskId: 61, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.127] Client 59 → START (Op: SearchCar, TaskId: 62, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.127] Client 55 → END (Op: SearchCar, TaskId: 59, ThreadId: 16)
+Client 61 подключился
+Client 62 подключился
+Client 63 подключился
+Client 64 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.127] Client 64 → START (Op: SearchCar, TaskId: 63, ThreadId: 16)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.128] Client 57 → END (Op: SearchCar, TaskId: 61, ThreadId: 15)
+Client 44 отключился
+Client 32 отключился
+Client 34 отключился
+Client 65 подключился
+Client 26 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.129] Client 61 → START (Op: SearchCar, TaskId: 65, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.131] Client 35 → END (Op: SearchCar, TaskId: 38, ThreadId: 13)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.131] Client 54 → END (Op: SearchCar, TaskId: 58, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.132] Client 61 → END (Op: SearchCar, TaskId: 65, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.132] Client 60 → START (Op: SearchCar, TaskId: 60, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.132] Client 65 → START (Op: SearchCar, TaskId: 64, ThreadId: 11)
+Client 66 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.133] Client 59 → END (Op: SearchCar, TaskId: 62, ThreadId: 8)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.133] Client 58 → START (Op: SearchCar, TaskId: 66, ThreadId: 8)
+Client 47 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.134] Client 60 → END (Op: SearchCar, TaskId: 60, ThreadId: 15)
+Client 67 подключился
+Client 41 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.134] Client 66 → START (Op: SearchCar, TaskId: 67, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.134] Client 62 → START (Op: SearchCar, TaskId: 68, ThreadId: 9)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.134] Client 63 → START (Op: SearchCar, TaskId: 70, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.135] Client 58 → END (Op: SearchCar, TaskId: 66, ThreadId: 8)
+Client 57 отключился
+Client 52 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.138] Client 65 → END (Op: SearchCar, TaskId: 64, ThreadId: 11)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.138] Client 62 → END (Op: SearchCar, TaskId: 68, ThreadId: 9)
+Client 53 отключился
+Client 56 отключился
+Client 55 отключился
+Client 58 отключился
+Client 61 отключился
+Client 68 подключился
+Client 59 отключился
+Client 69 подключился
+Client 60 отключился
+Client 54 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.138] Client 68 → START (Op: SearchCar, TaskId: 72, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.138] Client 69 → START (Op: SearchCar, TaskId: 71, ThreadId: 9)
+Client 35 отключился
+Client 51 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.139] Client 67 → START (Op: SearchCar, TaskId: 69, ThreadId: 14)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.140] Client 66 → END (Op: SearchCar, TaskId: 67, ThreadId: 10)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.141] Client 69 → END (Op: SearchCar, TaskId: 71, ThreadId: 9)
+Client 62 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.141] Client 68 → END (Op: SearchCar, TaskId: 72, ThreadId: 6)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.141] Client 67 → END (Op: SearchCar, TaskId: 69, ThreadId: 14)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.142] Client 63 → END (Op: SearchCar, TaskId: 70, ThreadId: 15)
+Client 65 отключился
+Client 70 подключился
+Client 66 отключился
+Client 71 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.144] Client 70 → START (Op: SearchCar, TaskId: 73, ThreadId: 15)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.144] Client 71 → START (Op: SearchCar, TaskId: 74, ThreadId: 14)
+Client 69 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.145] Client 71 → END (Op: SearchCar, TaskId: 74, ThreadId: 14)
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.145] Client 70 → END (Op: SearchCar, TaskId: 73, ThreadId: 15)
+Client 72 подключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.146] Client 72 → START (Op: SearchCar, TaskId: 75, ThreadId: 15)
+Client 63 отключился
+Client 67 отключился
+Client 68 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.147] Client 72 → END (Op: SearchCar, TaskId: 75, ThreadId: 15)
+Client 70 отключился
+Client 71 отключился
+[Instance: riot-server-65d4f657f-k4zq8] [17:32:35.148] Client 64 → END (Op: SearchCar, TaskId: 63, ThreadId: 16)
+Client 72 отключился
+Client 64 отключился
+Client 73 подключился
+Client 73 отключился
+Client 74 подключился
+Client 74 отключился
+Client 75 подключился
+Client 75 отключился
+Client 76 подключился
+Client 76 отключился
+Client 77 подключился
+Client 77 отключился
+Client 78 подключился
+Client 78 отключился
+Client 79 подключился
+Client 79 отключился
+Client 80 подключился
+Client 80 отключился
+Client 81 подключился
+Client 81 отключился
+Client 82 подключился
+Client 82 отключился
+Client 83 подключился
+Client 83 отключился
+Client 84 подключился
+Client 84 отключился

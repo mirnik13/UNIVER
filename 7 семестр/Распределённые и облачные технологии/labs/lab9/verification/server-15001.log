@@ -1,0 +1,47 @@
+[CONFIG] Application mode: kubernetes; Instance: local-check-15001; Port: 15001
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[20:18:11.440] Node 1 → AVAILABLE
+[20:18:11.447] Node 2 → AVAILABLE
+[20:18:11.447] Node 3 → AVAILABLE
+[20:18:11.447] Node 4 → AVAILABLE
+[20:18:11.447] Node 5 → AVAILABLE
+[20:18:11.448] Election started
+[20:18:11.449] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 15001
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+[Instance: local-check-15001] [20:18:21.732] Client 2 → START (Op: CreateRental, TaskId: 2, ThreadId: 10)
+[Instance: local-check-15001] [20:18:21.753] Client 2 → LOCK WAIT (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15001] [20:18:21.753] Client 2 → LOCK ENTERED (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15001] [20:18:21.753] Client 2 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15001] [20:18:24.770] Client 2 → END (Op: CreateRental, TaskId: 2, ThreadId: 5)
+Client 2 отключился
+Client 3 подключился
+[Instance: local-check-15001] [20:18:24.793] Client 3 → START (Op: ReturnCar, TaskId: 4, ThreadId: 7)
+[PUBLISHER] Публикация события CarReturned...
+[Instance: local-check-15001] [20:18:24.799] System → COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 7)
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:19 Time:17:18:24.799
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: local-check-15001] [20:18:24.801] Client 3 → END (Op: ReturnCar, TaskId: 4, ThreadId: 7)
+Client 3 отключился
+   -> [LoggerService] Записано в лог: CarReturned для ID 19
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+Client 4 подключился
+[Instance: local-check-15001] [20:18:28.397] Client 4 → START (Op: CancelRental, TaskId: 5, ThreadId: 7)
+[PUBLISHER] Публикация события RentalCancelled...
+[BROKER 'MainBroker'] Получено событие: [RentalCancelled] ID:20 Time:17:18:28.411
+[Instance: local-check-15001] [20:18:28.411] System → COMMIT SUCCESS (Op: RentalCancelled, TaskId: N/A, ThreadId: 7)
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику NotificationService (Попытка 1)...
+[Instance: local-check-15001] [20:18:28.411] Client 4 → END (Op: CancelRental, TaskId: 5, ThreadId: 7)
+Client 4 отключился
+   -> [LoggerService] Записано в лог: RentalCancelled для ID 20
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.

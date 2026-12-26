@@ -1,0 +1,24 @@
+[PASS] Конфигурация по умолчанию
+[PASS] Конфигурация Kubernetes
+[PASS] Пустой режим
+[PASS] Невалидные порты
+[20:14:26.660] Node 1 → AVAILABLE
+[20:14:26.668] Node 2 → AVAILABLE
+[20:14:26.668] Node 3 → AVAILABLE
+[20:14:26.668] Node 4 → AVAILABLE
+[20:14:26.668] Node 5 → AVAILABLE
+[20:14:26.669] Election started
+[20:14:26.670] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+[PASS] Корректный запрос времени
+[PASS] Неизвестная операция
+[PASS] Пустая модель
+[PASS] Некорректный период аренды
+[PASS] Некорректный номер аренды
+[PASS] Недоступный сервер
+Результат: успешно 10, ошибок 0

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Client/Client.csproj" />
+  <Project Path="Contracts/Contracts.csproj" />
+  <Project Path="Semaphore/ServerSemaphore.csproj" Id="ee1e92c2-b221-42e9-87ad-e5398fdbbec8" />
+  <Project Path="Server/Server.csproj" />
+  <Project Path="Tests/Lab01.Tests.csproj" />
+</Solution>

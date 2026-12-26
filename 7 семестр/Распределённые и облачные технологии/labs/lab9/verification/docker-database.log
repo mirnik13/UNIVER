@@ -1,0 +1,878 @@
+SQL Server 2022 will run as non-root by default.
+This container is running as user mssql.
+To learn more visit https://go.microsoft.com/fwlink/?linkid=2099216.
+2026-11-30 17:14:12.30 Server      Setup step is copying system data file 'C:\templatedata\master.mdf' to '/var/opt/mssql/data/master.mdf'.
+
+2026-11-30 17:14:12.32 Server      Did not find an existing master data file /var/opt/mssql/data/master.mdf, copying the missing default master and other system database files. If you have moved the database location, but not moved the database files, startup may fail. To repair: shutdown SQL Server, move the master database to configured location, and restart.
+
+2026-11-30 17:14:12.32 Server      Setup step is copying system data file 'C:\templatedata\mastlog.ldf' to '/var/opt/mssql/data/mastlog.ldf'.
+
+2026-11-30 17:14:12.32 Server      Setup step is copying system data file 'C:\templatedata\model.mdf' to '/var/opt/mssql/data/model.mdf'.
+
+2026-11-30 17:14:12.33 Server      Setup step is copying system data file 'C:\templatedata\modellog.ldf' to '/var/opt/mssql/data/modellog.ldf'.
+
+2026-11-30 17:14:12.34 Server      Setup step is copying system data file 'C:\templatedata\msdbdata.mdf' to '/var/opt/mssql/data/msdbdata.mdf'.
+
+2026-11-30 17:14:12.35 Server      Setup step is copying system data file 'C:\templatedata\msdblog.ldf' to '/var/opt/mssql/data/msdblog.ldf'.
+
+2026-11-30 17:14:12.36 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_replicatedmaster.mdf' to '/var/opt/mssql/data/model_replicatedmaster.mdf'.
+
+2026-11-30 17:14:12.36 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_replicatedmaster.ldf' to '/var/opt/mssql/data/model_replicatedmaster.ldf'.
+
+2026-11-30 17:14:12.37 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_msdbdata.mdf' to '/var/opt/mssql/data/model_msdbdata.mdf'.
+
+2026-11-30 17:14:12.38 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_msdblog.ldf' to '/var/opt/mssql/data/model_msdblog.ldf'.
+
+2026-11-30 17:14:12.40 Server      Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) 
+
+	Mar 13 2026 00:15:17 
+
+	Copyright (C) 2022 Microsoft Corporation
+
+	Developer Edition (64-bit) on Linux (Ubuntu 22.04.5 LTS) <X64>
+
+2026-11-30 17:14:12.40 Server      UTC adjustment: 0:00
+
+2026-11-30 17:14:12.40 Server      (c) Microsoft Corporation.
+
+2026-11-30 17:14:12.40 Server      All rights reserved.
+
+2026-11-30 17:14:12.40 Server      Server process ID is 516.
+
+2026-11-30 17:14:12.40 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
+
+2026-11-30 17:14:12.40 Server      Registry startup parameters: 
+
+	 -d /var/opt/mssql/data/master.mdf
+
+	 -l /var/opt/mssql/data/mastlog.ldf
+
+	 -e /var/opt/mssql/log/errorlog
+
+2026-11-30 17:14:12.41 Server      SQL Server detected 1 sockets with 8 cores per socket and 16 logical processors per socket, 16 total logical processors; using 16 logical processors based on SQL Server licensing. This is an informational message; no user action is required.
+
+2026-11-30 17:14:12.41 Server      SQL Server is starting at normal priority base (=7). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:12.41 Server      Detected 3132 MB of RAM, 2414 MB of available memory, 2414 MB of available page file. This is an informational message; no user action is required.
+
+2026-11-30 17:14:12.41 Server      Using conventional memory in the memory manager.
+
+2026-11-30 17:14:12.41 Server      Detected pause instruction latency: 32 cycles.
+
+2026-11-30 17:14:12.41 Server      SQL Server detected the following NUMA node configuration (NUMA Node number 0, Processor Group number 0, CPU Mask 0x000000000000ffff).
+
+2026-11-30 17:14:12.41 Server      Page exclusion bitmap is enabled.
+
+2026-11-30 17:14:12.47 Server      Buffer pool extension is not supported on Linux platform.
+
+2026-11-30 17:14:12.48 Server      Buffer Pool: Allocating 4194304 bytes for 378351 hashPages.
+
+2026-11-30 17:14:12.58 Server      Buffer pool extension is already disabled. No action is necessary.
+
+2026-11-30 17:14:12.91 Server      Installing Client TLS certificates to the store.
+
+2026-11-30 17:14:12.92 Server      CPU vectorization level(s) detected:  SSE SSE2 SSE3 SSSE3 SSE41 SSE42 AVX AVX2 POPCNT BMI1 BMI2
+
+2026-11-30 17:14:12.97 Server      Successfully initialized the TLS configuration. Allowed TLS protocol versions are ['1.0 1.1 1.2']. Allowed TLS ciphers are ['ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA:ECDHE-ECDSA-AES128-SHA:AES256-GCM-SHA384:AES128-GCM-SHA256:AES256-SHA256:AES128-SHA256:AES256-SHA:AES128-SHA:!DHE-RSA-AES256-GCM-SHA384:!DHE-RSA-AES128-GCM-SHA256:!DHE-RSA-AES256-SHA:!DHE-RSA-AES128-SHA'].
+
+2026-11-30 17:14:12.99 Server      Query Store settings initialized with enabled = 1, 
+
+2026-11-30 17:14:13.00 Server      The maximum number of dedicated administrator connections for this instance is '1'
+
+2026-11-30 17:14:13.01 Server      Node configuration: node 0: CPU mask: 0x000000000000ffff:0 Active CPU mask: 0x000000000000ffff:0. This message provides a description of the NUMA configuration for this computer. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:13.03 Server      Using dynamic lock allocation.  Initial allocation of 2500 Lock blocks and 5000 Lock Owner blocks per node.  This is an informational message only.  No user action is required.
+
+2026-11-30 17:14:13.03 Server      Lock partitioning is enabled.  This is an informational message only. No user action is required.
+
+2026-11-30 17:14:13.08 Server      In-Memory OLTP initialized on lowend machine.
+
+2026-11-30 17:14:13.11 Server      [INFO] Created Extended Events session 'hkenginexesession'
+
+2026-11-30 17:14:13.11 Server      Database Instant File Initialization: enabled. For security and performance considerations see the topic 'Database Instant File Initialization' in SQL Server Books Online. This is an informational message only. No user action is required.
+
+ForceFlush is enabled for this instance. 
+
+2026-11-30 17:14:13.14 Server      Total Log Writer threads: 2. This is an informational message; no user action is required.
+
+2026-11-30 17:14:13.15 Server      CLR version v4.0.30319 loaded.
+
+2026-11-30 17:14:13.15 Server      clwb is selected for pmem flush operation.
+
+2026-11-30 17:14:13.16 Server      Software Usage Metrics is disabled.
+
+Failed to open password policy registry path. Using default password policy values.2026-11-30 17:14:13.17 spid43s     [1]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:13.18 spid43s     Starting up database 'master'.
+
+BulkAdmin AllowedPathsList cleared (path filtering disabled)ForceFlush feature is enabled for log durability.
+
+2026-11-30 17:14:13.30 spid43s     Converting database 'master' from version 927 to the current version 957.
+
+2026-11-30 17:14:13.30 spid43s     Database 'master' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:13.32 spid43s     Database 'master' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:13.34 spid43s     Database 'master' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:13.35 spid43s     Database 'master' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:13.36 spid43s     Database 'master' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:13.37 spid43s     Database 'master' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:13.38 spid43s     Database 'master' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:13.38 spid43s     Database 'master' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:13.41 spid43s     Database 'master' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:13.43 spid43s     Database 'master' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:13.44 spid43s     Database 'master' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:13.44 spid43s     Database 'master' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:13.45 spid43s     Database 'master' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:13.46 Server      Common language runtime (CLR) functionality initialized.
+
+2026-11-30 17:14:13.46 spid43s     Database 'master' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:13.47 spid43s     Database 'master' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:13.48 spid43s     Database 'master' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:13.50 spid43s     Database 'master' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:13.51 spid43s     Database 'master' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:13.52 spid43s     Database 'master' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:13.54 spid43s     Database 'master' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:13.54 spid43s     Database 'master' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:13.55 Server      External governance manager initialized
+
+2026-11-30 17:14:13.55 spid43s     Database 'master' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:13.56 spid43s     Database 'master' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:13.57 spid43s     Database 'master' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:13.58 spid43s     Database 'master' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:13.59 spid43s     Database 'master' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:13.60 spid43s     Database 'master' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:13.61 spid43s     Database 'master' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:13.61 spid43s     Database 'master' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:13.64 spid43s     Database 'master' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:13.70 spid46s     [32767]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:13.70 spid46s     Starting up database 'mssqlsystemresource'.
+
+2026-11-30 17:14:13.71 spid46s     The resource database build version is 16.00.4250. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:13.71 spid54s     Password policy update was successful.
+
+2026-11-30 17:14:13.73 spid43s     [32762]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:13.73 spid43s     Starting up database 'model_replicatedmaster'.
+
+2026-11-30 17:14:13.73 spid46s     [3]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:13.73 spid46s     Starting up database 'model'.
+
+2026-11-30 17:14:13.78 spid46s     Converting database 'model' from version 927 to the current version 957.
+
+2026-11-30 17:14:13.78 spid46s     Database 'model' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:13.79 spid43s     Converting database 'model_replicatedmaster' from version 927 to the current version 957.
+
+2026-11-30 17:14:13.79 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:13.79 spid46s     Database 'model' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:13.80 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:13.82 spid46s     Database 'model' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:13.83 spid46s     Database 'model' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:13.84 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:13.84 spid46s     Database 'model' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:13.85 spid46s     Database 'model' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:13.85 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:13.86 spid46s     Database 'model' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:13.86 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:13.87 spid46s     Database 'model' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:13.87 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:13.88 spid46s     Database 'model' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:13.88 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:13.89 spid46s     Database 'model' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:13.89 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:13.90 spid46s     Database 'model' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:13.90 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:13.91 spid46s     Database 'model' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:13.91 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:13.92 spid46s     Database 'model' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:13.93 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:13.93 spid46s     Database 'model' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:13.94 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:13.94 spid46s     Database 'model' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:13.95 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:13.95 spid46s     Database 'model' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:13.96 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:13.97 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:13.97 spid46s     Database 'model' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:13.98 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:13.98 spid46s     Database 'model' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:13.99 spid46s     Database 'model' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:14.01 spid46s     Database 'model' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:14.01 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:14.02 spid46s     Database 'model' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:14.02 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:14.03 spid46s     Database 'model' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:14.04 spid46s     Database 'model' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:14.04 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:14.05 spid46s     Database 'model' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:14.05 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:14.06 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:14.06 spid46s     Database 'model' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:14.07 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:14.10 spid46s     Database 'model' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:14.10 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:14.11 spid46s     Database 'model' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:14.11 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:14.12 spid46s     Database 'model' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:14.13 spid46s     Database 'model' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:14.13 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:14.14 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:14.15 spid46s     Database 'model' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:14.17 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:14.18 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:14.19 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:14.20 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:14.29 spid43s     [32761]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:14.29 spid43s     Starting up database 'model_msdb'.
+
+2026-11-30 17:14:14.37 spid43s     Converting database 'model_msdb' from version 927 to the current version 957.
+
+2026-11-30 17:14:14.37 spid43s     Database 'model_msdb' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:14.39 spid43s     Database 'model_msdb' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:14.43 spid54s     A self-generated certificate was successfully loaded for encryption.
+
+2026-11-30 17:14:14.43 spid43s     Database 'model_msdb' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:14.43 spid54s     Server is listening on [ 'any' <ipv6> 1433] accept sockets 1.
+
+2026-11-30 17:14:14.43 spid54s     Server is listening on [ 'any' <ipv4> 1433] accept sockets 1.
+
+2026-11-30 17:14:14.44 Server      Server is listening on [ ::1 <ipv6> 1434] accept sockets 1.
+
+2026-11-30 17:14:14.44 Server      Server is listening on [ 127.0.0.1 <ipv4> 1434] accept sockets 1.
+
+2026-11-30 17:14:14.44 Server      Dedicated admin connection support was established for listening locally on port 1434.
+
+2026-11-30 17:14:14.44 spid54s     Server is listening on [ ::1 <ipv6> 1431] accept sockets 1.
+
+2026-11-30 17:14:14.44 spid54s     Server is listening on [ 127.0.0.1 <ipv4> 1431] accept sockets 1.
+
+2026-11-30 17:14:14.45 spid54s     SQL Server is now ready for client connections. This is an informational message; no user action is required.
+
+2026-11-30 17:14:14.47 spid43s     Database 'model_msdb' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:14.48 spid43s     Database 'model_msdb' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:14.49 spid43s     Database 'model_msdb' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:14.50 spid43s     Database 'model_msdb' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:14.51 spid43s     Database 'model_msdb' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:14.51 spid43s     Database 'model_msdb' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:14.52 spid43s     Database 'model_msdb' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:14.53 spid43s     Database 'model_msdb' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:14.54 spid43s     Database 'model_msdb' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:14.55 spid43s     Database 'model_msdb' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:14.55 spid43s     Database 'model_msdb' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:14.56 spid43s     Database 'model_msdb' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:14.57 spid43s     Database 'model_msdb' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:14.60 spid43s     Database 'model_msdb' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:14.61 spid43s     Database 'model_msdb' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:14.63 spid43s     Database 'model_msdb' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:14.63 spid43s     Database 'model_msdb' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:14.64 spid43s     Database 'model_msdb' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:14.65 spid43s     Database 'model_msdb' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:14.66 spid43s     Database 'model_msdb' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:14.67 spid43s     Database 'model_msdb' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:14.69 spid43s     Database 'model_msdb' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:14.69 spid43s     Database 'model_msdb' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:14.71 spid43s     Database 'model_msdb' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:14.71 spid43s     Database 'model_msdb' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:14.72 spid43s     Database 'model_msdb' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:14.75 spid43s     Database 'model_msdb' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:14.80 spid43s     Resource governor reconfiguration succeeded.
+
+2026-11-30 17:14:14.80 spid58s     Attribute synchronization initialized
+
+2026-11-30 17:14:14.80 spid43s     SQL Server Audit is starting the audits. This is an informational message. No user action is required.
+
+2026-11-30 17:14:14.80 spid58s     Attribute synchronization manager initialized
+
+2026-11-30 17:14:14.80 spid43s     SQL Server Audit has started the audits. This is an informational message. No user action is required.
+
+2026-11-30 17:14:14.82 spid43s     SQL Trace ID 1 was started by login "sa".
+
+2026-11-30 17:14:14.83 spid43s     Server name is '85ecb31358b6'. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:14.86 spid46s     Clearing tempdb database.
+
+2026-11-30 17:14:14.86 spid62s     Always On: The availability replica manager is starting. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:14.86 spid64s     [4]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:14.86 spid64s     Starting up database 'msdb'.
+
+2026-11-30 17:14:14.86 spid62s     Always On: The availability replica manager is waiting for the instance of SQL Server to allow client connections. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:14.92 spid64s     Converting database 'msdb' from version 927 to the current version 957.
+
+2026-11-30 17:14:14.92 spid64s     Database 'msdb' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:14.93 spid64s     Database 'msdb' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:14.96 spid46s     [2]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:14.96 spid46s     Starting up database 'tempdb'.
+
+2026-11-30 17:14:14.96 spid64s     Database 'msdb' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:14.97 spid64s     Database 'msdb' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:15.00 spid64s     Database 'msdb' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:15.01 spid46s     The tempdb database has 1 data file(s).
+
+2026-11-30 17:14:15.01 spid64s     Database 'msdb' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:15.01 spid62s     The Service Broker endpoint is in disabled or stopped state.
+
+2026-11-30 17:14:15.01 spid62s     The Database Mirroring endpoint is in disabled or stopped state.
+
+2026-11-30 17:14:15.02 spid64s     Database 'msdb' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:15.02 spid62s     Service Broker manager has started.
+
+2026-11-30 17:14:15.03 spid64s     Database 'msdb' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:15.04 spid64s     Database 'msdb' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:15.04 spid64s     Database 'msdb' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:15.05 spid64s     Database 'msdb' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:15.06 spid64s     Database 'msdb' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:15.07 spid64s     Database 'msdb' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:15.07 spid64s     Database 'msdb' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:15.08 spid64s     Database 'msdb' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:15.09 spid64s     Database 'msdb' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:15.12 spid64s     Database 'msdb' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:15.13 spid64s     Database 'msdb' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:15.14 spid64s     Database 'msdb' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:15.15 spid64s     Database 'msdb' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:15.16 spid64s     Database 'msdb' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:15.17 spid64s     Database 'msdb' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:15.18 spid64s     Database 'msdb' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:15.19 spid64s     Database 'msdb' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:15.20 spid64s     Database 'msdb' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:15.21 spid64s     Database 'msdb' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:15.23 spid64s     Database 'msdb' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:15.24 spid64s     Database 'msdb' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:15.25 spid64s     Database 'msdb' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:15.27 spid64s     Database 'msdb' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:15.35 spid43s     Recovery is complete. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:15.37 spid52s     The default language (LCID 0) has been set for engine and full-text services.
+
+2026-11-30 17:14:15.74 spid52s     The tempdb database has 8 data file(s).
+
+2026-11-30 17:14:18.13 spid64      [5]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:18.14 spid64      Starting up database 'RentalDb_Primary'.
+
+2026-11-30 17:14:18.14 spid64      RemoveStaleDbEntries: Cleanup of stale DB entries called for database ID: [5]
+
+2026-11-30 17:14:18.14 spid64      RemoveStaleDbEntries: Cleanup of stale DB entries skipped because master db is not memory optimized. DbId: 5.
+
+2026-11-30 17:14:18.20 spid64      Parallel redo is started for database 'RentalDb_Primary' with worker pool size [8].
+
+2026-11-30 17:14:18.22 spid64      Parallel redo is shutdown for database 'RentalDb_Primary' with worker pool size [8].
+
+2026-11-30 17:14:18.48 spid64      [6]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:18.49 spid64      Starting up database 'RentalDb_Replica'.
+
+2026-11-30 17:14:18.49 spid64      RemoveStaleDbEntries: Cleanup of stale DB entries called for database ID: [6]
+
+2026-11-30 17:14:18.49 spid64      RemoveStaleDbEntries: Cleanup of stale DB entries skipped because master db is not memory optimized. DbId: 6.
+
+2026-11-30 17:14:18.52 spid64      Parallel redo is started for database 'RentalDb_Replica' with worker pool size [8].
+
+2026-11-30 17:14:18.53 spid64      Parallel redo is shutdown for database 'RentalDb_Replica' with worker pool size [8].
+
+SQL Server 2022 will run as non-root by default.
+This container is running as user mssql.
+Your master database file is owned by mssql.
+To learn more visit https://go.microsoft.com/fwlink/?linkid=2099216.
+2026-11-30 17:14:46.23 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_replicatedmaster.mdf' to '/var/opt/mssql/data/model_replicatedmaster.mdf'.
+
+2026-11-30 17:14:46.25 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_replicatedmaster.ldf' to '/var/opt/mssql/data/model_replicatedmaster.ldf'.
+
+2026-11-30 17:14:46.25 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_msdbdata.mdf' to '/var/opt/mssql/data/model_msdbdata.mdf'.
+
+2026-11-30 17:14:46.26 Server      Setup step is FORCE copying system data file 'C:\templatedata\model_msdblog.ldf' to '/var/opt/mssql/data/model_msdblog.ldf'.
+
+2026-11-30 17:14:46.28 Server      Microsoft SQL Server 2022 (RTM-CU24-GDR) (KB5083252) - 16.0.4250.1 (X64) 
+
+	Mar 13 2026 00:15:17 
+
+	Copyright (C) 2022 Microsoft Corporation
+
+	Developer Edition (64-bit) on Linux (Ubuntu 22.04.5 LTS) <X64>
+
+2026-11-30 17:14:46.28 Server      UTC adjustment: 0:00
+
+2026-11-30 17:14:46.28 Server      (c) Microsoft Corporation.
+
+2026-11-30 17:14:46.28 Server      All rights reserved.
+
+2026-11-30 17:14:46.28 Server      Server process ID is 520.
+
+2026-11-30 17:14:46.28 Server      Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'.
+
+2026-11-30 17:14:46.29 Server      Registry startup parameters: 
+
+	 -d /var/opt/mssql/data/master.mdf
+
+	 -l /var/opt/mssql/data/mastlog.ldf
+
+	 -e /var/opt/mssql/log/errorlog
+
+2026-11-30 17:14:46.29 Server      SQL Server detected 1 sockets with 8 cores per socket and 16 logical processors per socket, 16 total logical processors; using 16 logical processors based on SQL Server licensing. This is an informational message; no user action is required.
+
+2026-11-30 17:14:46.29 Server      SQL Server is starting at normal priority base (=7). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.29 Server      Detected 3132 MB of RAM, 2465 MB of available memory, 2465 MB of available page file. This is an informational message; no user action is required.
+
+2026-11-30 17:14:46.29 Server      Using conventional memory in the memory manager.
+
+2026-11-30 17:14:46.29 Server      Detected pause instruction latency: 32 cycles.
+
+2026-11-30 17:14:46.29 Server      SQL Server detected the following NUMA node configuration (NUMA Node number 0, Processor Group number 0, CPU Mask 0x000000000000ffff).
+
+2026-11-30 17:14:46.29 Server      Page exclusion bitmap is enabled.
+
+2026-11-30 17:14:46.35 Server      Buffer pool extension is not supported on Linux platform.
+
+2026-11-30 17:14:46.35 Server      Buffer Pool: Allocating 4194304 bytes for 386488 hashPages.
+
+2026-11-30 17:14:46.45 Server      Buffer pool extension is already disabled. No action is necessary.
+
+2026-11-30 17:14:46.82 Server      Installing Client TLS certificates to the store.
+
+2026-11-30 17:14:46.83 Server      CPU vectorization level(s) detected:  SSE SSE2 SSE3 SSSE3 SSE41 SSE42 AVX AVX2 POPCNT BMI1 BMI2
+
+2026-11-30 17:14:46.88 Server      Successfully initialized the TLS configuration. Allowed TLS protocol versions are ['1.0 1.1 1.2']. Allowed TLS ciphers are ['ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA:ECDHE-ECDSA-AES128-SHA:AES256-GCM-SHA384:AES128-GCM-SHA256:AES256-SHA256:AES128-SHA256:AES256-SHA:AES128-SHA:!DHE-RSA-AES256-GCM-SHA384:!DHE-RSA-AES128-GCM-SHA256:!DHE-RSA-AES256-SHA:!DHE-RSA-AES128-SHA'].
+
+2026-11-30 17:14:46.89 Server      Query Store settings initialized with enabled = 1, 
+
+2026-11-30 17:14:46.90 Server      The maximum number of dedicated administrator connections for this instance is '1'
+
+2026-11-30 17:14:46.91 Server      Node configuration: node 0: CPU mask: 0x000000000000ffff:0 Active CPU mask: 0x000000000000ffff:0. This message provides a description of the NUMA configuration for this computer. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.92 Server      Using dynamic lock allocation.  Initial allocation of 2500 Lock blocks and 5000 Lock Owner blocks per node.  This is an informational message only.  No user action is required.
+
+2026-11-30 17:14:46.92 Server      Lock partitioning is enabled.  This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.95 Server      In-Memory OLTP initialized on lowend machine.
+
+2026-11-30 17:14:46.99 Server      [INFO] Created Extended Events session 'hkenginexesession'
+
+2026-11-30 17:14:46.99 Server      Database Instant File Initialization: enabled. For security and performance considerations see the topic 'Database Instant File Initialization' in SQL Server Books Online. This is an informational message only. No user action is required.
+
+ForceFlush is enabled for this instance. 
+
+2026-11-30 17:14:47.00 Server      Total Log Writer threads: 2. This is an informational message; no user action is required.
+
+2026-11-30 17:14:47.00 Server      clwb is selected for pmem flush operation.
+
+2026-11-30 17:14:47.00 Server      Software Usage Metrics is disabled.
+
+Failed to open password policy registry path. Using default password policy values.2026-11-30 17:14:47.01 spid43s     [1]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:47.01 spid43s     Starting up database 'master'.
+
+BulkAdmin AllowedPathsList cleared (path filtering disabled)2026-11-30 17:14:47.04 Server      CLR version v4.0.30319 loaded.
+
+ForceFlush feature is enabled for log durability.
+
+2026-11-30 17:14:47.07 spid43s     23 transactions rolled forward in database 'master' (1:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:47.08 spid43s     0 transactions rolled back in database 'master' (1:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:47.08 spid43s     Recovery is writing a checkpoint in database 'master' (1). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:47.15 spid43s     [32762]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:47.15 spid43s     Starting up database 'model_replicatedmaster'.
+
+2026-11-30 17:14:47.15 spid46s     [32767]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:47.16 spid46s     Starting up database 'mssqlsystemresource'.
+
+2026-11-30 17:14:47.16 spid46s     The resource database build version is 16.00.4250. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:47.19 spid46s     [3]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:47.19 spid46s     Starting up database 'model'.
+
+2026-11-30 17:14:45.87 spid43s     Converting database 'model_replicatedmaster' from version 927 to the current version 957.
+
+2026-11-30 17:14:45.87 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:45.87 spid46s     1 transactions rolled forward in database 'model' (3:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:45.89 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:45.89 spid46s     0 transactions rolled back in database 'model' (3:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:45.89 spid46s     Recovery is writing a checkpoint in database 'model' (3). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:45.92 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:45.93 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:45.94 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:45.95 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:45.96 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:45.96 Server      Common language runtime (CLR) functionality initialized.
+
+2026-11-30 17:14:45.97 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:45.97 Server      External governance manager initialized
+
+2026-11-30 17:14:45.97 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:45.98 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:45.99 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:46.00 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:46.01 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:46.02 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:46.02 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:46.03 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:46.06 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:46.07 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:46.08 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:46.09 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:46.10 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:46.11 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:46.12 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:46.12 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:46.14 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:46.15 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:46.17 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:46.17 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:46.18 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:46.20 spid43s     Database 'model_replicatedmaster' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:46.24 spid43s     [32761]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:46.24 spid43s     Starting up database 'model_msdb'.
+
+2026-11-30 17:14:46.29 spid43s     Converting database 'model_msdb' from version 927 to the current version 957.
+
+2026-11-30 17:14:46.29 spid43s     Database 'model_msdb' running the upgrade step from version 927 to version 928.
+
+2026-11-30 17:14:46.30 spid43s     Database 'model_msdb' running the upgrade step from version 928 to version 929.
+
+2026-11-30 17:14:46.33 spid43s     Database 'model_msdb' running the upgrade step from version 929 to version 930.
+
+2026-11-30 17:14:46.35 spid43s     Database 'model_msdb' running the upgrade step from version 930 to version 931.
+
+2026-11-30 17:14:46.35 spid52s     A self-generated certificate was successfully loaded for encryption.
+
+2026-11-30 17:14:46.35 spid52s     Server is listening on [ 'any' <ipv6> 1433] accept sockets 1.
+
+2026-11-30 17:14:46.35 spid52s     Server is listening on [ 'any' <ipv4> 1433] accept sockets 1.
+
+2026-11-30 17:14:46.35 Server      Server is listening on [ ::1 <ipv6> 1434] accept sockets 1.
+
+2026-11-30 17:14:46.36 Server      Server is listening on [ 127.0.0.1 <ipv4> 1434] accept sockets 1.
+
+2026-11-30 17:14:46.36 Server      Dedicated admin connection support was established for listening locally on port 1434.
+
+2026-11-30 17:14:46.36 spid52s     Server is listening on [ ::1 <ipv6> 1431] accept sockets 1.
+
+2026-11-30 17:14:46.36 spid52s     Server is listening on [ 127.0.0.1 <ipv4> 1431] accept sockets 1.
+
+2026-11-30 17:14:46.36 spid52s     SQL Server is now ready for client connections. This is an informational message; no user action is required.
+
+2026-11-30 17:14:46.37 spid43s     Database 'model_msdb' running the upgrade step from version 931 to version 932.
+
+2026-11-30 17:14:46.38 spid43s     Database 'model_msdb' running the upgrade step from version 932 to version 933.
+
+2026-11-30 17:14:46.38 spid43s     Database 'model_msdb' running the upgrade step from version 933 to version 934.
+
+2026-11-30 17:14:46.39 spid43s     Database 'model_msdb' running the upgrade step from version 934 to version 935.
+
+2026-11-30 17:14:46.40 spid43s     Database 'model_msdb' running the upgrade step from version 935 to version 936.
+
+2026-11-30 17:14:46.41 spid43s     Database 'model_msdb' running the upgrade step from version 936 to version 937.
+
+2026-11-30 17:14:46.42 spid43s     Database 'model_msdb' running the upgrade step from version 937 to version 938.
+
+2026-11-30 17:14:46.42 spid43s     Database 'model_msdb' running the upgrade step from version 938 to version 939.
+
+2026-11-30 17:14:46.43 spid43s     Database 'model_msdb' running the upgrade step from version 939 to version 940.
+
+2026-11-30 17:14:46.44 spid43s     Database 'model_msdb' running the upgrade step from version 940 to version 941.
+
+2026-11-30 17:14:46.46 spid43s     Database 'model_msdb' running the upgrade step from version 941 to version 942.
+
+2026-11-30 17:14:46.46 spid43s     Database 'model_msdb' running the upgrade step from version 942 to version 943.
+
+2026-11-30 17:14:46.49 spid43s     Database 'model_msdb' running the upgrade step from version 943 to version 944.
+
+2026-11-30 17:14:46.50 spid43s     Database 'model_msdb' running the upgrade step from version 944 to version 945.
+
+2026-11-30 17:14:46.52 spid43s     Database 'model_msdb' running the upgrade step from version 945 to version 946.
+
+2026-11-30 17:14:46.53 spid43s     Database 'model_msdb' running the upgrade step from version 946 to version 947.
+
+2026-11-30 17:14:46.54 spid43s     Database 'model_msdb' running the upgrade step from version 947 to version 948.
+
+2026-11-30 17:14:46.55 spid43s     Database 'model_msdb' running the upgrade step from version 948 to version 949.
+
+2026-11-30 17:14:46.56 spid43s     Database 'model_msdb' running the upgrade step from version 949 to version 950.
+
+2026-11-30 17:14:46.56 spid43s     Database 'model_msdb' running the upgrade step from version 950 to version 951.
+
+2026-11-30 17:14:46.58 spid43s     Database 'model_msdb' running the upgrade step from version 951 to version 952.
+
+2026-11-30 17:14:46.59 spid43s     Database 'model_msdb' running the upgrade step from version 952 to version 953.
+
+2026-11-30 17:14:46.60 spid43s     Database 'model_msdb' running the upgrade step from version 953 to version 954.
+
+2026-11-30 17:14:46.60 spid43s     Database 'model_msdb' running the upgrade step from version 954 to version 955.
+
+2026-11-30 17:14:46.61 spid43s     Database 'model_msdb' running the upgrade step from version 955 to version 956.
+
+2026-11-30 17:14:46.64 spid43s     Database 'model_msdb' running the upgrade step from version 956 to version 957.
+
+2026-11-30 17:14:46.69 spid58s     Attribute synchronization initialized
+
+2026-11-30 17:14:46.69 spid43s     Resource governor reconfiguration succeeded.
+
+2026-11-30 17:14:46.69 spid58s     Attribute synchronization manager initialized
+
+2026-11-30 17:14:46.69 spid43s     SQL Server Audit is starting the audits. This is an informational message. No user action is required.
+
+2026-11-30 17:14:46.70 spid43s     SQL Server Audit has started the audits. This is an informational message. No user action is required.
+
+2026-11-30 17:14:46.72 spid43s     SQL Trace ID 1 was started by login "sa".
+
+2026-11-30 17:14:46.73 spid43s     Server name is '85ecb31358b6'. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.75 spid46s     Clearing tempdb database.
+
+2026-11-30 17:14:46.75 spid63s     Always On: The availability replica manager is starting. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.76 spid67s     [4]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:46.76 spid66s     [5]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:46.76 spid64s     [6]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:46.76 spid63s     Always On: The availability replica manager is waiting for the instance of SQL Server to allow client connections. This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.76 spid67s     Starting up database 'msdb'.
+
+2026-11-30 17:14:46.76 spid66s     Starting up database 'RentalDb_Primary'.
+
+2026-11-30 17:14:46.76 spid64s     Starting up database 'RentalDb_Replica'.
+
+2026-11-30 17:14:46.77 spid66s     RemoveStaleDbEntries: Cleanup of stale DB entries called for database ID: [5]
+
+2026-11-30 17:14:46.77 spid64s     RemoveStaleDbEntries: Cleanup of stale DB entries called for database ID: [6]
+
+2026-11-30 17:14:46.77 spid66s     RemoveStaleDbEntries: Cleanup of stale DB entries skipped because master db is not memory optimized. DbId: 5.
+
+2026-11-30 17:14:46.77 spid64s     RemoveStaleDbEntries: Cleanup of stale DB entries skipped because master db is not memory optimized. DbId: 6.
+
+2026-11-30 17:14:46.81 spid64s     Parallel redo is started for database 'RentalDb_Replica' with worker pool size [8].
+
+2026-11-30 17:14:46.82 spid66s     Parallel redo is started for database 'RentalDb_Primary' with worker pool size [8].
+
+2026-11-30 17:14:46.83 spid67s     1 transactions rolled forward in database 'msdb' (4:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.83 spid64s     33 transactions rolled forward in database 'RentalDb_Replica' (6:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.84 spid66s     42 transactions rolled forward in database 'RentalDb_Primary' (5:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.85 spid43s     0 transactions rolled back in database 'msdb' (4:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.86 spid43s     Recovery is writing a checkpoint in database 'msdb' (4). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.89 spid46s     [2]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0
+
+2026-11-30 17:14:46.89 spid46s     Starting up database 'tempdb'.
+
+2026-11-30 17:14:46.89 spid64s     0 transactions rolled back in database 'RentalDb_Replica' (6:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.89 spid66s     0 transactions rolled back in database 'RentalDb_Primary' (5:0). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.90 spid64s     Recovery is writing a checkpoint in database 'RentalDb_Replica' (6). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.90 spid66s     Recovery is writing a checkpoint in database 'RentalDb_Primary' (5). This is an informational message only. No user action is required.
+
+2026-11-30 17:14:46.91 spid64s     Parallel redo is shutdown for database 'RentalDb_Replica' with worker pool size [8].
+
+2026-11-30 17:14:46.92 spid66s     Parallel redo is shutdown for database 'RentalDb_Primary' with worker pool size [8].
+
+2026-11-30 17:14:47.27 spid46s     The tempdb database has 8 data file(s).
+
+2026-11-30 17:14:47.27 spid54s     The Service Broker endpoint is in disabled or stopped state.
+
+2026-11-30 17:14:47.28 spid54s     The Database Mirroring endpoint is in disabled or stopped state.
+
+2026-11-30 17:14:47.28 spid54s     Service Broker manager has started.
+
+2026-11-30 17:14:47.29 spid43s     Recovery is complete. This is an informational message only. No user action is required.

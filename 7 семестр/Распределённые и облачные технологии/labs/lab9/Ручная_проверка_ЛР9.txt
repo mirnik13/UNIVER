@@ -1,0 +1,378 @@
+ЛР9 Ручная проверка
+
+Kubernetes проверен успешно. В namespace lab9 работают три серверных Pod и SQL Server. Для подключения переходите к подразделу Подключение клиента. Полный повтор экспериментов выполняйте отдельно от ручных аренд.
+
+5 Ручная проверка среды и запуск
+
+Подготовка
+
+Все следующие команды выполняются из lab9/Lab01 в PowerShell. Нужны работающий Docker с Linux containers, Kubernetes Docker Desktop либо Minikube, kubectl и .NET SDK. Для SQL Server нужен x86-64. Выделите локальному кластеру около 6 GiB памяти и убедитесь, что включен стандартный StorageClass.
+
+docker info
+
+kubectl config get-contexts
+
+kubectl --context docker-desktop cluster-info
+
+kubectl --context docker-desktop get nodes
+
+kubectl --context docker-desktop get storageclass
+
+Ожидается успешный ответ Docker, существующий контекст, доступный API кластера, узел Ready и StorageClass с динамическим выделением томов. Если выбран Minikube, выполните minikube start --memory=6144 и заменяйте контекст на minikube. Не используйте случайный удаленный контекст.
+
+Развертывание
+
+./scripts/deploy.ps1 -Context docker-desktop
+
+Сценарий собирает riot-server:lab9 и riot-tests:lab9, создает namespace, запрашивает пароль SA, передает Secret в kubectl через stdin, применяет ConfigMap и БД, ожидает готовность StatefulSet, затем применяет сервер и Service. Используйте пароль длиной не менее 12 символов с буквами разного регистра, цифрой и специальным символом. Для Minikube сценарий дополнительно загружает оба образа.
+
+kubectl --context docker-desktop -n lab9 get deploy,pods,svc,pvc
+
+kubectl --context docker-desktop -n lab9 logs -l app=riot-server --prefix
+
+kubectl --context docker-desktop -n lab9 describe deployment riot-server
+
+Первоначально ожидается одна готовая серверная реплика и один Pod SQL Server. PVC должен быть Bound. В логах сервера должны присутствовать Application mode: kubernetes, имя экземпляра и сообщение о запуске порта 5000. При этом Running без готовности или успешный apply недостаточны для вывода о работоспособности.
+
+Подключение клиента
+
+В отдельном терминале оставьте работающим перенаправление:
+
+kubectl --context docker-desktop -n lab9 port-forward service/riot-server 15000:5000
+
+В другом терминале из lab9/Lab01:
+
+$env:SERVER_HOST='127.0.0.1'
+
+$env:SERVER_PORT='15000'
+
+dotnet run --project Client
+
+Ожидается сообщение об установленном подключении. localhost здесь — адрес локального port-forward. Сервер в Pod обращается к SQL по DNS rental-db, а не localhost.
+
+
+
+6 Ручная проверка операций предметной области
+
+Перед проверкой убедитесь, что Toyota Corolla, Honda Civic и Ford Focus не находятся в активной аренде. Начальные клиенты: Ivan Petrov и Anna Ivanova. Автоматические тесты рассчитаны на эти данные. Не запускайте ручные и автоматические аренды одновременно.
+
+Шаг | Ввод и ожидаемый результат
+
+Поиск | Меню 1, модель Toyota Corolla. Успешный ответ с автомобилем и IsAvailable=true.
+
+Создание аренды | Меню 2, Toyota Corolla, Ivan Petrov, 01.01.2027, 05.01.2027. Успех, сохраните RentalId из ответа.
+
+Проверка занятого автомобиля | Меню 1, Toyota Corolla. Успешный поиск, IsAvailable=false. Повторная аренда должна завершиться ошибкой.
+
+Возврат | Меню 5, полученный RentalId. Успех. Повторный поиск дает IsAvailable=true.
+
+Отмена | Создайте аренду Ford Focus, сохраните ее новый RentalId. Меню 6 с этим ID. Успех; повторная отмена дает RENTAL_NOT_FOUND.
+
+Невалидный запрос | Меню 1 с пустой моделью либо аренда с окончанием раньше начала. Ожидается INVALID_DATA.
+
+Отсутствующий автомобиль | Поиск модели Missing model дает CAR_NOT_FOUND.
+
+Откат | Меню 3, свободная Honda Civic и действительный клиент. Ожидается отказ. Поиск после ошибки по-прежнему дает IsAvailable=true.
+
+Контроль журналов
+
+kubectl --context docker-desktop -n lab9 logs -l app=riot-server --prefix --tail=150
+
+Сопоставьте START и END, операцию и Instance. Для аренды ожидается COMMIT SUCCESS, для искусственного сбоя — ROLLBACK. Идентификаторы аренд берите из фактических ответов: они не обязаны начинаться с 1 и могут содержать пропуски после откатов.
+
+Повторяемая проверка через Service
+
+dotnet run --project Tests -- integration
+
+Команда использует SERVER_HOST и SERVER_PORT из предыдущей страницы и работающий port-forward. Ожидается успешно 6, ошибок 0. Внутри кластера те же операции запускает Job riot-smoke через DNS riot-server и ClusterIP Service. Это позволяет проверить сетевой маршрут Service, который один локальный port-forward полностью не проверяет.
+
+Service дает стабильное имя и выбирает подходящие Pod по меткам. Клиенту не требуется знать их меняющиеся IP. Однако port-forward service выбирает один Pod для сеанса; TCP-клиент также остается на одном соединении. Отсутствие разных Instance в одном клиентском сеансе не означает неисправность балансировки.
+
+
+
+7 Масштабирование и восстановление Pod
+
+Изменение количества экземпляров
+
+kubectl --context docker-desktop -n lab9 scale deployment riot-server --replicas=3
+
+kubectl --context docker-desktop -n lab9 rollout status deployment/riot-server --timeout=180s
+
+kubectl --context docker-desktop -n lab9 get pods -l app=riot-server -o wide
+
+Ожидается три серверных Pod Ready. SQL Pod считайте отдельно по app=rental-db. Повторите поиск, аренду и возврат. Затем выполните scale с replicas=2, дождитесь двух серверных Pod и верните replicas=3. Количество Kubernetes Node при этом может оставаться равным одному.
+
+Удаление одного Pod
+
+$pods = kubectl --context docker-desktop -n lab9 get pods -l app=riot-server -o json | ConvertFrom-Json
+
+$victim = $pods.items[0].metadata.name
+
+kubectl --context docker-desktop -n lab9 delete pod $victim --wait=false
+
+kubectl --context docker-desktop -n lab9 get pods -l app=riot-server -w
+
+Сохраните имя и UID удаляемого Pod, немедленный снимок и итоговый список после восстановления. Новый Pod должен иметь другое имя и UID, после запуска стать Ready. Наблюдаемое количество сразу после удаления зависит от времени снимка: старый Pod может быть Terminating, а новый уже Pending или Running. Не записывайте заранее фиксированное фактическое число.
+
+Deployment задает spec.replicas, а ReplicaSet поддерживает соответствующее количество управляемых Pod. Поэтому контроллер создает замену. Удаление самого Deployment не является этим экспериментом. После восстановления повторите операции. Если port-forward был связан с удаленным Pod, перезапустите port-forward и подключите клиент заново.
+
+Этап | Ожидается | Фактически в этой среде
+
+Первый запуск | 1 Ready сервер | 1 Ready сервер
+
+Увеличение | 3 Ready сервера | 3 Ready сервера
+
+Уменьшение | 2 Ready сервера | 2 Ready сервера
+
+Возврат к трем | 3 Ready сервера | 3 Ready сервера
+
+Удаление Pod | Замена с новым UID | Новый UID подтвержден
+
+После восстановления | 3 Ready и успешные запросы | 3 Ready, 6 проверок PASS
+
+Автоматизация эксперимента
+
+./scripts/experiments.ps1 -Context docker-desktop
+
+Сценарий проверяет готовность и число реплик, сохраняет имя удаленного Pod, дожидается его фактического удаления, проверяет новый UID и запускает внутрикластерные запросы. Журналы: verification/kubernetes-experiments.log и kubernetes-native.log. Наличие сценария не считается доказательством эксперимента до его выполнения.
+
+
+
+8 ConfigMap и намеренная ошибка развертывания
+
+Проверка параметра
+
+kubectl --context docker-desktop -n lab9 get configmap riot-config -o yaml
+
+kubectl --context docker-desktop -n lab9 get deployment riot-server -o yaml
+
+kubectl --context docker-desktop -n lab9 logs -l app=riot-server --prefix --tail=100
+
+Проверьте имя riot-config, наличие ключей APP_MODE и SERVER_PORT, ссылки configMapKeyRef в контейнере. Значение kubernetes-updated фактически получено из ConfigMap во всех трех новых Pod и подтверждено строками CONFIG. После восстановления ConfigMap и rolling restart во всех трех итоговых Pod проверено значение kubernetes.
+
+Для изменения отредактируйте APP_MODE в k8s/configmap.yaml на kubernetes-updated и выполните:
+
+kubectl --context docker-desktop apply -f k8s/configmap.yaml
+
+kubectl --context docker-desktop -n lab9 rollout restart deployment/riot-server
+
+kubectl --context docker-desktop -n lab9 rollout status deployment/riot-server --timeout=180s
+
+До пересоздания Pod переменная окружения старого процесса не изменится автоматически. После перезапуска проверьте новое значение в логах и выполните поиск, аренду и возврат. Затем восстановите значение kubernetes и повторите apply и rollout restart.
+
+Намеренно недоступный тег
+
+kubectl --context docker-desktop -n lab9 set image deployment/riot-server server=riot-server:missing-lab9
+
+kubectl --context docker-desktop -n lab9 get pods -l app=riot-server
+
+kubectl --context docker-desktop -n lab9 describe pod <имя нового Pod>
+
+kubectl --context docker-desktop -n lab9 get events --sort-by=.metadata.creationTimestamp
+
+Ожидается ErrImagePull или ImagePullBackOff и события о невозможности получить образ. Зафиксируйте фактическое сообщение. При maxUnavailable=0 старые рабочие Pod могут продолжать обслуживать клиентов, а обновление будет остановлено. Ошибка rollout не означает обязательную остановку всего приложения.
+
+Исправление и контроль
+
+kubectl --context docker-desktop -n lab9 set image deployment/riot-server server=riot-server:lab9
+
+kubectl --context docker-desktop -n lab9 rollout status deployment/riot-server --timeout=180s
+
+kubectl --context docker-desktop -n lab9 get pods -l app=riot-server
+
+Дождитесь трех готовых серверных Pod, убедитесь, что отсутствующий тег больше не используется, и повторите три предметные операции. Команда apply исходного deployment.yaml также исправит образ, но вернет replicas=1: при необходимости снова установите три. experiments.ps1 исправляет тег в finally и возвращает исходный ConfigMap, сохраняя три реплики.
+
+
+
+9 Диагностика и ограничения
+
+Симптом | Что проверить и исправить
+
+Кластер недоступен | docker info, config get-contexts, cluster-info. Запустить исправный Docker/Kubernetes, явно указать локальный контекст.
+
+Pod Pending | describe pod, события, requests/limits, get nodes, get pvc. Проверить память, CPU, StorageClass и Bound PVC.
+
+ErrImagePull или ImagePullBackOff | describe pod и имя образа. Исправить тег, собрать образ; для Minikube выполнить image load в нужный профиль.
+
+CrashLoopBackOff | logs Pod и logs Pod --previous, describe pod. Проверить порт, соединение БД и причину завершения.
+
+Service не видит серверы | Сравнить selector app=riot-server и labels Pod; проверить Ready и EndpointSlice.
+
+Нет соединения по порту | Сверить Service port=5000, targetPort=tcp и containerPort=5000. Проверить APP_MODE и SERVER_PORT отдельно.
+
+Не работает port-forward | Проверить занятость 15000, правильный namespace и Pod. После удаления выбранного Pod запустить перенаправление снова.
+
+Нет параметра ConfigMap | Проверить имя riot-config, ключ APP_MODE, namespace и configMapKeyRef. Для нового значения пересоздать Pod.
+
+CreateContainerConfigError | describe pod. Проверить Secret rental-db-secret и оба ключа; не выводить пароль в отчет.
+
+DATABASE_UNAVAILABLE | Проверить rental-db, SQL Pod, его logs, порт 1433, пароль и состояние PVC. После исправления повторить предметный запрос.
+
+Замена Pod не готова | Проверить новые события, образ, ресурсы, probes и зависимую БД. Сам факт создания Pod не подтверждает восстановление.
+
+Последовательность расследования
+
+Сначала сохраните наблюдаемое состояние и время, затем получите describe, события и журналы. Сопоставьте их с YAML и определите причину. Исправьте конфигурацию, дождитесь готовности и выполните контрольный запрос. Успешный kubectl apply означает прием конфигурации, а не успешную работу программы.
+
+Сохранность и отказоустойчивость
+
+Три Pod сервера не сохранят доступность при отказе единственной БД. Несколько Pod на одном компьютере также не защищают от отказа этого компьютера. PVC переживает замену SQL Pod при сохранении тома, но удаление namespace может удалить PVC и данные. Дополнительные Pod не всегда ускоряют работу: ограничениями остаются БД, блокировки, CPU и характер нагрузки.
+
+
+
+10 Тесты и сравнение с лабораторной работой 8
+
+Изменения тестового набора
+
+Tests/Program.cs сохраняет консольный тестовый runner lab8. В unit-набор добавлены значения конфигурации по умолчанию, чтение режима и Pod, пробельный режим, отклонение невалидных портов и корректный запрос времени. Сохранены неизвестная операция, пустая модель, неверные даты, некорректный ID и недоступный сервер. Итого 10 unit-проверок.
+
+В интеграционный набор добавлены отсутствующий автомобиль и создание с отменой и повторной отменой. Проверка предметной области использует настоящую БД: поиск, создание аренды, состояние автомобиля и возврат, откат и параллельный поиск. Отдельный режим db-unavailable-handler проверяет ожидаемый ответ при реальной ошибке SQL-соединения. Это интеграционная проверка обработчика с недоступной зависимостью, а не проверка Pod.
+
+scripts/verify-local.py запускает два процесса одновременно, проверяет поврежденный JSON, исключение двойной аренды, возврат через другой процесс и сохранность после замены процесса. Процессы завершаются в finally. scripts/verify-manifests.py проверяет согласованность семи YAML-ресурсов. Для него нужен PyYAML; для основных .NET-тестов Python не требуется.
+
+dotnet build Lab01.slnx
+
+dotnet run --project Tests
+
+# С подключенным сервером и правильным SERVER_PORT
+
+dotnet run --project Tests -- integration
+
+# Windows и отдельная LocalDB
+
+python scripts/verify-local.py
+
+dotnet test не запускает консольный runner. Успех подтверждается строкой с числом проверок и кодом выхода 0. Локальная повторная проверка требует свободных портов 15000 и 15001. Исходный сценарий LocalDB stop непригоден для имитации длительного отказа: подключение к LocalDB может запустить экземпляр автоматически; поэтому окончательный негативный тест использует недоступный SQL endpoint.
+
+Аспект | Docker и Compose в lab8 | Kubernetes в lab9
+
+Описание запуска | Dockerfile и compose.yaml | Deployment, Service, StatefulSet, ConfigMap
+
+Доступ | Публикация 5000:5000 | ClusterIP и локальный port-forward
+
+Масштабирование | Количество контейнеров задается отдельно | spec.replicas и команда scale
+
+Замена экземпляра | Зависит от restart policy контейнера | Deployment через ReplicaSet создает новый Pod
+
+Конфигурация | environment и .env | ConfigMap, Secret и Downward API
+
+Хранение | Именованный Docker volume | PersistentVolumeClaim
+
+Диагностика | docker logs и compose ps | get, describe, logs, events, rollout
+
+Docker собирает и запускает контейнеры. Kubernetes управляет желаемым состоянием workloads в кластере. Pod может включать несколько тесно связанных контейнеров; Node — рабочий узел, Cluster — среда из управляющих компонентов и узлов. Применение YAML описывает требуемое состояние, а фактический результат необходимо проверять.
+
+
+
+11 Повторение проверки и материалы для защиты
+
+Файлы сценариев
+
+scripts/deploy.ps1 выбирает явно указанный контекст, собирает образы, готовит Secret и применяет ресурсы в порядке зависимостей. Проверяет коды возврата внешних команд и ожидает rollout. scripts/experiments.ps1 выполняет масштабирование 1 → 3 → 2 → 3, замену Pod, проверку APP_MODE, ошибку тега и контрольные запросы через Job. Наблюдения сохраняются с помощью Start-Transcript.
+
+Во время тестов Kubernetes итоговый статус следует фиксировать только после сходимости: готовые и обновленные реплики должны совпадать с ожидаемым количеством. При rolling update и завершении старых экземпляров количество Pod может временно отличаться. Перед каждым Job предыдущий Job удаляется, чтобы повторное применение действительно запустило новый набор запросов.
+
+Что показать при защите
+
+Покажите схему клиент → Service → сервер → SQL, Dockerfile, ConfigMap, Deployment и Service. Объясните совпадение selector и labels, связь port и targetPort, назначение probes, постоянного тома и Secret. Продемонстрируйте поиск, аренду и возврат, затем три, два и снова три экземпляра. Сохраните имена и UID до и после удаления Pod.
+
+Отдельно покажите строку CONFIG после изменения APP_MODE и restart, события при отсутствующем теге и успешный запрос после исправления. Все эти эксперименты фактически выполнены в локальном Kubernetes. Для повторения используйте сохраненные журналы и сценарии; работоспособность подтверждается ответами клиента и готовностью ресурсов.
+
+Полезные команды наблюдения
+
+kubectl --context docker-desktop -n lab9 get deploy,pods,svc,pvc
+
+kubectl --context docker-desktop -n lab9 get endpointslices
+
+kubectl --context docker-desktop -n lab9 describe pod <имя>
+
+kubectl --context docker-desktop -n lab9 logs <имя> --previous
+
+kubectl --context docker-desktop -n lab9 get events --sort-by=.metadata.creationTimestamp
+
+Источники для команд и объяснений
+
+Методические требования взяты из файла lab9/ЛР_9_РиОТ.docx. Исходная архитектура и тесты взяты из lab8/Lab01. Уточнения о ConfigMap и port-forward сверены с официальной документацией Kubernetes.
+
+ConfigMaps и обновление переменных окружения
+https://kubernetes.io/docs/concepts/configuration/configmap/
+
+Передача ConfigMap в контейнер
+https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+
+Поведение kubectl port-forward
+https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/
+
+Подтверждена работоспособность C# приложения, SQL-операций, локальных многопроцессных сценариев, Linux-контейнеров и развертывания в Kubernetes. Кластер оставлен в рабочем состоянии с тремя серверными Pod и исходным APP_MODE=kubernetes.
+
+
+
+12 Повторная проверка и включение Kubernetes
+
+Проверка контейнеров
+
+Добавлен scripts/verify-docker.ps1. Он создает временную сеть, запускает SQL Server и сервер приложения с паролем в памяти, выполняет 6 интеграционных сценариев, останавливает SQL, проверяет DATABASE_UNAVAILABLE, запускает SQL, дожидается готовности и повторяет 6 сценариев. По завершении удаляет только созданные тестовые контейнеры и сеть. Вывод сохранен в docker-check-results.log, журналы компонентов — в docker-server.log и docker-database.log.
+
+Первый прогон выявил преждевременный старт тестов после запуска SQL: открытый порт и доступная master еще не означают готовность базы проката и подключений сервера. В Tests добавлен режим ready, проверяющий успешный SearchCar с повторными попытками. После исправления два последовательных прогона контейнерного сценария прошли полностью.
+
+В experiments.ps1 добавлено ожидание фактического удаления выбранного Pod, проверка APP_MODE в каждом новом Pod и отдельная запись вывода kubectl. В verify-local.py журнал дописывается после перезапуска процесса и больше не теряет первую часть проверки.
+
+Выделение памяти WSL
+
+В файле %USERPROFILE%\.wslconfig задайте memory=8GB в разделе [wsl2], сохранив остальные настройки. Если файла нет, создайте его без расширения txt. Затем сохраните работу в Ubuntu и других WSL-дистрибутивах, полностью завершите Docker Desktop и выполните wsl --shutdown. Команда остановит все WSL-дистрибутивы. Снова запустите Docker Desktop.
+
+[wsl2]
+
+memory=8GB
+
+Включение и проверка кластера
+
+Docker Desktop → Settings → Kubernetes → Enable Kubernetes → Apply или Apply & Restart. Если предлагается выбор, используйте kubeadm с одним узлом. Дождитесь состояния Kubernetes Running и выполните:
+
+kubectl config get-contexts
+
+kubectl --context docker-desktop get nodes
+
+kubectl --context docker-desktop get storageclass
+
+Ожидается контекст docker-desktop, узел Ready и доступный StorageClass. Затем из lab9/Lab01 выполните:
+
+./scripts/deploy.ps1 -Context docker-desktop
+
+./scripts/experiments.ps1 -Context docker-desktop
+
+При первом развертывании задайте сложный пароль SA длиной от 12 символов. При повторном запуске deploy.ps1 сохраняет существующий Secret, поскольку файлы SQL уже используют прежний пароль. Для выполненного запуска пароль автоматически сгенерирован и передан в параметре SqlPassword как SecureString. Инструкция по памяти: https://learn.microsoft.com/en-us/windows/wsl/wsl-config.
+
+
+
+13 Фактические эксперименты Kubernetes
+
+Параметр | Подтвержденное значение
+
+Среда | Docker Desktop Kubernetes v1.32.2, узел docker-desktop Ready
+
+Service | riot-server ClusterIP 10.110.140.36, TCP 5000, targetPort tcp
+
+Итоговое состояние | 3 Ready серверных Pod, 3 готовых EndpointSlice endpoints, образ riot-server:lab9
+
+Хранилище | PVC data-rental-db-0 Bound, 2 GiB, StorageClass hostpath
+
+Конфигурация | ConfigMap riot-config, APP_MODE=kubernetes; значение подтверждено в каждом итоговом Pod
+
+Удаление и восстановление Pod
+
+Удален riot-server-6cc9cb6f68-2g9l9 с UID b831b228-a8e8-4492-a0e9-b63bb78d1b65. Сразу после команды наблюдались два работающих Pod, удаляемый Terminating и новая замена Pending. После завершения удаления и запуска замены снова готовы три экземпляра.
+
+Создан riot-server-6cc9cb6f68-tvcm4 с новым UID 5c02837c-f5c5-4028-a3e3-41d7f04094b5. Контрольные операции через Service успешны. Последующие rolling update создали итоговые Pod с другими именами, что является нормальным поведением Deployment.
+
+ConfigMap и ошибка образа
+
+APP_MODE=kubernetes-updated подтвержден в трех Pod после перезапуска. В первом прогоне обнаружена неточность сценария: он проверял также старый завершающийся Pod со старой конфигурацией. Проверка исправлена: рассматриваются Pod без deletionTimestamp. Повторный полный прогон завершился успешно.
+
+Для riot-server-dcff87646-88xm4 с образом riot-server:missing-lab9 зафиксирован ErrImagePull; события также содержат ImagePullBackOff и pull access denied. После возврата riot-server:lab9 восстановлены три готовых экземпляра и успешные запросы. ConfigMap затем возвращен к kubernetes.
+
+Контрольные запросы и сценарии
+
+Внутрикластерный Job выполнил 6 проверок при одной реплике, 6 при трех, 6 после замены Pod и 6 после исправления образа. Еще 6 проверок выполнены с компьютера через port-forward после восстановления исходного ConfigMap. Все наборы завершились с нулем ошибок. Локальный сеанс port-forward после проверки остановлен; серверные ресурсы оставлены работающими.
+
+Добавлен scripts/verify-service.ps1 для автоматической проверки локального доступа. В deploy.ps1 исправлена передача списка ресурсов одной строкой и повторное использование SQL Secret. В experiments.ps1 результаты этапов, UID и ошибка образа сохраняются в kubernetes-results.json. Итоговые состояния и строки CONFIG — в kubernetes-final.json.

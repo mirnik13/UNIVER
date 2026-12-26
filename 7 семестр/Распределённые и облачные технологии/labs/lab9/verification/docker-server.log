@@ -1,0 +1,612 @@
+[CONFIG] Application mode: kubernetes; Instance: docker-check; Port: 5000
+[DB] База пока недоступна (1/30): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+[DB] База пока недоступна (2/30): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+[DB] База пока недоступна (3/30): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+[DB] Начинаем инициализацию кластера баз данных...
+[DB MSSQL] База данных RentalDb_Primary инициализирована тестовыми данными.
+[DB MSSQL] База данных RentalDb_Replica инициализирована тестовыми данными.
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:14:18.684] Node 1 → AVAILABLE
+[17:14:18.690] Node 2 → AVAILABLE
+[17:14:18.690] Node 3 → AVAILABLE
+[17:14:18.690] Node 4 → AVAILABLE
+[17:14:18.690] Node 5 → AVAILABLE
+[17:14:18.691] Election started
+[17:14:18.693] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+[Instance: docker-check] [17:14:19.449] Client 1 → START (Op: SearchCar, TaskId: 1, ThreadId: 10)
+[Instance: docker-check] [17:14:19.478] Client 1 → END (Op: SearchCar, TaskId: 1, ThreadId: 10)
+[Instance: docker-check] [17:14:19.495] Client 1 → START (Op: CreateRental, TaskId: 1, ThreadId: 10)
+[Instance: docker-check] [17:14:19.509] Client 1 → LOCK WAIT (Op: CreateRental, TaskId: 2, ThreadId: 9)
+[Instance: docker-check] [17:14:19.509] Client 1 → LOCK ENTERED (Op: CreateRental, TaskId: 2, ThreadId: 9)
+[Instance: docker-check] [17:14:19.509] Client 1 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 2, ThreadId: 9)
+[Instance: docker-check] [17:14:22.547] Client 1 → COMMIT SUCCESS (Op: CreateRental, TaskId: 2, ThreadId: 9)
+[Instance: docker-check] [17:14:22.561] Client 1 → Данные скопированы в REPLICA (Op: Replication, TaskId: 2, ThreadId: 9)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: docker-check] [17:14:22.562] Client 1 → UNLOCK (Op: CreateRental, TaskId: 2, ThreadId: 9)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:1 Time:17:14:22.561
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: docker-check] [17:14:22.569] Client 1 → END (Op: CreateRental, TaskId: 1, ThreadId: 9)
+[Instance: docker-check] [17:14:22.571] Client 1 → START (Op: SearchCar, TaskId: 1, ThreadId: 9)
+[Instance: docker-check] [17:14:22.572] Client 1 → END (Op: SearchCar, TaskId: 1, ThreadId: 9)
+[Instance: docker-check] [17:14:22.581] Client 1 → START (Op: ReturnCar, TaskId: 1, ThreadId: 9)
+[PUBLISHER] Публикация события CarReturned...
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:1 Time:17:14:22.606
+[Instance: docker-check] [17:14:22.606] System → COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 9)
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: docker-check] [17:14:22.607] Client 1 → END (Op: ReturnCar, TaskId: 1, ThreadId: 9)
+[Instance: docker-check] [17:14:22.607] Client 1 → START (Op: SearchCar, TaskId: 1, ThreadId: 9)
+[Instance: docker-check] [17:14:22.608] Client 1 → END (Op: SearchCar, TaskId: 1, ThreadId: 9)
+Client 1 отключился
+Client 2 подключился
+[Instance: docker-check] [17:14:22.614] Client 2 → START (Op: SearchCar, TaskId: 3, ThreadId: 6)
+[Instance: docker-check] [17:14:22.614] Client 2 → END (Op: SearchCar, TaskId: 3, ThreadId: 6)
+Client 2 отключился
+Client 3 подключился
+[Instance: docker-check] [17:14:22.618] Client 3 → START (Op: SearchCar, TaskId: 4, ThreadId: 9)
+[Instance: docker-check] [17:14:22.620] Client 3 → END (Op: SearchCar, TaskId: 4, ThreadId: 9)
+Client 3 отключился
+Client 4 подключился
+[Instance: docker-check] [17:14:22.624] Client 4 → START (Op: CreateRental, TaskId: 5, ThreadId: 6)
+[Instance: docker-check] [17:14:22.628] Client 4 → LOCK WAIT (Op: CreateRental, TaskId: 6, ThreadId: 9)
+[Instance: docker-check] [17:14:22.628] Client 4 → LOCK ENTERED (Op: CreateRental, TaskId: 6, ThreadId: 9)
+[Instance: docker-check] [17:14:22.628] Client 4 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 6, ThreadId: 9)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 1
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: CarReturned для ID 1
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 1
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: docker-check] [17:14:25.637] Client 4 → COMMIT SUCCESS (Op: CreateRental, TaskId: 6, ThreadId: 9)
+[Instance: docker-check] [17:14:25.642] Client 4 → Данные скопированы в REPLICA (Op: Replication, TaskId: 6, ThreadId: 9)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: docker-check] [17:14:25.642] Client 4 → UNLOCK (Op: CreateRental, TaskId: 6, ThreadId: 9)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:2 Time:17:14:25.642
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[Instance: docker-check] [17:14:25.642] Client 4 → END (Op: CreateRental, TaskId: 5, ThreadId: 9)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: docker-check] [17:14:25.643] Client 4 → START (Op: CancelRental, TaskId: 5, ThreadId: 9)
+[PUBLISHER] Публикация события RentalCancelled...
+[Instance: docker-check] [17:14:25.653] System → COMMIT SUCCESS (Op: RentalCancelled, TaskId: N/A, ThreadId: 9)
+[BROKER 'MainBroker'] Получено событие: [RentalCancelled] ID:2 Time:17:14:25.653
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику NotificationService (Попытка 1)...
+[Instance: docker-check] [17:14:25.654] Client 4 → END (Op: CancelRental, TaskId: 5, ThreadId: 9)
+[Instance: docker-check] [17:14:25.654] Client 4 → START (Op: CancelRental, TaskId: 5, ThreadId: 9)
+[Instance: docker-check] [17:14:25.658] Client 4 → END (Op: CancelRental, TaskId: 5, ThreadId: 9)
+Client 4 отключился
+Client 5 подключился
+[Instance: docker-check] [17:14:25.664] Client 5 → START (Op: CreateRental, TaskId: 7, ThreadId: 10)
+[Instance: docker-check] [17:14:25.668] Client 5 → LOCK WAIT (Op: CreateRental, TaskId: 8, ThreadId: 9)
+[Instance: docker-check] [17:14:25.668] Client 5 → LOCK ENTERED (Op: CreateRental, TaskId: 8, ThreadId: 9)
+[Instance: docker-check] [17:14:25.668] Client 5 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 8, ThreadId: 9)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 2
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: RentalCancelled для ID 2
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 2
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 2
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCancelled.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: docker-check] [17:14:28.673] Client 5 → ROLLBACK: Искусственный сбой БД! (Op: CreateRental, TaskId: 8, ThreadId: 9)
+[Instance: docker-check] [17:14:28.673] Client 5 → UNLOCK (Op: CreateRental, TaskId: 8, ThreadId: 9)
+[Instance: docker-check] [17:14:28.673] Client 5 → END (Op: CreateRental, TaskId: 7, ThreadId: 9)
+[Instance: docker-check] [17:14:28.674] Client 5 → START (Op: SearchCar, TaskId: 7, ThreadId: 9)
+[Instance: docker-check] [17:14:28.675] Client 5 → END (Op: SearchCar, TaskId: 7, ThreadId: 9)
+Client 5 отключился
+Client 6 подключился
+[Instance: docker-check] [17:14:28.678] Client 6 → START (Op: SearchCar, TaskId: 9, ThreadId: 6)
+Client 7 подключился
+[Instance: docker-check] [17:14:28.679] Client 7 → START (Op: SearchCar, TaskId: 10, ThreadId: 9)
+Client 8 подключился
+Client 9 подключился
+[Instance: docker-check] [17:14:28.680] Client 6 → END (Op: SearchCar, TaskId: 9, ThreadId: 6)
+Client 10 подключился
+Client 11 подключился
+Client 12 подключился
+Client 13 подключился
+Client 14 подключился
+Client 15 подключился
+Client 16 подключился
+Client 17 подключился
+Client 18 подключился
+Client 19 подключился
+Client 20 подключился
+Client 21 подключился
+Client 22 подключился
+Client 23 подключился
+Client 24 подключился
+Client 25 подключился
+Client 26 подключился
+Client 27 подключился
+Client 28 подключился
+Client 29 подключился
+Client 30 подключился
+Client 31 подключился
+Client 32 подключился
+Client 33 подключился
+Client 34 подключился
+Client 35 подключился
+Client 36 подключился
+Client 37 подключился
+Client 38 подключился
+Client 39 подключился
+Client 40 подключился
+[Instance: docker-check] [17:14:28.691] Client 7 → END (Op: SearchCar, TaskId: 10, ThreadId: 9)
+Client 41 подключился
+Client 42 подключился
+Client 43 подключился
+Client 44 подключился
+Client 45 подключился
+Client 46 подключился
+Client 47 подключился
+Client 48 подключился
+Client 49 подключился
+Client 50 подключился
+Client 51 подключился
+Client 52 подключился
+Client 53 подключился
+Client 54 подключился
+[Instance: docker-check] [17:14:28.698] Client 9 → START (Op: SearchCar, TaskId: 12, ThreadId: 6)
+[Instance: docker-check] [17:14:28.698] Client 8 → START (Op: SearchCar, TaskId: 11, ThreadId: 12)
+[Instance: docker-check] [17:14:28.698] Client 10 → START (Op: SearchCar, TaskId: 13, ThreadId: 10)
+[Instance: docker-check] [17:14:28.699] Client 11 → START (Op: SearchCar, TaskId: 14, ThreadId: 8)
+Client 6 отключился
+[Instance: docker-check] [17:14:28.699] Client 12 → START (Op: SearchCar, TaskId: 15, ThreadId: 9)
+[Instance: docker-check] [17:14:28.699] Client 10 → END (Op: SearchCar, TaskId: 13, ThreadId: 10)
+[Instance: docker-check] [17:14:28.700] Client 13 → START (Op: SearchCar, TaskId: 16, ThreadId: 10)
+[Instance: docker-check] [17:14:28.700] Client 14 → START (Op: SearchCar, TaskId: 17, ThreadId: 11)
+[Instance: docker-check] [17:14:28.700] Client 8 → END (Op: SearchCar, TaskId: 11, ThreadId: 12)
+Client 55 подключился
+[Instance: docker-check] [17:14:28.700] Client 16 → START (Op: SearchCar, TaskId: 19, ThreadId: 12)
+[Instance: docker-check] [17:14:28.700] Client 11 → END (Op: SearchCar, TaskId: 14, ThreadId: 8)
+[Instance: docker-check] [17:14:28.700] Client 17 → START (Op: SearchCar, TaskId: 20, ThreadId: 8)
+[Instance: docker-check] [17:14:28.701] Client 12 → END (Op: SearchCar, TaskId: 15, ThreadId: 9)
+[Instance: docker-check] [17:14:28.701] Client 15 → START (Op: SearchCar, TaskId: 18, ThreadId: 13)
+[Instance: docker-check] [17:14:28.701] Client 18 → START (Op: SearchCar, TaskId: 21, ThreadId: 9)
+[Instance: docker-check] [17:14:28.701] Client 13 → END (Op: SearchCar, TaskId: 16, ThreadId: 10)
+[Instance: docker-check] [17:14:28.701] Client 19 → START (Op: SearchCar, TaskId: 22, ThreadId: 14)
+[Instance: docker-check] [17:14:28.701] Client 20 → START (Op: SearchCar, TaskId: 23, ThreadId: 10)
+[Instance: docker-check] [17:14:28.701] Client 14 → END (Op: SearchCar, TaskId: 17, ThreadId: 11)
+[Instance: docker-check] [17:14:28.701] Client 21 → START (Op: SearchCar, TaskId: 24, ThreadId: 15)
+[Instance: docker-check] [17:14:28.702] Client 22 → START (Op: SearchCar, TaskId: 25, ThreadId: 11)
+[Instance: docker-check] [17:14:28.702] Client 16 → END (Op: SearchCar, TaskId: 19, ThreadId: 12)
+[Instance: docker-check] [17:14:28.702] Client 24 → START (Op: SearchCar, TaskId: 27, ThreadId: 16)
+[Instance: docker-check] [17:14:28.702] Client 23 → START (Op: SearchCar, TaskId: 26, ThreadId: 12)
+[Instance: docker-check] [17:14:28.702] Client 17 → END (Op: SearchCar, TaskId: 20, ThreadId: 8)
+[Instance: docker-check] [17:14:28.702] Client 25 → START (Op: SearchCar, TaskId: 28, ThreadId: 17)
+[Instance: docker-check] [17:14:28.702] Client 27 → START (Op: SearchCar, TaskId: 30, ThreadId: 8)
+[Instance: docker-check] [17:14:28.703] Client 15 → END (Op: SearchCar, TaskId: 18, ThreadId: 13)
+[Instance: docker-check] [17:14:28.703] Client 28 → START (Op: SearchCar, TaskId: 31, ThreadId: 18)
+[Instance: docker-check] [17:14:28.703] Client 18 → END (Op: SearchCar, TaskId: 21, ThreadId: 9)
+[Instance: docker-check] [17:14:28.703] Client 26 → START (Op: SearchCar, TaskId: 29, ThreadId: 13)
+[Instance: docker-check] [17:14:28.703] Client 29 → START (Op: SearchCar, TaskId: 32, ThreadId: 9)
+[Instance: docker-check] [17:14:28.703] Client 32 → START (Op: SearchCar, TaskId: 35, ThreadId: 19)
+[Instance: docker-check] [17:14:28.703] Client 20 → END (Op: SearchCar, TaskId: 23, ThreadId: 10)
+[Instance: docker-check] [17:14:28.703] Client 33 → START (Op: SearchCar, TaskId: 36, ThreadId: 10)
+[Instance: docker-check] [17:14:28.703] Client 19 → END (Op: SearchCar, TaskId: 22, ThreadId: 14)
+[Instance: docker-check] [17:14:28.703] Client 30 → START (Op: SearchCar, TaskId: 33, ThreadId: 20)
+[Instance: docker-check] [17:14:28.704] Client 31 → START (Op: SearchCar, TaskId: 34, ThreadId: 14)
+[Instance: docker-check] [17:14:28.704] Client 21 → END (Op: SearchCar, TaskId: 24, ThreadId: 15)
+[Instance: docker-check] [17:14:28.704] Client 34 → START (Op: SearchCar, TaskId: 37, ThreadId: 15)
+[Instance: docker-check] [17:14:28.704] Client 38 → START (Op: SearchCar, TaskId: 41, ThreadId: 21)
+[Instance: docker-check] [17:14:28.704] Client 35 → START (Op: SearchCar, TaskId: 38, ThreadId: 22)
+[Instance: docker-check] [17:14:28.704] Client 22 → END (Op: SearchCar, TaskId: 25, ThreadId: 11)
+[Instance: docker-check] [17:14:28.705] Client 36 → START (Op: SearchCar, TaskId: 39, ThreadId: 11)
+[Instance: docker-check] [17:14:28.705] Client 23 → END (Op: SearchCar, TaskId: 26, ThreadId: 12)
+[Instance: docker-check] [17:14:28.705] Client 24 → END (Op: SearchCar, TaskId: 27, ThreadId: 16)
+[Instance: docker-check] [17:14:28.706] Client 37 → START (Op: SearchCar, TaskId: 40, ThreadId: 16)
+[Instance: docker-check] [17:14:28.706] Client 39 → START (Op: SearchCar, TaskId: 42, ThreadId: 12)
+[Instance: docker-check] [17:14:28.706] Client 27 → END (Op: SearchCar, TaskId: 30, ThreadId: 8)
+[Instance: docker-check] [17:14:28.706] Client 40 → START (Op: SearchCar, TaskId: 43, ThreadId: 8)
+[Instance: docker-check] [17:14:28.706] Client 25 → END (Op: SearchCar, TaskId: 28, ThreadId: 17)
+Client 7 отключился
+[Instance: docker-check] [17:14:28.707] Client 26 → END (Op: SearchCar, TaskId: 29, ThreadId: 13)
+[Instance: docker-check] [17:14:28.707] Client 28 → END (Op: SearchCar, TaskId: 31, ThreadId: 18)
+[Instance: docker-check] [17:14:28.707] Client 41 → START (Op: SearchCar, TaskId: 44, ThreadId: 17)
+[Instance: docker-check] [17:14:28.707] Client 42 → START (Op: SearchCar, TaskId: 45, ThreadId: 13)
+[Instance: docker-check] [17:14:28.707] Client 29 → END (Op: SearchCar, TaskId: 32, ThreadId: 9)
+[Instance: docker-check] [17:14:28.707] Client 43 → START (Op: SearchCar, TaskId: 46, ThreadId: 18)
+[Instance: docker-check] [17:14:28.708] Client 44 → START (Op: SearchCar, TaskId: 47, ThreadId: 9)
+[Instance: docker-check] [17:14:28.708] Client 32 → END (Op: SearchCar, TaskId: 35, ThreadId: 19)
+[Instance: docker-check] [17:14:28.708] Client 46 → START (Op: SearchCar, TaskId: 49, ThreadId: 19)
+[Instance: docker-check] [17:14:28.708] Client 33 → END (Op: SearchCar, TaskId: 36, ThreadId: 10)
+[Instance: docker-check] [17:14:28.708] Client 45 → START (Op: SearchCar, TaskId: 48, ThreadId: 10)
+[Instance: docker-check] [17:14:28.709] Client 30 → END (Op: SearchCar, TaskId: 33, ThreadId: 20)
+[Instance: docker-check] [17:14:28.709] Client 49 → START (Op: SearchCar, TaskId: 52, ThreadId: 20)
+[Instance: docker-check] [17:14:28.709] Client 31 → END (Op: SearchCar, TaskId: 34, ThreadId: 14)
+[Instance: docker-check] [17:14:28.710] Client 50 → START (Op: SearchCar, TaskId: 53, ThreadId: 14)
+[Instance: docker-check] [17:14:28.710] Client 34 → END (Op: SearchCar, TaskId: 37, ThreadId: 15)
+[Instance: docker-check] [17:14:28.710] Client 48 → START (Op: SearchCar, TaskId: 51, ThreadId: 15)
+[Instance: docker-check] [17:14:28.710] Client 38 → END (Op: SearchCar, TaskId: 41, ThreadId: 21)
+[Instance: docker-check] [17:14:28.710] Client 47 → START (Op: SearchCar, TaskId: 50, ThreadId: 21)
+[Instance: docker-check] [17:14:28.710] Client 35 → END (Op: SearchCar, TaskId: 38, ThreadId: 22)
+[Instance: docker-check] [17:14:28.711] Client 51 → START (Op: SearchCar, TaskId: 54, ThreadId: 22)
+[Instance: docker-check] [17:14:28.711] Client 36 → END (Op: SearchCar, TaskId: 39, ThreadId: 11)
+[Instance: docker-check] [17:14:28.711] Client 9 → END (Op: SearchCar, TaskId: 12, ThreadId: 6)
+[Instance: docker-check] [17:14:28.711] Client 52 → START (Op: SearchCar, TaskId: 55, ThreadId: 11)
+[Instance: docker-check] [17:14:28.711] Client 53 → START (Op: SearchCar, TaskId: 56, ThreadId: 6)
+[Instance: docker-check] [17:14:28.711] Client 39 → END (Op: SearchCar, TaskId: 42, ThreadId: 12)
+[Instance: docker-check] [17:14:28.711] Client 54 → START (Op: SearchCar, TaskId: 57, ThreadId: 12)
+[Instance: docker-check] [17:14:28.711] Client 40 → END (Op: SearchCar, TaskId: 43, ThreadId: 8)
+[Instance: docker-check] [17:14:28.711] Client 43 → END (Op: SearchCar, TaskId: 46, ThreadId: 18)
+Client 10 отключился
+Client 8 отключился
+Client 11 отключился
+[Instance: docker-check] [17:14:28.712] Client 41 → END (Op: SearchCar, TaskId: 44, ThreadId: 17)
+Client 12 отключился
+Client 13 отключился
+Client 16 отключился
+Client 14 отключился
+Client 17 отключился
+[Instance: docker-check] [17:14:28.712] Client 42 → END (Op: SearchCar, TaskId: 45, ThreadId: 13)
+Client 15 отключился
+Client 18 отключился
+[Instance: docker-check] [17:14:28.712] Client 44 → END (Op: SearchCar, TaskId: 47, ThreadId: 9)
+Client 20 отключился
+Client 19 отключился
+Client 22 отключился
+Client 24 отключился
+Client 21 отключился
+Client 27 отключился
+[Instance: docker-check] [17:14:28.712] Client 46 → END (Op: SearchCar, TaskId: 49, ThreadId: 19)
+Client 23 отключился
+Client 25 отключился
+Client 29 отключился
+Client 26 отключился
+Client 28 отключился
+Client 33 отключился
+Client 32 отключился
+Client 30 отключился
+Client 31 отключился
+Client 34 отключился
+Client 35 отключился
+Client 38 отключился
+Client 36 отключился
+[Instance: docker-check] [17:14:28.713] Client 45 → END (Op: SearchCar, TaskId: 48, ThreadId: 10)
+Client 9 отключился
+Client 40 отключился
+Client 39 отключился
+Client 41 отключился
+Client 42 отключился
+Client 43 отключился
+[Instance: docker-check] [17:14:28.713] Client 55 → START (Op: SearchCar, TaskId: 58, ThreadId: 17)
+[Instance: docker-check] [17:14:28.713] Client 49 → END (Op: SearchCar, TaskId: 52, ThreadId: 20)
+Client 44 отключился
+[Instance: docker-check] [17:14:28.713] Client 50 → END (Op: SearchCar, TaskId: 53, ThreadId: 14)
+Client 45 отключился
+Client 46 отключился
+[Instance: docker-check] [17:14:28.713] Client 48 → END (Op: SearchCar, TaskId: 51, ThreadId: 15)
+Client 49 отключился
+Client 50 отключился
+[Instance: docker-check] [17:14:28.713] Client 51 → END (Op: SearchCar, TaskId: 54, ThreadId: 22)
+Client 48 отключился
+[Instance: docker-check] [17:14:28.714] Client 47 → END (Op: SearchCar, TaskId: 50, ThreadId: 21)
+Client 51 отключился
+[Instance: docker-check] [17:14:28.714] Client 52 → END (Op: SearchCar, TaskId: 55, ThreadId: 11)
+Client 47 отключился
+[Instance: docker-check] [17:14:28.714] Client 53 → END (Op: SearchCar, TaskId: 56, ThreadId: 6)
+[Instance: docker-check] [17:14:28.714] Client 54 → END (Op: SearchCar, TaskId: 57, ThreadId: 12)
+Client 52 отключился
+Client 53 отключился
+Client 54 отключился
+[Instance: docker-check] [17:14:28.714] Client 55 → END (Op: SearchCar, TaskId: 58, ThreadId: 17)
+Client 55 отключился
+[Instance: docker-check] [17:14:28.721] Client 37 → END (Op: SearchCar, TaskId: 40, ThreadId: 16)
+Client 37 отключился
+Client 56 подключился
+[Instance: docker-check] [17:14:39.892] Client 56 → START (Op: SearchCar, TaskId: 59, ThreadId: 11)
+[DB] A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+[Instance: docker-check] [17:14:43.898] Client 56 → END (Op: SearchCar, TaskId: 59, ThreadId: 11)
+Client 56 отключился
+Client 57 подключился
+[Instance: docker-check] [17:14:47.382] Client 57 → START (Op: SearchCar, TaskId: 60, ThreadId: 17)
+[DB] A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+[Instance: docker-check] [17:14:47.382] Client 57 → END (Op: SearchCar, TaskId: 60, ThreadId: 17)
+Client 57 отключился
+Client 58 подключился
+[Instance: docker-check] [17:14:48.399] Client 58 → START (Op: SearchCar, TaskId: 61, ThreadId: 16)
+[Instance: docker-check] [17:14:48.426] Client 58 → END (Op: SearchCar, TaskId: 61, ThreadId: 16)
+Client 58 отключился
+Client 59 подключился
+[Instance: docker-check] [17:14:49.179] Client 59 → START (Op: SearchCar, TaskId: 62, ThreadId: 17)
+[Instance: docker-check] [17:14:49.181] Client 59 → END (Op: SearchCar, TaskId: 62, ThreadId: 17)
+[Instance: docker-check] [17:14:49.194] Client 59 → START (Op: CreateRental, TaskId: 62, ThreadId: 17)
+[Instance: docker-check] [17:14:49.201] Client 59 → LOCK WAIT (Op: CreateRental, TaskId: 63, ThreadId: 16)
+[Instance: docker-check] [17:14:49.201] Client 59 → LOCK ENTERED (Op: CreateRental, TaskId: 63, ThreadId: 16)
+[Instance: docker-check] [17:14:49.201] Client 59 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 63, ThreadId: 16)
+[Instance: docker-check] [17:14:52.218] Client 59 → COMMIT SUCCESS (Op: CreateRental, TaskId: 63, ThreadId: 16)
+[Instance: docker-check] [17:14:52.240] Client 59 → Данные скопированы в REPLICA (Op: Replication, TaskId: 63, ThreadId: 16)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: docker-check] [17:14:52.240] Client 59 → UNLOCK (Op: CreateRental, TaskId: 63, ThreadId: 16)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:1002 Time:17:14:52.240
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[Instance: docker-check] [17:14:52.240] Client 59 → END (Op: CreateRental, TaskId: 62, ThreadId: 16)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: docker-check] [17:14:52.241] Client 59 → START (Op: SearchCar, TaskId: 62, ThreadId: 16)
+[Instance: docker-check] [17:14:52.242] Client 59 → END (Op: SearchCar, TaskId: 62, ThreadId: 16)
+[Instance: docker-check] [17:14:52.248] Client 59 → START (Op: ReturnCar, TaskId: 62, ThreadId: 16)
+[PUBLISHER] Публикация события CarReturned...
+[Instance: docker-check] [17:14:52.259] System → COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 16)
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:1002 Time:17:14:52.259
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: docker-check] [17:14:52.259] Client 59 → END (Op: ReturnCar, TaskId: 62, ThreadId: 16)
+[Instance: docker-check] [17:14:52.260] Client 59 → START (Op: SearchCar, TaskId: 62, ThreadId: 16)
+[Instance: docker-check] [17:14:52.260] Client 59 → END (Op: SearchCar, TaskId: 62, ThreadId: 16)
+Client 59 отключился
+Client 60 подключился
+[Instance: docker-check] [17:14:52.267] Client 60 → START (Op: SearchCar, TaskId: 64, ThreadId: 23)
+[Instance: docker-check] [17:14:52.267] Client 60 → END (Op: SearchCar, TaskId: 64, ThreadId: 23)
+Client 60 отключился
+Client 61 подключился
+[Instance: docker-check] [17:14:52.269] Client 61 → START (Op: SearchCar, TaskId: 65, ThreadId: 16)
+[Instance: docker-check] [17:14:52.270] Client 61 → END (Op: SearchCar, TaskId: 65, ThreadId: 16)
+Client 61 отключился
+Client 62 подключился
+[Instance: docker-check] [17:14:52.273] Client 62 → START (Op: CreateRental, TaskId: 66, ThreadId: 16)
+[Instance: docker-check] [17:14:52.274] Client 62 → LOCK WAIT (Op: CreateRental, TaskId: 67, ThreadId: 23)
+[Instance: docker-check] [17:14:52.274] Client 62 → LOCK ENTERED (Op: CreateRental, TaskId: 67, ThreadId: 23)
+[Instance: docker-check] [17:14:52.274] Client 62 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 67, ThreadId: 23)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 1002
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: CarReturned для ID 1002
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 1002
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: docker-check] [17:14:55.360] Client 62 → COMMIT SUCCESS (Op: CreateRental, TaskId: 67, ThreadId: 23)
+[Instance: docker-check] [17:14:55.365] Client 62 → Данные скопированы в REPLICA (Op: Replication, TaskId: 67, ThreadId: 23)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: docker-check] [17:14:55.365] Client 62 → UNLOCK (Op: CreateRental, TaskId: 67, ThreadId: 23)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:1003 Time:17:14:55.365
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[Instance: docker-check] [17:14:55.365] Client 62 → END (Op: CreateRental, TaskId: 66, ThreadId: 23)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: docker-check] [17:14:55.366] Client 62 → START (Op: CancelRental, TaskId: 66, ThreadId: 23)
+[PUBLISHER] Публикация события RentalCancelled...
+[Instance: docker-check] [17:14:55.376] System → COMMIT SUCCESS (Op: RentalCancelled, TaskId: N/A, ThreadId: 23)
+[BROKER 'MainBroker'] Получено событие: [RentalCancelled] ID:1003 Time:17:14:55.375
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику LoggerService (Попытка 1)...
+[Instance: docker-check] [17:14:55.376] Client 62 → END (Op: CancelRental, TaskId: 66, ThreadId: 23)
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику NotificationService (Попытка 1)...
+[Instance: docker-check] [17:14:55.376] Client 62 → START (Op: CancelRental, TaskId: 66, ThreadId: 23)
+[Instance: docker-check] [17:14:55.378] Client 62 → END (Op: CancelRental, TaskId: 66, ThreadId: 23)
+Client 62 отключился
+Client 63 подключился
+[Instance: docker-check] [17:14:55.383] Client 63 → START (Op: CreateRental, TaskId: 68, ThreadId: 16)
+[Instance: docker-check] [17:14:55.387] Client 63 → LOCK WAIT (Op: CreateRental, TaskId: 69, ThreadId: 23)
+[Instance: docker-check] [17:14:55.387] Client 63 → LOCK ENTERED (Op: CreateRental, TaskId: 69, ThreadId: 23)
+[Instance: docker-check] [17:14:55.387] Client 63 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 69, ThreadId: 23)
+   -> [LoggerService] Записано в лог: RentalCancelled для ID 1003
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.
+   -> [LoggerService] Записано в лог: RentalCreated для ID 1003
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 1003
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 1003
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCancelled.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: docker-check] [17:14:58.392] Client 63 → ROLLBACK: Искусственный сбой БД! (Op: CreateRental, TaskId: 69, ThreadId: 23)
+[Instance: docker-check] [17:14:58.392] Client 63 → UNLOCK (Op: CreateRental, TaskId: 69, ThreadId: 23)
+[Instance: docker-check] [17:14:58.392] Client 63 → END (Op: CreateRental, TaskId: 68, ThreadId: 23)
+[Instance: docker-check] [17:14:58.393] Client 63 → START (Op: SearchCar, TaskId: 68, ThreadId: 23)
+[Instance: docker-check] [17:14:58.394] Client 63 → END (Op: SearchCar, TaskId: 68, ThreadId: 23)
+Client 63 отключился
+Client 64 подключился
+Client 65 подключился
+[Instance: docker-check] [17:14:58.398] Client 64 → START (Op: SearchCar, TaskId: 70, ThreadId: 23)
+Client 66 подключился
+[Instance: docker-check] [17:14:58.398] Client 66 → START (Op: SearchCar, TaskId: 72, ThreadId: 11)
+Client 67 подключился
+[Instance: docker-check] [17:14:58.399] Client 64 → END (Op: SearchCar, TaskId: 70, ThreadId: 23)
+Client 68 подключился
+Client 69 подключился
+Client 70 подключился
+Client 71 подключился
+Client 72 подключился
+Client 73 подключился
+Client 74 подключился
+Client 75 подключился
+Client 76 подключился
+Client 77 подключился
+Client 78 подключился
+Client 79 подключился
+Client 80 подключился
+Client 81 подключился
+Client 82 подключился
+Client 83 подключился
+Client 84 подключился
+Client 85 подключился
+Client 86 подключился
+Client 87 подключился
+Client 88 подключился
+Client 89 подключился
+Client 90 подключился
+Client 91 подключился
+Client 92 подключился
+Client 93 подключился
+Client 94 подключился
+Client 95 подключился
+Client 96 подключился
+Client 97 подключился
+Client 98 подключился
+[Instance: docker-check] [17:14:58.409] Client 66 → END (Op: SearchCar, TaskId: 72, ThreadId: 11)
+Client 99 подключился
+Client 100 подключился
+Client 101 подключился
+Client 102 подключился
+Client 103 подключился
+Client 104 подключился
+Client 105 подключился
+Client 106 подключился
+Client 107 подключился
+Client 108 подключился
+Client 109 подключился
+Client 110 подключился
+Client 111 подключился
+Client 112 подключился
+Client 113 подключился
+[Instance: docker-check] [17:14:58.428] Client 65 → START (Op: SearchCar, TaskId: 71, ThreadId: 11)
+[Instance: docker-check] [17:14:58.429] Client 70 → START (Op: SearchCar, TaskId: 76, ThreadId: 16)
+[Instance: docker-check] [17:14:58.429] Client 67 → START (Op: SearchCar, TaskId: 73, ThreadId: 23)
+Client 64 отключился
+[Instance: docker-check] [17:14:58.429] Client 69 → START (Op: SearchCar, TaskId: 75, ThreadId: 21)
+[Instance: docker-check] [17:14:58.429] Client 68 → START (Op: SearchCar, TaskId: 74, ThreadId: 17)
+[Instance: docker-check] [17:14:58.429] Client 71 → START (Op: SearchCar, TaskId: 77, ThreadId: 24)
+[Instance: docker-check] [17:14:58.430] Client 73 → START (Op: SearchCar, TaskId: 79, ThreadId: 25)
+[Instance: docker-check] [17:14:58.430] Client 70 → END (Op: SearchCar, TaskId: 76, ThreadId: 16)
+[Instance: docker-check] [17:14:58.430] Client 72 → START (Op: SearchCar, TaskId: 78, ThreadId: 16)
+[Instance: docker-check] [17:14:58.430] Client 65 → END (Op: SearchCar, TaskId: 71, ThreadId: 11)
+[Instance: docker-check] [17:14:58.430] Client 75 → START (Op: SearchCar, TaskId: 81, ThreadId: 26)
+[Instance: docker-check] [17:14:58.430] Client 76 → START (Op: SearchCar, TaskId: 82, ThreadId: 11)
+[Instance: docker-check] [17:14:58.430] Client 68 → END (Op: SearchCar, TaskId: 74, ThreadId: 17)
+[Instance: docker-check] [17:14:58.430] Client 77 → START (Op: SearchCar, TaskId: 83, ThreadId: 27)
+[Instance: docker-check] [17:14:58.430] Client 81 → START (Op: SearchCar, TaskId: 87, ThreadId: 17)
+[Instance: docker-check] [17:14:58.430] Client 69 → END (Op: SearchCar, TaskId: 75, ThreadId: 21)
+[Instance: docker-check] [17:14:58.431] Client 74 → START (Op: SearchCar, TaskId: 80, ThreadId: 21)
+[Instance: docker-check] [17:14:58.431] Client 79 → START (Op: SearchCar, TaskId: 85, ThreadId: 28)
+[Instance: docker-check] [17:14:58.431] Client 71 → END (Op: SearchCar, TaskId: 77, ThreadId: 24)
+[Instance: docker-check] [17:14:58.431] Client 73 → END (Op: SearchCar, TaskId: 79, ThreadId: 25)
+[Instance: docker-check] [17:14:58.431] Client 80 → START (Op: SearchCar, TaskId: 86, ThreadId: 29)
+[Instance: docker-check] [17:14:58.431] Client 78 → START (Op: SearchCar, TaskId: 84, ThreadId: 24)
+[Instance: docker-check] [17:14:58.431] Client 82 → START (Op: SearchCar, TaskId: 88, ThreadId: 25)
+[Instance: docker-check] [17:14:58.431] Client 84 → START (Op: SearchCar, TaskId: 90, ThreadId: 30)
+[Instance: docker-check] [17:14:58.431] Client 76 → END (Op: SearchCar, TaskId: 82, ThreadId: 11)
+[Instance: docker-check] [17:14:58.431] Client 75 → END (Op: SearchCar, TaskId: 81, ThreadId: 26)
+[Instance: docker-check] [17:14:58.431] Client 85 → START (Op: SearchCar, TaskId: 91, ThreadId: 31)
+[Instance: docker-check] [17:14:58.431] Client 86 → START (Op: SearchCar, TaskId: 92, ThreadId: 26)
+[Instance: docker-check] [17:14:58.431] Client 83 → START (Op: SearchCar, TaskId: 89, ThreadId: 11)
+[Instance: docker-check] [17:14:58.432] Client 88 → START (Op: SearchCar, TaskId: 94, ThreadId: 32)
+[Instance: docker-check] [17:14:58.432] Client 72 → END (Op: SearchCar, TaskId: 78, ThreadId: 16)
+[Instance: docker-check] [17:14:58.432] Client 77 → END (Op: SearchCar, TaskId: 83, ThreadId: 27)
+[Instance: docker-check] [17:14:58.432] Client 87 → START (Op: SearchCar, TaskId: 93, ThreadId: 27)
+[Instance: docker-check] [17:14:58.432] Client 89 → START (Op: SearchCar, TaskId: 95, ThreadId: 16)
+[Instance: docker-check] [17:14:58.432] Client 93 → START (Op: SearchCar, TaskId: 99, ThreadId: 33)
+[Instance: docker-check] [17:14:58.432] Client 90 → START (Op: SearchCar, TaskId: 96, ThreadId: 34)
+[Instance: docker-check] [17:14:58.432] Client 81 → END (Op: SearchCar, TaskId: 87, ThreadId: 17)
+[Instance: docker-check] [17:14:58.432] Client 74 → END (Op: SearchCar, TaskId: 80, ThreadId: 21)
+[Instance: docker-check] [17:14:58.433] Client 95 → START (Op: SearchCar, TaskId: 101, ThreadId: 17)
+[Instance: docker-check] [17:14:58.433] Client 94 → START (Op: SearchCar, TaskId: 100, ThreadId: 21)
+[Instance: docker-check] [17:14:58.433] Client 80 → END (Op: SearchCar, TaskId: 86, ThreadId: 29)
+[Instance: docker-check] [17:14:58.433] Client 79 → END (Op: SearchCar, TaskId: 85, ThreadId: 28)
+[Instance: docker-check] [17:14:58.433] Client 92 → START (Op: SearchCar, TaskId: 98, ThreadId: 28)
+[Instance: docker-check] [17:14:58.433] Client 91 → START (Op: SearchCar, TaskId: 97, ThreadId: 29)
+[Instance: docker-check] [17:14:58.433] Client 78 → END (Op: SearchCar, TaskId: 84, ThreadId: 24)
+[Instance: docker-check] [17:14:58.433] Client 82 → END (Op: SearchCar, TaskId: 88, ThreadId: 25)
+[Instance: docker-check] [17:14:58.433] Client 96 → START (Op: SearchCar, TaskId: 102, ThreadId: 24)
+[Instance: docker-check] [17:14:58.434] Client 97 → START (Op: SearchCar, TaskId: 103, ThreadId: 25)
+[Instance: docker-check] [17:14:58.434] Client 86 → END (Op: SearchCar, TaskId: 92, ThreadId: 26)
+[Instance: docker-check] [17:14:58.434] Client 84 → END (Op: SearchCar, TaskId: 90, ThreadId: 30)
+[Instance: docker-check] [17:14:58.434] Client 98 → START (Op: SearchCar, TaskId: 104, ThreadId: 30)
+Client 66 отключился
+[Instance: docker-check] [17:14:58.434] Client 100 → START (Op: SearchCar, TaskId: 106, ThreadId: 26)
+[Instance: docker-check] [17:14:58.434] Client 83 → END (Op: SearchCar, TaskId: 89, ThreadId: 11)
+[Instance: docker-check] [17:14:58.439] Client 85 → END (Op: SearchCar, TaskId: 91, ThreadId: 31)
+[Instance: docker-check] [17:14:58.440] Client 88 → END (Op: SearchCar, TaskId: 94, ThreadId: 32)
+[Instance: docker-check] [17:14:58.440] Client 99 → START (Op: SearchCar, TaskId: 105, ThreadId: 11)
+[Instance: docker-check] [17:14:58.440] Client 102 → START (Op: SearchCar, TaskId: 108, ThreadId: 32)
+[Instance: docker-check] [17:14:58.440] Client 101 → START (Op: SearchCar, TaskId: 107, ThreadId: 31)
+[Instance: docker-check] [17:14:58.440] Client 89 → END (Op: SearchCar, TaskId: 95, ThreadId: 16)
+[Instance: docker-check] [17:14:58.440] Client 87 → END (Op: SearchCar, TaskId: 93, ThreadId: 27)
+[Instance: docker-check] [17:14:58.440] Client 103 → START (Op: SearchCar, TaskId: 109, ThreadId: 16)
+[Instance: docker-check] [17:14:58.440] Client 104 → START (Op: SearchCar, TaskId: 110, ThreadId: 27)
+[Instance: docker-check] [17:14:58.441] Client 93 → END (Op: SearchCar, TaskId: 99, ThreadId: 33)
+[Instance: docker-check] [17:14:58.441] Client 106 → START (Op: SearchCar, TaskId: 112, ThreadId: 33)
+[Instance: docker-check] [17:14:58.441] Client 90 → END (Op: SearchCar, TaskId: 96, ThreadId: 34)
+[Instance: docker-check] [17:14:58.441] Client 107 → START (Op: SearchCar, TaskId: 113, ThreadId: 34)
+[Instance: docker-check] [17:14:58.441] Client 95 → END (Op: SearchCar, TaskId: 101, ThreadId: 17)
+[Instance: docker-check] [17:14:58.441] Client 94 → END (Op: SearchCar, TaskId: 100, ThreadId: 21)
+[Instance: docker-check] [17:14:58.441] Client 105 → START (Op: SearchCar, TaskId: 111, ThreadId: 17)
+[Instance: docker-check] [17:14:58.441] Client 108 → START (Op: SearchCar, TaskId: 114, ThreadId: 21)
+[Instance: docker-check] [17:14:58.442] Client 92 → END (Op: SearchCar, TaskId: 98, ThreadId: 28)
+[Instance: docker-check] [17:14:58.442] Client 109 → START (Op: SearchCar, TaskId: 115, ThreadId: 28)
+[Instance: docker-check] [17:14:58.442] Client 96 → END (Op: SearchCar, TaskId: 102, ThreadId: 24)
+[Instance: docker-check] [17:14:58.442] Client 110 → START (Op: SearchCar, TaskId: 116, ThreadId: 24)
+[Instance: docker-check] [17:14:58.443] Client 91 → END (Op: SearchCar, TaskId: 97, ThreadId: 29)
+[Instance: docker-check] [17:14:58.443] Client 111 → START (Op: SearchCar, TaskId: 117, ThreadId: 29)
+[Instance: docker-check] [17:14:58.443] Client 97 → END (Op: SearchCar, TaskId: 103, ThreadId: 25)
+[Instance: docker-check] [17:14:58.443] Client 112 → START (Op: SearchCar, TaskId: 118, ThreadId: 25)
+[Instance: docker-check] [17:14:58.443] Client 98 → END (Op: SearchCar, TaskId: 104, ThreadId: 30)
+[Instance: docker-check] [17:14:58.443] Client 113 → START (Op: SearchCar, TaskId: 119, ThreadId: 30)
+[Instance: docker-check] [17:14:58.443] Client 100 → END (Op: SearchCar, TaskId: 106, ThreadId: 26)
+Client 70 отключился
+Client 65 отключился
+[Instance: docker-check] [17:14:58.444] Client 99 → END (Op: SearchCar, TaskId: 105, ThreadId: 11)
+Client 68 отключился
+[Instance: docker-check] [17:14:58.444] Client 67 → END (Op: SearchCar, TaskId: 73, ThreadId: 23)
+Client 69 отключился
+Client 71 отключился
+Client 75 отключился
+[Instance: docker-check] [17:14:58.444] Client 102 → END (Op: SearchCar, TaskId: 108, ThreadId: 32)
+Client 73 отключился
+Client 76 отключился
+Client 77 отключился
+Client 72 отключился
+Client 81 отключился
+Client 79 отключился
+Client 74 отключился
+Client 80 отключился
+Client 82 отключился
+Client 86 отключился
+Client 84 отключился
+Client 78 отключился
+[Instance: docker-check] [17:14:58.444] Client 103 → END (Op: SearchCar, TaskId: 109, ThreadId: 16)
+Client 83 отключился
+Client 85 отключился
+Client 88 отключился
+[Instance: docker-check] [17:14:58.444] Client 104 → END (Op: SearchCar, TaskId: 110, ThreadId: 27)
+Client 89 отключился
+Client 90 отключился
+Client 87 отключился
+Client 95 отключился
+Client 93 отключился
+Client 94 отключился
+Client 92 отключился
+Client 96 отключился
+Client 91 отключился
+Client 98 отключился
+Client 100 отключился
+Client 97 отключился
+[Instance: docker-check] [17:14:58.445] Client 106 → END (Op: SearchCar, TaskId: 112, ThreadId: 33)
+Client 99 отключился
+Client 102 отключился
+Client 67 отключился
+[Instance: docker-check] [17:14:58.445] Client 107 → END (Op: SearchCar, TaskId: 113, ThreadId: 34)
+[Instance: docker-check] [17:14:58.445] Client 105 → END (Op: SearchCar, TaskId: 111, ThreadId: 17)
+Client 103 отключился
+[Instance: docker-check] [17:14:58.445] Client 108 → END (Op: SearchCar, TaskId: 114, ThreadId: 21)
+Client 106 отключился
+Client 107 отключился
+Client 105 отключился
+Client 104 отключился
+Client 108 отключился
+[Instance: docker-check] [17:14:58.445] Client 109 → END (Op: SearchCar, TaskId: 115, ThreadId: 28)
+[Instance: docker-check] [17:14:58.445] Client 110 → END (Op: SearchCar, TaskId: 116, ThreadId: 24)
+[Instance: docker-check] [17:14:58.446] Client 111 → END (Op: SearchCar, TaskId: 117, ThreadId: 29)
+Client 109 отключился
+Client 110 отключился
+Client 111 отключился
+[Instance: docker-check] [17:14:58.446] Client 112 → END (Op: SearchCar, TaskId: 118, ThreadId: 25)
+[Instance: docker-check] [17:14:58.446] Client 113 → END (Op: SearchCar, TaskId: 119, ThreadId: 30)
+Client 113 отключился
+Client 112 отключился
+[Instance: docker-check] [17:14:58.453] Client 101 → END (Op: SearchCar, TaskId: 107, ThreadId: 31)
+Client 101 отключился

@@ -1,0 +1,64 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.tests
+#1 transferring dockerfile: 331B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 115B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#4 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 14.00kB done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /src
+#6 CACHED
+
+#7 [3/8] COPY Contracts/ Contracts/
+#7 CACHED
+
+#8 [4/8] COPY Server/ Server/
+#8 CACHED
+
+#9 [5/8] COPY Client/ Client/
+#9 CACHED
+
+#10 [6/8] COPY Tests/ Tests/
+#10 DONE 0.0s
+
+#11 [7/8] RUN dotnet publish Tests/Lab01.Tests.csproj -c Release -o /app
+#11 0.843   Determining projects to restore...
+#11 1.893   Restored /src/Client/Client.csproj (in 100 ms).
+#11 1.919   Restored /src/Contracts/Contracts.csproj (in 92 ms).
+#11 11.84   Restored /src/Server/Server.csproj (in 10.05 sec).
+#11 11.84   Restored /src/Tests/Lab01.Tests.csproj (in 10.05 sec).
+#11 12.78   Contracts -> /src/Contracts/bin/Release/net8.0/Contracts.dll
+#11 13.32 /src/Server/Service.cs(288,33): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [/src/Server/Server.csproj]
+#11 13.38   Client -> /src/Client/bin/Release/net8.0/Client.dll
+#11 13.41   Server -> /src/Server/bin/Release/net8.0/Server.dll
+#11 13.80   Lab01.Tests -> /src/Tests/bin/Release/net8.0/Lab01.Tests.dll
+#11 13.86   Lab01.Tests -> /app/
+#11 DONE 14.0s
+
+#12 [8/8] WORKDIR /app
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 3.1s done
+#13 exporting manifest sha256:68ea0fb072617fca9de258ae838d562cea0ec93ad4a681937cb1af088ed7c96c 0.0s done
+#13 exporting config sha256:1c390b6a2b8a604a05e410ab316c5aeb42201180fd89f66e977d512371239177 0.0s done
+#13 exporting attestation manifest sha256:c4cf1061b7475164cdb06b45747d7704c281e86eb159cda724b8bb549fc409df 0.0s done
+#13 exporting manifest list sha256:9ad9fb1162f1e590ed357dc52ec185f0aa061e54eee41e5be7bf1cd5ad326640 0.0s done
+#13 naming to docker.io/library/riot-tests:lab9 done
+#13 unpacking to docker.io/library/riot-tests:lab9
+#13 unpacking to docker.io/library/riot-tests:lab9 1.0s done
+#13 DONE 4.2s

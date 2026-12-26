@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "context": "docker-desktop",
+  "kubernetesVersion": "v1.32.2",
+  "node": "docker-desktop",
+  "nodeReady": true,
+  "readyReplicas": 3,
+  "pods": [
+    {
+      "name": "riot-server-65d4f657f-k4zq8",
+      "uid": "f5786944-f666-4987-b49d-4bacbca49f2d",
+      "restarts": 0
+    },
+    {
+      "name": "riot-server-65d4f657f-lc9tq",
+      "uid": "5c9a7693-4a35-4af0-bc7c-16231a4c3b88",
+      "restarts": 0
+    },
+    {
+      "name": "riot-server-65d4f657f-m7tfc",
+      "uid": "da093f4a-a997-4f2b-852a-872383fbd17f",
+      "restarts": 0
+    }
+  ],
+  "service": "riot-server",
+  "serviceIP": "10.110.140.36",
+  "servicePort": 5000,
+  "targetPort": "tcp",
+  "readyEndpoints": 3,
+  "pvcStatus": "Bound",
+  "storageClass": "hostpath",
+  "appMode": "kubernetes",
+  "image": "riot-server:lab9",
+  "configLogs": [
+    "[CONFIG] Application mode: kubernetes; Instance: riot-server-65d4f657f-k4zq8; Port: 5000",
+    "[CONFIG] Application mode: kubernetes; Instance: riot-server-65d4f657f-lc9tq; Port: 5000",
+    "[CONFIG] Application mode: kubernetes; Instance: riot-server-65d4f657f-m7tfc; Port: 5000"
+  ],
+  "allocatableMemory": "3907456Ki",
+  "result": "PASS"
+}

@@ -1,0 +1,63 @@
+[CONFIG] Application mode: kubernetes; Instance: riot-server-65d4f657f-lc9tq; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:31:59.603] Node 1 → AVAILABLE
+[17:31:59.608] Node 2 → AVAILABLE
+[17:31:59.608] Node 3 → AVAILABLE
+[17:31:59.608] Node 4 → AVAILABLE
+[17:31:59.608] Node 5 → AVAILABLE
+[17:31:59.608] Election started
+[17:31:59.610] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+Client 3 подключился
+Client 3 отключился
+Client 4 подключился
+Client 4 отключился
+Client 5 подключился
+Client 5 отключился
+Client 6 подключился
+Client 6 отключился
+Client 7 подключился
+Client 7 отключился
+Client 8 подключился
+Client 8 отключился
+Client 9 подключился
+Client 9 отключился
+Client 10 подключился
+Client 10 отключился
+Client 11 подключился
+Client 11 отключился
+Client 12 подключился
+Client 12 отключился
+Client 13 подключился
+Client 13 отключился
+Client 14 подключился
+Client 14 отключился
+Client 15 подключился
+Client 15 отключился
+Client 16 подключился
+Client 16 отключился
+Client 17 подключился
+Client 17 отключился
+Client 18 подключился
+Client 18 отключился
+Client 19 подключился
+Client 19 отключился
+Client 20 подключился
+Client 20 отключился
+Client 21 подключился
+Client 21 отключился
+Client 22 подключился
+Client 22 отключился
+Client 23 подключился
+Client 23 отключился

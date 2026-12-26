@@ -1,0 +1,372 @@
+[CONFIG] Application mode: kubernetes; Instance: local-check-15000; Port: 15000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[20:18:11.467] Node 1 → AVAILABLE
+[20:18:11.474] Node 2 → AVAILABLE
+[20:18:11.474] Node 3 → AVAILABLE
+[20:18:11.474] Node 4 → AVAILABLE
+[20:18:11.474] Node 5 → AVAILABLE
+[20:18:11.475] Election started
+[20:18:11.475] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 15000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+[Instance: local-check-15000] [20:18:12.553] Client 2 → START (Op: SearchCar, TaskId: 2, ThreadId: 7)
+[Instance: local-check-15000] [20:18:12.573] Client 2 → END (Op: SearchCar, TaskId: 2, ThreadId: 7)
+[Instance: local-check-15000] [20:18:12.584] Client 2 → START (Op: CreateRental, TaskId: 2, ThreadId: 7)
+[Instance: local-check-15000] [20:18:12.593] Client 2 → LOCK WAIT (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15000] [20:18:12.593] Client 2 → LOCK ENTERED (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15000] [20:18:12.593] Client 2 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15000] [20:18:15.608] Client 2 → COMMIT SUCCESS (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[Instance: local-check-15000] [20:18:15.613] Client 2 → Данные скопированы в REPLICA (Op: Replication, TaskId: 3, ThreadId: 5)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: local-check-15000] [20:18:15.614] Client 2 → UNLOCK (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:16 Time:17:18:15.613
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: local-check-15000] [20:18:15.618] Client 2 → END (Op: CreateRental, TaskId: 2, ThreadId: 5)
+[Instance: local-check-15000] [20:18:15.618] Client 2 → START (Op: SearchCar, TaskId: 2, ThreadId: 5)
+[Instance: local-check-15000] [20:18:15.619] Client 2 → END (Op: SearchCar, TaskId: 2, ThreadId: 5)
+[Instance: local-check-15000] [20:18:15.624] Client 2 → START (Op: ReturnCar, TaskId: 2, ThreadId: 5)
+[PUBLISHER] Публикация события CarReturned...
+[Instance: local-check-15000] [20:18:15.629] System → COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 5)
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:16 Time:17:18:15.629
+[Instance: local-check-15000] [20:18:15.629] Client 2 → END (Op: ReturnCar, TaskId: 2, ThreadId: 5)
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: local-check-15000] [20:18:15.630] Client 2 → START (Op: SearchCar, TaskId: 2, ThreadId: 5)
+[Instance: local-check-15000] [20:18:15.630] Client 2 → END (Op: SearchCar, TaskId: 2, ThreadId: 5)
+Client 2 отключился
+Client 3 подключился
+[Instance: local-check-15000] [20:18:15.632] Client 3 → START (Op: SearchCar, TaskId: 4, ThreadId: 7)
+[Instance: local-check-15000] [20:18:15.633] Client 3 → END (Op: SearchCar, TaskId: 4, ThreadId: 7)
+Client 3 отключился
+Client 4 подключился
+[Instance: local-check-15000] [20:18:15.634] Client 4 → START (Op: SearchCar, TaskId: 5, ThreadId: 7)
+[Instance: local-check-15000] [20:18:15.635] Client 4 → END (Op: SearchCar, TaskId: 5, ThreadId: 7)
+Client 4 отключился
+Client 5 подключился
+[Instance: local-check-15000] [20:18:15.636] Client 5 → START (Op: CreateRental, TaskId: 6, ThreadId: 7)
+[Instance: local-check-15000] [20:18:15.637] Client 5 → LOCK WAIT (Op: CreateRental, TaskId: 7, ThreadId: 7)
+[Instance: local-check-15000] [20:18:15.637] Client 5 → LOCK ENTERED (Op: CreateRental, TaskId: 7, ThreadId: 7)
+[Instance: local-check-15000] [20:18:15.637] Client 5 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 7, ThreadId: 7)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 16
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: CarReturned для ID 16
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 16
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: local-check-15000] [20:18:18.653] Client 5 → COMMIT SUCCESS (Op: CreateRental, TaskId: 7, ThreadId: 7)
+[Instance: local-check-15000] [20:18:18.654] Client 5 → Данные скопированы в REPLICA (Op: Replication, TaskId: 7, ThreadId: 7)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: local-check-15000] [20:18:18.654] Client 5 → UNLOCK (Op: CreateRental, TaskId: 7, ThreadId: 7)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:17 Time:17:18:18.654
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[Instance: local-check-15000] [20:18:18.654] Client 5 → END (Op: CreateRental, TaskId: 6, ThreadId: 7)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: local-check-15000] [20:18:18.654] Client 5 → START (Op: CancelRental, TaskId: 6, ThreadId: 7)
+[PUBLISHER] Публикация события RentalCancelled...
+[Instance: local-check-15000] [20:18:18.656] System → COMMIT SUCCESS (Op: RentalCancelled, TaskId: N/A, ThreadId: 7)
+[BROKER 'MainBroker'] Получено событие: [RentalCancelled] ID:17 Time:17:18:18.656
+[Instance: local-check-15000] [20:18:18.656] Client 5 → END (Op: CancelRental, TaskId: 6, ThreadId: 7)
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику NotificationService (Попытка 1)...
+[Instance: local-check-15000] [20:18:18.656] Client 5 → START (Op: CancelRental, TaskId: 6, ThreadId: 7)
+[Instance: local-check-15000] [20:18:18.658] Client 5 → END (Op: CancelRental, TaskId: 6, ThreadId: 7)
+Client 5 отключился
+Client 6 подключился
+[Instance: local-check-15000] [20:18:18.661] Client 6 → START (Op: CreateRental, TaskId: 8, ThreadId: 7)
+[Instance: local-check-15000] [20:18:18.664] Client 6 → LOCK WAIT (Op: CreateRental, TaskId: 9, ThreadId: 7)
+[Instance: local-check-15000] [20:18:18.664] Client 6 → LOCK ENTERED (Op: CreateRental, TaskId: 9, ThreadId: 7)
+[Instance: local-check-15000] [20:18:18.664] Client 6 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 9, ThreadId: 7)
+   -> [LoggerService] Записано в лог: RentalCancelled для ID 17
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.
+   -> [LoggerService] Записано в лог: RentalCreated для ID 17
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 17
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCancelled.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 17
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: local-check-15000] [20:18:21.682] Client 6 → ROLLBACK: Искусственный сбой БД! (Op: CreateRental, TaskId: 9, ThreadId: 7)
+[Instance: local-check-15000] [20:18:21.683] Client 6 → UNLOCK (Op: CreateRental, TaskId: 9, ThreadId: 7)
+[Instance: local-check-15000] [20:18:21.683] Client 6 → END (Op: CreateRental, TaskId: 8, ThreadId: 7)
+[Instance: local-check-15000] [20:18:21.683] Client 6 → START (Op: SearchCar, TaskId: 8, ThreadId: 7)
+[Instance: local-check-15000] [20:18:21.684] Client 6 → END (Op: SearchCar, TaskId: 8, ThreadId: 7)
+Client 6 отключился
+Client 7 подключился
+[Instance: local-check-15000] [20:18:21.686] Client 7 → START (Op: SearchCar, TaskId: 10, ThreadId: 7)
+Client 8 подключился
+[Instance: local-check-15000] [20:18:21.686] Client 8 → START (Op: SearchCar, TaskId: 11, ThreadId: 11)
+Client 9 подключился
+[Instance: local-check-15000] [20:18:21.686] Client 9 → START (Op: SearchCar, TaskId: 12, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.686] Client 7 → END (Op: SearchCar, TaskId: 10, ThreadId: 7)
+Client 10 подключился
+[Instance: local-check-15000] [20:18:21.687] Client 10 → START (Op: SearchCar, TaskId: 13, ThreadId: 7)
+Client 11 подключился
+Client 7 отключился
+[Instance: local-check-15000] [20:18:21.687] Client 11 → START (Op: SearchCar, TaskId: 14, ThreadId: 10)
+[Instance: local-check-15000] [20:18:21.687] Client 9 → END (Op: SearchCar, TaskId: 12, ThreadId: 5)
+Client 12 подключился
+[Instance: local-check-15000] [20:18:21.687] Client 12 → START (Op: SearchCar, TaskId: 15, ThreadId: 14)
+[Instance: local-check-15000] [20:18:21.687] Client 10 → END (Op: SearchCar, TaskId: 13, ThreadId: 7)
+Client 13 подключился
+Client 9 отключился
+[Instance: local-check-15000] [20:18:21.687] Client 13 → START (Op: SearchCar, TaskId: 16, ThreadId: 7)
+Client 10 отключился
+Client 14 подключился
+[Instance: local-check-15000] [20:18:21.687] Client 11 → END (Op: SearchCar, TaskId: 14, ThreadId: 10)
+[Instance: local-check-15000] [20:18:21.687] Client 14 → START (Op: SearchCar, TaskId: 17, ThreadId: 15)
+Client 11 отключился
+[Instance: local-check-15000] [20:18:21.687] Client 12 → END (Op: SearchCar, TaskId: 15, ThreadId: 14)
+Client 15 подключился
+[Instance: local-check-15000] [20:18:21.688] Client 15 → START (Op: SearchCar, TaskId: 18, ThreadId: 10)
+[Instance: local-check-15000] [20:18:21.688] Client 13 → END (Op: SearchCar, TaskId: 16, ThreadId: 7)
+Client 12 отключился
+Client 16 подключился
+[Instance: local-check-15000] [20:18:21.688] Client 16 → START (Op: SearchCar, TaskId: 19, ThreadId: 14)
+Client 17 подключился
+[Instance: local-check-15000] [20:18:21.688] Client 14 → END (Op: SearchCar, TaskId: 17, ThreadId: 15)
+Client 13 отключился
+[Instance: local-check-15000] [20:18:21.688] Client 17 → START (Op: SearchCar, TaskId: 20, ThreadId: 13)
+Client 18 подключился
+[Instance: local-check-15000] [20:18:21.688] Client 15 → END (Op: SearchCar, TaskId: 18, ThreadId: 10)
+[Instance: local-check-15000] [20:18:21.688] Client 18 → START (Op: SearchCar, TaskId: 21, ThreadId: 7)
+Client 14 отключился
+Client 19 подключился
+[Instance: local-check-15000] [20:18:21.688] Client 16 → END (Op: SearchCar, TaskId: 19, ThreadId: 14)
+Client 15 отключился
+[Instance: local-check-15000] [20:18:21.688] Client 19 → START (Op: SearchCar, TaskId: 22, ThreadId: 12)
+Client 20 подключился
+Client 16 отключился
+[Instance: local-check-15000] [20:18:21.689] Client 17 → END (Op: SearchCar, TaskId: 20, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.689] Client 20 → START (Op: SearchCar, TaskId: 23, ThreadId: 10)
+[Instance: local-check-15000] [20:18:21.689] Client 18 → END (Op: SearchCar, TaskId: 21, ThreadId: 7)
+Client 21 подключился
+Client 17 отключился
+[Instance: local-check-15000] [20:18:21.689] Client 21 → START (Op: SearchCar, TaskId: 24, ThreadId: 13)
+Client 22 подключился
+[Instance: local-check-15000] [20:18:21.689] Client 22 → START (Op: SearchCar, TaskId: 25, ThreadId: 7)
+[Instance: local-check-15000] [20:18:21.689] Client 19 → END (Op: SearchCar, TaskId: 22, ThreadId: 12)
+Client 18 отключился
+Client 23 подключился
+[Instance: local-check-15000] [20:18:21.689] Client 23 → START (Op: SearchCar, TaskId: 26, ThreadId: 14)
+[Instance: local-check-15000] [20:18:21.689] Client 20 → END (Op: SearchCar, TaskId: 23, ThreadId: 10)
+Client 19 отключился
+Client 24 подключился
+[Instance: local-check-15000] [20:18:21.689] Client 24 → START (Op: SearchCar, TaskId: 27, ThreadId: 15)
+Client 25 подключился
+Client 20 отключился
+[Instance: local-check-15000] [20:18:21.690] Client 25 → START (Op: SearchCar, TaskId: 28, ThreadId: 12)
+Client 26 подключился
+[Instance: local-check-15000] [20:18:21.690] Client 21 → END (Op: SearchCar, TaskId: 24, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.690] Client 8 → END (Op: SearchCar, TaskId: 11, ThreadId: 11)
+[Instance: local-check-15000] [20:18:21.690] Client 26 → START (Op: SearchCar, TaskId: 29, ThreadId: 10)
+Client 27 подключился
+Client 21 отключился
+[Instance: local-check-15000] [20:18:21.690] Client 27 → START (Op: SearchCar, TaskId: 30, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.690] Client 23 → END (Op: SearchCar, TaskId: 26, ThreadId: 14)
+Client 8 отключился
+[Instance: local-check-15000] [20:18:21.690] Client 24 → END (Op: SearchCar, TaskId: 27, ThreadId: 15)
+Client 28 подключился
+[Instance: local-check-15000] [20:18:21.690] Client 25 → END (Op: SearchCar, TaskId: 28, ThreadId: 12)
+[Instance: local-check-15000] [20:18:21.690] Client 28 → START (Op: SearchCar, TaskId: 31, ThreadId: 15)
+Client 29 подключился
+[Instance: local-check-15000] [20:18:21.690] Client 26 → END (Op: SearchCar, TaskId: 29, ThreadId: 10)
+Client 23 отключился
+Client 24 отключился
+[Instance: local-check-15000] [20:18:21.690] Client 29 → START (Op: SearchCar, TaskId: 32, ThreadId: 11)
+Client 25 отключился
+[Instance: local-check-15000] [20:18:21.690] Client 27 → END (Op: SearchCar, TaskId: 30, ThreadId: 5)
+Client 30 подключился
+Client 26 отключился
+[Instance: local-check-15000] [20:18:21.691] Client 28 → END (Op: SearchCar, TaskId: 31, ThreadId: 15)
+Client 27 отключился
+[Instance: local-check-15000] [20:18:21.691] Client 29 → END (Op: SearchCar, TaskId: 32, ThreadId: 11)
+[Instance: local-check-15000] [20:18:21.691] Client 30 → START (Op: SearchCar, TaskId: 33, ThreadId: 10)
+Client 31 подключился
+[Instance: local-check-15000] [20:18:21.691] Client 31 → START (Op: SearchCar, TaskId: 34, ThreadId: 11)
+Client 28 отключился
+Client 29 отключился
+Client 32 подключился
+[Instance: local-check-15000] [20:18:21.691] Client 30 → END (Op: SearchCar, TaskId: 33, ThreadId: 10)
+[Instance: local-check-15000] [20:18:21.691] Client 32 → START (Op: SearchCar, TaskId: 35, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.691] Client 31 → END (Op: SearchCar, TaskId: 34, ThreadId: 11)
+Client 33 подключился
+Client 30 отключился
+[Instance: local-check-15000] [20:18:21.691] Client 33 → START (Op: SearchCar, TaskId: 36, ThreadId: 5)
+Client 31 отключился
+Client 34 подключился
+[Instance: local-check-15000] [20:18:21.691] Client 32 → END (Op: SearchCar, TaskId: 35, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.691] Client 34 → START (Op: SearchCar, TaskId: 37, ThreadId: 15)
+Client 35 подключился
+Client 32 отключился
+[Instance: local-check-15000] [20:18:21.692] Client 35 → START (Op: SearchCar, TaskId: 38, ThreadId: 11)
+[Instance: local-check-15000] [20:18:21.692] Client 34 → END (Op: SearchCar, TaskId: 37, ThreadId: 15)
+Client 36 подключился
+[Instance: local-check-15000] [20:18:21.692] Client 36 → START (Op: SearchCar, TaskId: 39, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.692] Client 35 → END (Op: SearchCar, TaskId: 38, ThreadId: 11)
+Client 37 подключился
+Client 34 отключился
+[Instance: local-check-15000] [20:18:21.692] Client 37 → START (Op: SearchCar, TaskId: 40, ThreadId: 11)
+Client 38 подключился
+Client 35 отключился
+[Instance: local-check-15000] [20:18:21.692] Client 36 → END (Op: SearchCar, TaskId: 39, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.692] Client 38 → START (Op: SearchCar, TaskId: 41, ThreadId: 16)
+Client 39 подключился
+[Instance: local-check-15000] [20:18:21.692] Client 37 → END (Op: SearchCar, TaskId: 40, ThreadId: 11)
+[Instance: local-check-15000] [20:18:21.692] Client 39 → START (Op: SearchCar, TaskId: 42, ThreadId: 15)
+Client 36 отключился
+Client 37 отключился
+[Instance: local-check-15000] [20:18:21.692] Client 38 → END (Op: SearchCar, TaskId: 41, ThreadId: 16)
+Client 40 подключился
+[Instance: local-check-15000] [20:18:21.693] Client 40 → START (Op: SearchCar, TaskId: 43, ThreadId: 16)
+Client 38 отключился
+[Instance: local-check-15000] [20:18:21.693] Client 39 → END (Op: SearchCar, TaskId: 42, ThreadId: 15)
+Client 41 подключился
+[Instance: local-check-15000] [20:18:21.693] Client 33 → END (Op: SearchCar, TaskId: 36, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.693] Client 41 → START (Op: SearchCar, TaskId: 44, ThreadId: 13)
+Client 39 отключился
+[Instance: local-check-15000] [20:18:21.693] Client 40 → END (Op: SearchCar, TaskId: 43, ThreadId: 16)
+Client 42 подключился
+Client 33 отключился
+[Instance: local-check-15000] [20:18:21.693] Client 22 → END (Op: SearchCar, TaskId: 25, ThreadId: 7)
+[Instance: local-check-15000] [20:18:21.693] Client 42 → START (Op: SearchCar, TaskId: 45, ThreadId: 16)
+[Instance: local-check-15000] [20:18:21.693] Client 41 → END (Op: SearchCar, TaskId: 44, ThreadId: 13)
+Client 40 отключился
+Client 43 подключился
+Client 41 отключился
+[Instance: local-check-15000] [20:18:21.693] Client 43 → START (Op: SearchCar, TaskId: 46, ThreadId: 5)
+Client 22 отключился
+[Instance: local-check-15000] [20:18:21.693] Client 42 → END (Op: SearchCar, TaskId: 45, ThreadId: 16)
+Client 44 подключился
+Client 45 подключился
+[Instance: local-check-15000] [20:18:21.693] Client 44 → START (Op: SearchCar, TaskId: 47, ThreadId: 10)
+Client 42 отключился
+[Instance: local-check-15000] [20:18:21.694] Client 43 → END (Op: SearchCar, TaskId: 46, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.694] Client 45 → START (Op: SearchCar, TaskId: 48, ThreadId: 7)
+Client 46 подключился
+Client 43 отключился
+[Instance: local-check-15000] [20:18:21.694] Client 46 → START (Op: SearchCar, TaskId: 49, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.694] Client 44 → END (Op: SearchCar, TaskId: 47, ThreadId: 10)
+Client 47 подключился
+[Instance: local-check-15000] [20:18:21.694] Client 45 → END (Op: SearchCar, TaskId: 48, ThreadId: 7)
+Client 44 отключился
+[Instance: local-check-15000] [20:18:21.694] Client 47 → START (Op: SearchCar, TaskId: 50, ThreadId: 16)
+[Instance: local-check-15000] [20:18:21.694] Client 46 → END (Op: SearchCar, TaskId: 49, ThreadId: 13)
+Client 48 подключился
+Client 45 отключился
+[Instance: local-check-15000] [20:18:21.694] Client 48 → START (Op: SearchCar, TaskId: 51, ThreadId: 5)
+Client 49 подключился
+[Instance: local-check-15000] [20:18:21.694] Client 49 → START (Op: SearchCar, TaskId: 52, ThreadId: 7)
+Client 46 отключился
+[Instance: local-check-15000] [20:18:21.694] Client 47 → END (Op: SearchCar, TaskId: 50, ThreadId: 16)
+Client 50 подключился
+[Instance: local-check-15000] [20:18:21.694] Client 48 → END (Op: SearchCar, TaskId: 51, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.694] Client 50 → START (Op: SearchCar, TaskId: 53, ThreadId: 10)
+Client 47 отключился
+[Instance: local-check-15000] [20:18:21.694] Client 49 → END (Op: SearchCar, TaskId: 52, ThreadId: 7)
+Client 51 подключился
+Client 48 отключился
+[Instance: local-check-15000] [20:18:21.695] Client 51 → START (Op: SearchCar, TaskId: 54, ThreadId: 13)
+Client 52 подключился
+[Instance: local-check-15000] [20:18:21.695] Client 50 → END (Op: SearchCar, TaskId: 53, ThreadId: 10)
+Client 49 отключился
+[Instance: local-check-15000] [20:18:21.695] Client 52 → START (Op: SearchCar, TaskId: 55, ThreadId: 15)
+Client 53 подключился
+[Instance: local-check-15000] [20:18:21.695] Client 51 → END (Op: SearchCar, TaskId: 54, ThreadId: 13)
+Client 50 отключился
+[Instance: local-check-15000] [20:18:21.695] Client 53 → START (Op: SearchCar, TaskId: 56, ThreadId: 16)
+[Instance: local-check-15000] [20:18:21.695] Client 52 → END (Op: SearchCar, TaskId: 55, ThreadId: 15)
+Client 54 подключился
+Client 51 отключился
+[Instance: local-check-15000] [20:18:21.695] Client 54 → START (Op: SearchCar, TaskId: 57, ThreadId: 10)
+Client 55 подключился
+Client 52 отключился
+[Instance: local-check-15000] [20:18:21.695] Client 55 → START (Op: SearchCar, TaskId: 58, ThreadId: 13)
+[Instance: local-check-15000] [20:18:21.695] Client 53 → END (Op: SearchCar, TaskId: 56, ThreadId: 16)
+[Instance: local-check-15000] [20:18:21.695] Client 54 → END (Op: SearchCar, TaskId: 57, ThreadId: 10)
+Client 56 подключился
+[Instance: local-check-15000] [20:18:21.696] Client 56 → START (Op: SearchCar, TaskId: 59, ThreadId: 5)
+Client 53 отключился
+[Instance: local-check-15000] [20:18:21.696] Client 55 → END (Op: SearchCar, TaskId: 58, ThreadId: 13)
+Client 54 отключился
+Client 55 отключился
+[Instance: local-check-15000] [20:18:21.696] Client 56 → END (Op: SearchCar, TaskId: 59, ThreadId: 5)
+Client 56 отключился
+Client 57 подключился
+Client 57 отключился
+Client 58 подключился
+[Instance: local-check-15000] [20:18:21.743] Client 58 → START (Op: CreateRental, TaskId: 61, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.744] Client 58 → LOCK WAIT (Op: CreateRental, TaskId: 62, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.744] Client 58 → LOCK ENTERED (Op: CreateRental, TaskId: 62, ThreadId: 5)
+[Instance: local-check-15000] [20:18:21.744] Client 58 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 62, ThreadId: 5)
+[Instance: local-check-15000] [20:18:24.757] Client 58 → COMMIT SUCCESS (Op: CreateRental, TaskId: 62, ThreadId: 5)
+[Instance: local-check-15000] [20:18:24.758] Client 58 → Данные скопированы в REPLICA (Op: Replication, TaskId: 62, ThreadId: 5)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: local-check-15000] [20:18:24.758] Client 58 → UNLOCK (Op: CreateRental, TaskId: 62, ThreadId: 5)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:19 Time:17:18:24.758
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[Instance: local-check-15000] [20:18:24.758] Client 58 → END (Op: CreateRental, TaskId: 61, ThreadId: 5)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+Client 58 отключился
+Client 59 подключился
+[Instance: local-check-15000] [20:18:24.810] Client 59 → START (Op: CreateRental, TaskId: 63, ThreadId: 15)
+[Instance: local-check-15000] [20:18:24.811] Client 59 → LOCK WAIT (Op: CreateRental, TaskId: 64, ThreadId: 15)
+[Instance: local-check-15000] [20:18:24.811] Client 59 → LOCK ENTERED (Op: CreateRental, TaskId: 64, ThreadId: 15)
+[Instance: local-check-15000] [20:18:24.811] Client 59 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 64, ThreadId: 15)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 19
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 19
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: local-check-15000] [20:18:27.815] Client 59 → COMMIT SUCCESS (Op: CreateRental, TaskId: 64, ThreadId: 15)
+[Instance: local-check-15000] [20:18:27.816] Client 59 → Данные скопированы в REPLICA (Op: Replication, TaskId: 64, ThreadId: 15)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: local-check-15000] [20:18:27.816] Client 59 → UNLOCK (Op: CreateRental, TaskId: 64, ThreadId: 15)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:20 Time:17:18:27.816
+[Instance: local-check-15000] [20:18:27.816] Client 59 → END (Op: CreateRental, TaskId: 63, ThreadId: 15)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+Client 59 отключился
+[CONFIG] Application mode: kubernetes; Instance: local-check-15000; Port: 15000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[20:18:28.063] Node 1 → AVAILABLE
+[20:18:28.070] Node 2 → AVAILABLE
+[20:18:28.070] Node 3 → AVAILABLE
+[20:18:28.070] Node 4 → AVAILABLE
+[20:18:28.070] Node 5 → AVAILABLE
+[20:18:28.070] Election started
+[20:18:28.071] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 15000
+Client 1 подключился
+Client 2 подключился
+Client 1 отключился
+[Instance: local-check-15000] [20:18:28.364] Client 2 → START (Op: SearchCar, TaskId: 2, ThreadId: 11)
+[Instance: local-check-15000] [20:18:28.382] Client 2 → END (Op: SearchCar, TaskId: 2, ThreadId: 11)
+Client 2 отключился
+Client 3 подключился
+[Instance: local-check-15000] [20:18:29.626] Client 3 → START (Op: SearchCar, TaskId: 3, ThreadId: 11)
+[Instance: local-check-15000] [20:18:29.633] Client 3 → END (Op: SearchCar, TaskId: 3, ThreadId: 11)
+Client 3 отключился

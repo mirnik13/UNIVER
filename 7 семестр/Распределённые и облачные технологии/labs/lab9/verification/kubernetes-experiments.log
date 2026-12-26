@@ -1,0 +1,805 @@
+**********************
+PowerShell transcript start
+Start time: 20261130203007
+Username: DESKTOP-32GPDPG\Никита Мирон
+RunAs User: DESKTOP-32GPDPG\Никита Мирон
+Configuration Name: 
+Machine: DESKTOP-32GPDPG (Microsoft Windows NT 10.0.19045.0)
+Host Application: C:\Users\Никита Мирон\.cache\codex-runtimes\codex-primary-runtime\dependencies\native\powershell\pwsh.dll -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+& ./lab9/Lab01/scripts/experiments.ps1 -Context docker-desktop
+Process ID: 30076
+PSVersion: 7.6.9
+PSEdition: Core
+GitCommitId: 7.6.9
+OS: Microsoft Windows 10.0.19045
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Transcript started, output file is E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab9\verification\kubernetes-experiments.log
+Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+NAME             STATUS   ROLES           AGE    VERSION
+docker-desktop   Ready    control-plane   5m8s   v1.32.2
+deployment.apps/riot-server scaled
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-2g9l9   1/1     Running       0          64s   10.1.0.18   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-4sdfn   1/1     Terminating   0          60s   10.1.0.19   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-zv7w6   1/1     Terminating   0          53s   10.1.0.20   docker-desktop   <none>           <none>
+job.batch "riot-smoke" deleted
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 27 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+deployment.apps/riot-server scaled
+Waiting for deployment "riot-server" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "riot-server" rollout to finish: 2 of 3 updated replicas are available...
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-2g9l9   1/1     Running   0          84s   10.1.0.18   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-9fhr4   1/1     Running   0          7s    10.1.0.22   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-nmndb   1/1     Running   0          7s    10.1.0.23   docker-desktop   <none>           <none>
+job.batch "riot-smoke" deleted
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 44 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+deployment.apps/riot-server scaled
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-2g9l9   1/1     Running       0          97s   10.1.0.18   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-9fhr4   1/1     Running       0          20s   10.1.0.22   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-nmndb   1/1     Terminating   0          20s   10.1.0.23   docker-desktop   <none>           <none>
+deployment.apps/riot-server scaled
+Waiting for deployment "riot-server" rollout to finish: 2 of 3 updated replicas are available...
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS    RESTARTS   AGE    IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-2g9l9   1/1     Running   0          103s   10.1.0.18   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-9fhr4   1/1     Running   0          26s    10.1.0.22   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-v8vsh   1/1     Running   0          6s     10.1.0.25   docker-desktop   <none>           <none>
+Deleting Pod: riot-server-6cc9cb6f68-2g9l9; UID: b831b228-a8e8-4492-a0e9-b63bb78d1b65
+pod "riot-server-6cc9cb6f68-2g9l9" deleted
+NAME                           READY   STATUS        RESTARTS   AGE
+riot-server-6cc9cb6f68-2g9l9   1/1     Terminating   0          104s
+riot-server-6cc9cb6f68-9fhr4   1/1     Running       0          27s
+riot-server-6cc9cb6f68-tvcm4   0/1     Pending       0          0s
+riot-server-6cc9cb6f68-v8vsh   1/1     Running       0          7s
+pod/riot-server-6cc9cb6f68-2g9l9 condition met
+Waiting for deployment "riot-server" rollout to finish: 2 of 3 updated replicas are available...
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS    RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-9fhr4   1/1     Running   0          38s   10.1.0.22   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-tvcm4   1/1     Running   0          11s   10.1.0.26   docker-desktop   <none>           <none>
+riot-server-6cc9cb6f68-v8vsh   1/1     Running   0          18s   10.1.0.25   docker-desktop   <none>           <none>
+job.batch "riot-smoke" deleted
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 131 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+deployment.apps/riot-server restarted
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-6cc9cb6f68-v8vsh   1/1     Terminating   0          49s   10.1.0.25   docker-desktop   <none>           <none>
+riot-server-754686b847-6bnfx   1/1     Running       0          6s    10.1.0.30   docker-desktop   <none>           <none>
+riot-server-754686b847-8rjs7   1/1     Running       0          12s   10.1.0.29   docker-desktop   <none>           <none>
+riot-server-754686b847-cvhtq   1/1     Running       0          18s   10.1.0.28   docker-desktop   <none>           <none>
+[CONFIG] Application mode: kubernetes-updated; Instance: riot-server-754686b847-6bnfx; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:31:25.244] Node 1 → AVAILABLE
+[17:31:25.248] Node 2 → AVAILABLE
+[17:31:25.248] Node 3 → AVAILABLE
+[17:31:25.248] Node 4 → AVAILABLE
+[17:31:25.248] Node 5 → AVAILABLE
+[17:31:25.249] Election started
+[17:31:25.250] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+[CONFIG] Application mode: kubernetes-updated; Instance: riot-server-754686b847-8rjs7; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:31:18.861] Node 1 → AVAILABLE
+[17:31:18.866] Node 2 → AVAILABLE
+[17:31:18.866] Node 3 → AVAILABLE
+[17:31:18.866] Node 4 → AVAILABLE
+[17:31:18.866] Node 5 → AVAILABLE
+[17:31:18.867] Election started
+[17:31:18.868] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+Client 3 подключился
+Client 3 отключился
+Client 4 подключился
+Client 4 отключился
+[CONFIG] Application mode: kubernetes-updated; Instance: riot-server-754686b847-cvhtq; Port: 5000
+[DB] Начинаем инициализацию кластера баз данных...
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[17:31:12.767] Node 1 → AVAILABLE
+[17:31:12.772] Node 2 → AVAILABLE
+[17:31:12.772] Node 3 → AVAILABLE
+[17:31:12.772] Node 4 → AVAILABLE
+[17:31:12.772] Node 5 → AVAILABLE
+[17:31:12.772] Election started
+[17:31:12.774] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 5000
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+Client 2 отключился
+Client 3 подключился
+Client 3 отключился
+Client 4 подключился
+Client 4 отключился
+Client 5 подключился
+Client 5 отключился
+deployment.apps/riot-server image updated
+Name:             riot-server-dcff87646-88xm4
+Namespace:        lab9
+Priority:         0
+Service Account:  default
+Node:             docker-desktop/192.168.65.3
+Start Time:       Mon, 30 Nov 2026 20:31:29 +0300
+Labels:           app=riot-server
+                  pod-template-hash=dcff87646
+Annotations:      kubectl.kubernetes.io/restartedAt: 2026-11-30T20:31:11+03:00
+Status:           Pending
+IP:               10.1.0.31
+IPs:
+  IP:           10.1.0.31
+Controlled By:  ReplicaSet/riot-server-dcff87646
+Containers:
+  server:
+    Container ID:
+    Image:          riot-server:missing-lab9
+    Image ID:
+    Port:           5000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ErrImagePull
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   tcp-socket :tcp delay=0s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  tcp-socket :tcp delay=0s timeout=1s period=5s #success=1 #failure=3
+    Startup:    tcp-socket :tcp delay=0s timeout=1s period=5s #success=1 #failure=60
+    Environment:
+      APP_MODE:              <set to the key 'APP_MODE' of config map 'riot-config'>     Optional: false
+      SERVER_PORT:           <set to the key 'SERVER_PORT' of config map 'riot-config'>  Optional: false
+      RENTAL_DB_CONNECTION:  <set to the key 'connection' in secret 'rental-db-secret'>  Optional: false
+      POD_NAME:              riot-server-dcff87646-88xm4 (v1:metadata.name)
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-nq5x8 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True
+  Initialized                 True
+  Ready                       False
+  ContainersReady             False
+  PodScheduled                True
+Volumes:
+  kube-api-access-nq5x8:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age   From               Message
+  ----     ------     ----  ----               -------
+  Normal   Scheduled  3s    default-scheduler  Successfully assigned lab9/riot-server-dcff87646-88xm4 to docker-desktop
+  Normal   Pulling    2s    kubelet            Pulling image "riot-server:missing-lab9"
+  Warning  Failed     1s    kubelet            Failed to pull image "riot-server:missing-lab9": Error response from daemon: pull access denied for riot-server, repository does not exist or may require 'docker login'
+  Warning  Failed     1s    kubelet            Error: ErrImagePull
+  Normal   BackOff    1s    kubelet            Back-off pulling image "riot-server:missing-lab9"
+  Warning  Failed     1s    kubelet            Error: ImagePullBackOff
+LAST SEEN   TYPE      REASON                  OBJECT                                   MESSAGE
+4m53s       Normal    ExternalProvisioning    persistentvolumeclaim/data-rental-db-0   Waiting for a volume to be created either by the external provisioner 'docker.io/hostpath' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+4m53s       Normal    Provisioning            persistentvolumeclaim/data-rental-db-0   External provisioner is provisioning volume for claim "lab9/data-rental-db-0"
+4m53s       Normal    ProvisioningSucceeded   persistentvolumeclaim/data-rental-db-0   Successfully provisioned volume pvc-2ffd7eb4-7b17-40fd-8ced-e676d4a81809
+4m53s       Warning   FailedScheduling        pod/rental-db-0                          0/1 nodes are available: pod has unbound immediate PersistentVolumeClaims. preemption: 0/1 nodes are available: 1 Preemption is not helpful for scheduling.
+4m53s       Normal    SuccessfulCreate        statefulset/rental-db                    create Claim data-rental-db-0 Pod rental-db-0 in StatefulSet rental-db success
+4m53s       Normal    SuccessfulCreate        statefulset/rental-db                    create Pod rental-db-0 in StatefulSet rental-db successful
+4m52s       Normal    Scheduled               pod/rental-db-0                          Successfully assigned lab9/rental-db-0 to docker-desktop
+4m51s       Normal    Pulled                  pod/rental-db-0                          Container image "mcr.microsoft.com/mssql/server:2022-latest" already present on machine
+4m51s       Normal    Created                 pod/rental-db-0                          Created container: sqlserver
+4m51s       Normal    Started                 pod/rental-db-0                          Started container sqlserver
+4m48s       Warning   Unhealthy               pod/rental-db-0                          Startup probe failed: dial tcp 10.1.0.6:1433: connect: connection refused
+4m43s       Normal    Scheduled               pod/riot-server-c84b5b6c5-p4gj6          Successfully assigned lab9/riot-server-c84b5b6c5-p4gj6 to docker-desktop
+4m43s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-c84b5b6c5 from 0 to 1
+4m43s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-p4gj6
+4m42s       Normal    Pulled                  pod/riot-server-c84b5b6c5-p4gj6          Container image "riot-server:lab9" already present on machine
+4m42s       Normal    Created                 pod/riot-server-c84b5b6c5-p4gj6          Created container: server
+4m42s       Normal    Started                 pod/riot-server-c84b5b6c5-p4gj6          Started container server
+3m48s       Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-snlgc
+3m48s       Normal    Scheduled               pod/riot-smoke-snlgc                     Successfully assigned lab9/riot-smoke-snlgc to docker-desktop
+3m47s       Normal    Started                 pod/riot-smoke-snlgc                     Started container tests
+3m47s       Normal    Created                 pod/riot-smoke-snlgc                     Created container: tests
+3m47s       Normal    Pulled                  pod/riot-smoke-snlgc                     Container image "riot-tests:lab9" already present on machine
+3m34s       Normal    Scheduled               pod/riot-server-c84b5b6c5-sk697          Successfully assigned lab9/riot-server-c84b5b6c5-sk697 to docker-desktop
+3m34s       Normal    Scheduled               pod/riot-server-c84b5b6c5-787hr          Successfully assigned lab9/riot-server-c84b5b6c5-787hr to docker-desktop
+3m34s       Normal    Completed               job/riot-smoke                           Job completed
+3m34s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-787hr
+3m34s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-sk697
+3m34s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-c84b5b6c5 from 1 to 3
+3m33s       Normal    Pulled                  pod/riot-server-c84b5b6c5-sk697          Container image "riot-server:lab9" already present on machine
+3m33s       Normal    Pulled                  pod/riot-server-c84b5b6c5-787hr          Container image "riot-server:lab9" already present on machine
+3m33s       Normal    Created                 pod/riot-server-c84b5b6c5-787hr          Created container: server
+3m33s       Normal    Started                 pod/riot-server-c84b5b6c5-787hr          Started container server
+3m33s       Normal    Created                 pod/riot-server-c84b5b6c5-sk697          Created container: server
+3m33s       Normal    Started                 pod/riot-server-c84b5b6c5-sk697          Started container server
+3m27s       Normal    Scheduled               pod/riot-smoke-n2tl4                     Successfully assigned lab9/riot-smoke-n2tl4 to docker-desktop
+3m27s       Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-n2tl4
+3m26s       Normal    Pulled                  pod/riot-smoke-n2tl4                     Container image "riot-tests:lab9" already present on machine
+3m26s       Normal    Started                 pod/riot-smoke-n2tl4                     Started container tests
+3m26s       Normal    Created                 pod/riot-smoke-n2tl4                     Created container: tests
+3m15s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-787hr
+3m15s       Normal    Killing                 pod/riot-server-c84b5b6c5-787hr          Stopping container server
+2m42s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled down replica set riot-server-c84b5b6c5 from 3 to 2
+3m15s       Normal    Completed               job/riot-smoke                           Job completed
+3m14s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-c84b5b6c5 from 2 to 3
+3m14s       Normal    Scheduled               pod/riot-server-c84b5b6c5-cql8j          Successfully assigned lab9/riot-server-c84b5b6c5-cql8j to docker-desktop
+3m14s       Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-cql8j
+3m13s       Normal    Pulled                  pod/riot-server-c84b5b6c5-cql8j          Container image "riot-server:lab9" already present on machine
+3m13s       Normal    Created                 pod/riot-server-c84b5b6c5-cql8j          Created container: server
+3m13s       Normal    Started                 pod/riot-server-c84b5b6c5-cql8j          Started container server
+3m7s        Normal    SuccessfulCreate        replicaset/riot-server-c84b5b6c5         Created pod: riot-server-c84b5b6c5-h6pcp
+3m7s        Normal    Created                 pod/riot-server-c84b5b6c5-h6pcp          Created container: server
+3m7s        Normal    Pulled                  pod/riot-server-c84b5b6c5-h6pcp          Container image "riot-server:lab9" already present on machine
+3m7s        Normal    Scheduled               pod/riot-server-c84b5b6c5-h6pcp          Successfully assigned lab9/riot-server-c84b5b6c5-h6pcp to docker-desktop
+3m6s        Normal    Started                 pod/riot-server-c84b5b6c5-h6pcp          Started container server
+3m6s        Normal    Killing                 pod/riot-server-c84b5b6c5-cql8j          Stopping container server
+3m1s        Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-kfbgg
+3m1s        Normal    Scheduled               pod/riot-smoke-kfbgg                     Successfully assigned lab9/riot-smoke-kfbgg to docker-desktop
+3m          Normal    Pulled                  pod/riot-smoke-kfbgg                     Container image "riot-tests:lab9" already present on machine
+3m          Normal    Started                 pod/riot-smoke-kfbgg                     Started container tests
+3m          Normal    Created                 pod/riot-smoke-kfbgg                     Created container: tests
+2m49s       Normal    Completed               job/riot-smoke                           Job completed
+2m48s       Normal    Started                 pod/riot-server-84c459487f-m4cnk         Started container server
+2m48s       Normal    SuccessfulCreate        replicaset/riot-server-84c459487f        Created pod: riot-server-84c459487f-m4cnk
+2m48s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-84c459487f from 0 to 1
+2m48s       Normal    Scheduled               pod/riot-server-84c459487f-m4cnk         Successfully assigned lab9/riot-server-84c459487f-m4cnk to docker-desktop
+2m48s       Normal    Pulled                  pod/riot-server-84c459487f-m4cnk         Container image "riot-server:lab9" already present on machine
+2m48s       Normal    Created                 pod/riot-server-84c459487f-m4cnk         Created container: server
+2m42s       Normal    Scheduled               pod/riot-server-84c459487f-jxj4k         Successfully assigned lab9/riot-server-84c459487f-jxj4k to docker-desktop
+2m42s       Normal    Killing                 pod/riot-server-c84b5b6c5-h6pcp          Stopping container server
+2m42s       Normal    SuccessfulCreate        replicaset/riot-server-84c459487f        Created pod: riot-server-84c459487f-jxj4k
+2m42s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-84c459487f from 1 to 2
+2m42s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-h6pcp
+2m42s       Normal    Started                 pod/riot-server-84c459487f-jxj4k         Started container server
+2m42s       Normal    Created                 pod/riot-server-84c459487f-jxj4k         Created container: server
+2m42s       Normal    Pulled                  pod/riot-server-84c459487f-jxj4k         Container image "riot-server:lab9" already present on machine
+2m36s       Normal    SuccessfulCreate        replicaset/riot-server-84c459487f        Created pod: riot-server-84c459487f-mqt6p
+2m36s       Normal    Killing                 pod/riot-server-c84b5b6c5-sk697          Stopping container server
+2m36s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-84c459487f from 2 to 3
+2m36s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled down replica set riot-server-c84b5b6c5 from 2 to 1
+2m36s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-sk697
+2m36s       Normal    Scheduled               pod/riot-server-84c459487f-mqt6p         Successfully assigned lab9/riot-server-84c459487f-mqt6p to docker-desktop
+2m35s       Normal    Created                 pod/riot-server-84c459487f-mqt6p         Created container: server
+2m35s       Normal    Started                 pod/riot-server-84c459487f-mqt6p         Started container server
+2m35s       Normal    Pulled                  pod/riot-server-84c459487f-mqt6p         Container image "riot-server:lab9" already present on machine
+2m31s       Normal    Killing                 pod/riot-server-c84b5b6c5-p4gj6          Stopping container server
+2m31s       Normal    ScalingReplicaSet       deployment/riot-server                   Scaled down replica set riot-server-c84b5b6c5 from 1 to 0
+2m31s       Normal    SuccessfulDelete        replicaset/riot-server-c84b5b6c5         Deleted pod: riot-server-c84b5b6c5-p4gj6
+2m29s       Normal    Created                 pod/riot-server-6cc9cb6f68-2g9l9         Created container: server
+2m29s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-2g9l9         Successfully assigned lab9/riot-server-6cc9cb6f68-2g9l9 to docker-desktop
+2m29s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-2g9l9
+9s          Normal    ScalingReplicaSet       deployment/riot-server                   (combined from similar events): Scaled up replica set riot-server-754686b847 from 2 to 3
+2m29s       Normal    Started                 pod/riot-server-6cc9cb6f68-2g9l9         Started container server
+2m29s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-2g9l9         Container image "riot-server:lab9" already present on machine
+2m25s       Normal    SuccessfulDelete        replicaset/riot-server-84c459487f        Deleted pod: riot-server-84c459487f-mqt6p
+2m25s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-4sdfn         Successfully assigned lab9/riot-server-6cc9cb6f68-4sdfn to docker-desktop
+2m25s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-4sdfn
+2m25s       Normal    Killing                 pod/riot-server-84c459487f-mqt6p         Stopping container server
+2m24s       Normal    Started                 pod/riot-server-6cc9cb6f68-4sdfn         Started container server
+2m24s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-4sdfn         Container image "riot-server:lab9" already present on machine
+2m24s       Normal    Created                 pod/riot-server-6cc9cb6f68-4sdfn         Created container: server
+2m18s       Normal    Pulled                  pod/riot-server-6cc9cb6f68-zv7w6         Container image "riot-server:lab9" already present on machine
+2m18s       Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-zv7w6
+2m18s       Normal    Scheduled               pod/riot-server-6cc9cb6f68-zv7w6         Successfully assigned lab9/riot-server-6cc9cb6f68-zv7w6 to docker-desktop
+2m18s       Normal    SuccessfulDelete        replicaset/riot-server-84c459487f        Deleted pod: riot-server-84c459487f-m4cnk
+2m18s       Normal    Created                 pod/riot-server-6cc9cb6f68-zv7w6         Created container: server
+2m18s       Normal    Killing                 pod/riot-server-84c459487f-m4cnk         Stopping container server
+2m17s       Normal    Started                 pod/riot-server-6cc9cb6f68-zv7w6         Started container server
+2m12s       Normal    Killing                 pod/riot-server-84c459487f-jxj4k         Stopping container server
+2m12s       Normal    SuccessfulDelete        replicaset/riot-server-84c459487f        Deleted pod: riot-server-84c459487f-jxj4k
+85s         Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-kv5jh
+85s         Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-4sdfn
+85s         Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-zv7w6
+85s         Normal    Killing                 pod/riot-server-6cc9cb6f68-4sdfn         Stopping container server
+85s         Normal    Killing                 pod/riot-server-6cc9cb6f68-zv7w6         Stopping container server
+85s         Normal    Scheduled               pod/riot-smoke-kv5jh                     Successfully assigned lab9/riot-smoke-kv5jh to docker-desktop
+84s         Normal    Started                 pod/riot-smoke-kv5jh                     Started container tests
+84s         Normal    Created                 pod/riot-smoke-kv5jh                     Created container: tests
+84s         Normal    Pulled                  pod/riot-smoke-kv5jh                     Container image "riot-tests:lab9" already present on machine
+72s         Normal    Completed               job/riot-smoke                           Job completed
+72s         Normal    Scheduled               pod/riot-server-6cc9cb6f68-9fhr4         Successfully assigned lab9/riot-server-6cc9cb6f68-9fhr4 to docker-desktop
+72s         Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-nmndb
+72s         Normal    Scheduled               pod/riot-server-6cc9cb6f68-nmndb         Successfully assigned lab9/riot-server-6cc9cb6f68-nmndb to docker-desktop
+72s         Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-9fhr4
+71s         Normal    Pulled                  pod/riot-server-6cc9cb6f68-9fhr4         Container image "riot-server:lab9" already present on machine
+71s         Normal    Created                 pod/riot-server-6cc9cb6f68-9fhr4         Created container: server
+71s         Normal    Started                 pod/riot-server-6cc9cb6f68-9fhr4         Started container server
+71s         Normal    Created                 pod/riot-server-6cc9cb6f68-nmndb         Created container: server
+71s         Normal    Started                 pod/riot-server-6cc9cb6f68-nmndb         Started container server
+71s         Normal    Pulled                  pod/riot-server-6cc9cb6f68-nmndb         Container image "riot-server:lab9" already present on machine
+65s         Normal    Scheduled               pod/riot-smoke-nn7bt                     Successfully assigned lab9/riot-smoke-nn7bt to docker-desktop
+65s         Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-nn7bt
+64s         Normal    Created                 pod/riot-smoke-nn7bt                     Created container: tests
+64s         Normal    Started                 pod/riot-smoke-nn7bt                     Started container tests
+64s         Normal    Pulled                  pod/riot-smoke-nn7bt                     Container image "riot-tests:lab9" already present on machine
+53s         Normal    Completed               job/riot-smoke                           Job completed
+52s         Normal    Killing                 pod/riot-server-6cc9cb6f68-nmndb         Stopping container server
+52s         Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-nmndb
+52s         Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-v8vsh
+52s         Normal    ScalingReplicaSet       deployment/riot-server                   Scaled up replica set riot-server-6cc9cb6f68 from 2 to 3
+52s         Normal    Scheduled               pod/riot-server-6cc9cb6f68-v8vsh         Successfully assigned lab9/riot-server-6cc9cb6f68-v8vsh to docker-desktop
+51s         Normal    Pulled                  pod/riot-server-6cc9cb6f68-v8vsh         Container image "riot-server:lab9" already present on machine
+51s         Normal    Created                 pod/riot-server-6cc9cb6f68-v8vsh         Created container: server
+51s         Normal    Started                 pod/riot-server-6cc9cb6f68-v8vsh         Started container server
+45s         Normal    Killing                 pod/riot-server-6cc9cb6f68-2g9l9         Stopping container server
+45s         Normal    Scheduled               pod/riot-server-6cc9cb6f68-tvcm4         Successfully assigned lab9/riot-server-6cc9cb6f68-tvcm4 to docker-desktop
+45s         Normal    SuccessfulCreate        replicaset/riot-server-6cc9cb6f68        Created pod: riot-server-6cc9cb6f68-tvcm4
+44s         Warning   Unhealthy               pod/riot-server-6cc9cb6f68-2g9l9         Readiness probe failed: dial tcp 10.1.0.18:5000: connect: connection refused
+38s         Normal    Pulled                  pod/riot-server-6cc9cb6f68-tvcm4         Container image "riot-server:lab9" already present on machine
+38s         Normal    Started                 pod/riot-server-6cc9cb6f68-tvcm4         Started container server
+38s         Normal    Created                 pod/riot-server-6cc9cb6f68-tvcm4         Created container: server
+33s         Normal    SuccessfulCreate        job/riot-smoke                           Created pod: riot-smoke-wts82
+33s         Normal    Pulled                  pod/riot-smoke-wts82                     Container image "riot-tests:lab9" already present on machine
+33s         Normal    Scheduled               pod/riot-smoke-wts82                     Successfully assigned lab9/riot-smoke-wts82 to docker-desktop
+32s         Normal    Created                 pod/riot-smoke-wts82                     Created container: tests
+32s         Normal    Started                 pod/riot-smoke-wts82                     Started container tests
+22s         Normal    Completed               job/riot-smoke                           Job completed
+21s         Normal    SuccessfulCreate        replicaset/riot-server-754686b847        Created pod: riot-server-754686b847-cvhtq
+21s         Normal    Scheduled               pod/riot-server-754686b847-cvhtq         Successfully assigned lab9/riot-server-754686b847-cvhtq to docker-desktop
+20s         Normal    Started                 pod/riot-server-754686b847-cvhtq         Started container server
+20s         Normal    Created                 pod/riot-server-754686b847-cvhtq         Created container: server
+20s         Normal    Pulled                  pod/riot-server-754686b847-cvhtq         Container image "riot-server:lab9" already present on machine
+15s         Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-tvcm4
+15s         Normal    SuccessfulCreate        replicaset/riot-server-754686b847        Created pod: riot-server-754686b847-8rjs7
+15s         Normal    Scheduled               pod/riot-server-754686b847-8rjs7         Successfully assigned lab9/riot-server-754686b847-8rjs7 to docker-desktop
+15s         Normal    Killing                 pod/riot-server-6cc9cb6f68-tvcm4         Stopping container server
+14s         Normal    Started                 pod/riot-server-754686b847-8rjs7         Started container server
+14s         Normal    Created                 pod/riot-server-754686b847-8rjs7         Created container: server
+14s         Normal    Pulled                  pod/riot-server-754686b847-8rjs7         Container image "riot-server:lab9" already present on machine
+9s          Normal    SuccessfulCreate        replicaset/riot-server-754686b847        Created pod: riot-server-754686b847-6bnfx
+9s          Normal    Killing                 pod/riot-server-6cc9cb6f68-9fhr4         Stopping container server
+9s          Normal    Scheduled               pod/riot-server-754686b847-6bnfx         Successfully assigned lab9/riot-server-754686b847-6bnfx to docker-desktop
+9s          Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-9fhr4
+8s          Normal    Created                 pod/riot-server-754686b847-6bnfx         Created container: server
+8s          Normal    Pulled                  pod/riot-server-754686b847-6bnfx         Container image "riot-server:lab9" already present on machine
+8s          Normal    Started                 pod/riot-server-754686b847-6bnfx         Started container server
+4s          Normal    Killing                 pod/riot-server-6cc9cb6f68-v8vsh         Stopping container server
+4s          Normal    SuccessfulDelete        replicaset/riot-server-6cc9cb6f68        Deleted pod: riot-server-6cc9cb6f68-v8vsh
+3s          Normal    Scheduled               pod/riot-server-dcff87646-88xm4          Successfully assigned lab9/riot-server-dcff87646-88xm4 to docker-desktop
+3s          Normal    SuccessfulCreate        replicaset/riot-server-dcff87646         Created pod: riot-server-dcff87646-88xm4
+2s          Normal    Pulling                 pod/riot-server-dcff87646-88xm4          Pulling image "riot-server:missing-lab9"
+1s          Warning   Failed                  pod/riot-server-dcff87646-88xm4          Failed to pull image "riot-server:missing-lab9": Error response from daemon: pull access denied for riot-server, repository does not exist or may require 'docker login'
+1s          Warning   Failed                  pod/riot-server-dcff87646-88xm4          Error: ErrImagePull
+1s          Normal    BackOff                 pod/riot-server-dcff87646-88xm4          Back-off pulling image "riot-server:missing-lab9"
+1s          Warning   Failed                  pod/riot-server-dcff87646-88xm4          Error: ImagePullBackOff
+deployment.apps/riot-server image updated
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-754686b847-6bnfx   1/1     Running       0          9s    10.1.0.30   docker-desktop   <none>           <none>
+riot-server-754686b847-8rjs7   1/1     Running       0          15s   10.1.0.29   docker-desktop   <none>           <none>
+riot-server-754686b847-cvhtq   1/1     Running       0          21s   10.1.0.28   docker-desktop   <none>           <none>
+riot-server-dcff87646-88xm4    0/1     Terminating   0          3s    10.1.0.31   docker-desktop   <none>           <none>
+job.batch "riot-smoke" deleted
+job.batch/riot-smoke created
+job.batch/riot-smoke condition met
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+50 запросов: 110 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 6, ошибок 0
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"Service","metadata":{"annotations":{},"name":"riot-server","namespace":"lab9"},"spec":{"ports":[{"name":"tcp","port":5000,"protocol":"TCP","targetPort":"tcp"}],"selector":{"app":"riot-server"},"type":"ClusterIP"}}
+  creationTimestamp: "2026-11-30T17:26:49Z"
+  name: riot-server
+  namespace: lab9
+  resourceVersion: "617"
+  uid: 3bb30476-17d1-4a78-bdf5-0568d61e2834
+spec:
+  clusterIP: 10.110.140.36
+  clusterIPs:
+  - 10.110.140.36
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: tcp
+    port: 5000
+    protocol: TCP
+    targetPort: tcp
+  selector:
+    app: riot-server
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
+NAME                ADDRESSTYPE   PORTS   ENDPOINTS                       AGE
+riot-server-df8mx   IPv4          5000    10.1.0.28,10.1.0.29,10.1.0.30   4m56s
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:40.425] Client 6 → START (Op: CancelRental, TaskId: 7, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:40.429] Client 6 → END (Op: CancelRental, TaskId: 7, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] Client 6 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 8 подключился
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:40.436] Client 8 → START (Op: CreateRental, TaskId: 10, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:40.439] Client 8 → LOCK WAIT (Op: CreateRental, TaskId: 11, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:40.440] Client 8 → LOCK ENTERED (Op: CreateRental, TaskId: 11, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:40.440] Client 8 → Текущая БД: PRIMARY (Op: Cluster, TaskId: 11, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server]    -> [LoggerService] Записано в лог: RentalCreated для ID 20
+[pod/riot-server-754686b847-6bnfx/server] [BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+[pod/riot-server-754686b847-6bnfx/server]    -> [LoggerService] Записано в лог: RentalCancelled для ID 20
+[pod/riot-server-754686b847-6bnfx/server] [BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.
+[pod/riot-server-754686b847-6bnfx/server]    -> [NotificationService] СМС отправлено клиенту по поводу авто ID 20
+[pod/riot-server-754686b847-6bnfx/server] [BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+[pod/riot-server-754686b847-6bnfx/server]    -> [NotificationService] СМС отправлено клиенту по поводу авто ID 20
+[pod/riot-server-754686b847-6bnfx/server] [BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCancelled.
+[pod/riot-server-754686b847-6bnfx/server] Client 9 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 9 отключился
+[pod/riot-server-754686b847-6bnfx/server]    -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[pod/riot-server-754686b847-6bnfx/server] [BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.446] Client 8 → ROLLBACK: Искусственный сбой БД! (Op: CreateRental, TaskId: 11, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.446] Client 8 → UNLOCK (Op: CreateRental, TaskId: 11, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.446] Client 8 → END (Op: CreateRental, TaskId: 10, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.447] Client 8 → START (Op: SearchCar, TaskId: 10, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.448] Client 8 → END (Op: SearchCar, TaskId: 10, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] Client 8 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 10 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 11 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 12 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 13 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 14 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 15 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 16 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 17 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 18 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 19 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 20 подключился
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.470] Client 11 → START (Op: SearchCar, TaskId: 14, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.471] Client 12 → START (Op: SearchCar, TaskId: 15, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.472] Client 11 → END (Op: SearchCar, TaskId: 14, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.472] Client 13 → START (Op: SearchCar, TaskId: 16, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.474] Client 13 → END (Op: SearchCar, TaskId: 16, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.474] Client 14 → START (Op: SearchCar, TaskId: 17, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.475] Client 14 → END (Op: SearchCar, TaskId: 17, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.475] Client 15 → START (Op: SearchCar, TaskId: 18, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.476] Client 15 → END (Op: SearchCar, TaskId: 18, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.477] Client 16 → START (Op: SearchCar, TaskId: 19, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.478] Client 16 → END (Op: SearchCar, TaskId: 19, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.478] Client 17 → START (Op: SearchCar, TaskId: 20, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.479] Client 17 → END (Op: SearchCar, TaskId: 20, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.479] Client 18 → START (Op: SearchCar, TaskId: 21, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.481] Client 18 → END (Op: SearchCar, TaskId: 21, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.481] Client 10 → START (Op: SearchCar, TaskId: 13, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.482] Client 10 → END (Op: SearchCar, TaskId: 13, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.482] Client 19 → START (Op: SearchCar, TaskId: 22, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.483] Client 12 → END (Op: SearchCar, TaskId: 15, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.483] Client 20 → START (Op: SearchCar, TaskId: 23, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.483] Client 19 → END (Op: SearchCar, TaskId: 22, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] Client 11 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 21 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 22 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 23 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 24 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 25 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 26 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 27 подключился
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.484] Client 20 → END (Op: SearchCar, TaskId: 23, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] Client 13 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 14 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 15 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 16 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 17 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 18 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 10 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 12 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 20 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 19 отключился
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.485] Client 21 → START (Op: SearchCar, TaskId: 24, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.485] Client 27 → START (Op: SearchCar, TaskId: 25, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.486] Client 21 → END (Op: SearchCar, TaskId: 24, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.486] Client 27 → END (Op: SearchCar, TaskId: 25, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.486] Client 22 → START (Op: SearchCar, TaskId: 26, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.486] Client 26 → START (Op: SearchCar, TaskId: 27, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.487] Client 22 → END (Op: SearchCar, TaskId: 26, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.487] Client 26 → END (Op: SearchCar, TaskId: 27, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.488] Client 25 → START (Op: SearchCar, TaskId: 28, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] Client 21 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 27 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 22 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 26 отключился
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.488] Client 23 → START (Op: SearchCar, TaskId: 29, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.488] Client 25 → END (Op: SearchCar, TaskId: 28, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.489] Client 24 → START (Op: SearchCar, TaskId: 30, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.489] Client 23 → END (Op: SearchCar, TaskId: 29, ThreadId: 8)
+[pod/riot-server-754686b847-6bnfx/server] Client 25 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 23 отключился
+[pod/riot-server-754686b847-6bnfx/server] [Instance: riot-server-754686b847-6bnfx] [17:31:43.489] Client 24 → END (Op: SearchCar, TaskId: 30, ThreadId: 10)
+[pod/riot-server-754686b847-6bnfx/server] Client 24 отключился
+[pod/riot-server-754686b847-6bnfx/server] Client 28 подключился
+[pod/riot-server-754686b847-6bnfx/server] Client 28 отключился
+[pod/riot-server-754686b847-8rjs7/server] [CONFIG] Application mode: kubernetes-updated; Instance: riot-server-754686b847-8rjs7; Port: 5000
+[pod/riot-server-754686b847-8rjs7/server] [DB] Начинаем инициализацию кластера баз данных...
+[pod/riot-server-754686b847-8rjs7/server] [DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.861] Node 1 → AVAILABLE
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.866] Node 2 → AVAILABLE
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.866] Node 3 → AVAILABLE
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.866] Node 4 → AVAILABLE
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.866] Node 5 → AVAILABLE
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.867] Election started
+[pod/riot-server-754686b847-8rjs7/server] [17:31:18.868] Node 5 elected as LEADER
+[pod/riot-server-754686b847-8rjs7/server] [BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[pod/riot-server-754686b847-8rjs7/server] [BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[pod/riot-server-754686b847-8rjs7/server] [BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[pod/riot-server-754686b847-8rjs7/server] [BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[pod/riot-server-754686b847-8rjs7/server] [BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[pod/riot-server-754686b847-8rjs7/server] [BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+[pod/riot-server-754686b847-8rjs7/server] Сервер запущен на порту 5000
+[pod/riot-server-754686b847-8rjs7/server] Client 1 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 1 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 2 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 2 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 3 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 3 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 4 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 4 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 5 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 5 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 6 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 6 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 7 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 7 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 8 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 8 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 9 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 10 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 11 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 12 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 13 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 14 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 15 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 16 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 17 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 18 подключился
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.502] Client 10 → START (Op: SearchCar, TaskId: 10, ThreadId: 9)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.502] Client 12 → START (Op: SearchCar, TaskId: 12, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.502] Client 11 → START (Op: SearchCar, TaskId: 11, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.502] Client 9 → START (Op: SearchCar, TaskId: 9, ThreadId: 8)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.547] Client 10 → END (Op: SearchCar, TaskId: 10, ThreadId: 9)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.547] Client 9 → END (Op: SearchCar, TaskId: 9, ThreadId: 8)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.547] Client 11 → END (Op: SearchCar, TaskId: 11, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.547] Client 12 → END (Op: SearchCar, TaskId: 12, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.553] Client 13 → START (Op: SearchCar, TaskId: 13, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.553] Client 14 → START (Op: SearchCar, TaskId: 14, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.554] Client 14 → END (Op: SearchCar, TaskId: 14, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.554] Client 13 → END (Op: SearchCar, TaskId: 13, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.554] Client 16 → START (Op: SearchCar, TaskId: 16, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.554] Client 15 → START (Op: SearchCar, TaskId: 15, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.555] Client 15 → END (Op: SearchCar, TaskId: 15, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.555] Client 16 → END (Op: SearchCar, TaskId: 16, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.555] Client 17 → START (Op: SearchCar, TaskId: 17, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.555] Client 18 → START (Op: SearchCar, TaskId: 18, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.556] Client 18 → END (Op: SearchCar, TaskId: 18, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.556] Client 17 → END (Op: SearchCar, TaskId: 17, ThreadId: 10)
+[pod/riot-server-754686b847-8rjs7/server] Client 19 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 20 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 21 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 22 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 23 подключился
+[pod/riot-server-754686b847-8rjs7/server] Client 10 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 11 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 12 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 9 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 14 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 13 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 16 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 15 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 17 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 18 отключился
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.558] Client 23 → START (Op: SearchCar, TaskId: 19, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.559] Client 23 → END (Op: SearchCar, TaskId: 19, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.559] Client 22 → START (Op: SearchCar, TaskId: 20, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.559] Client 22 → END (Op: SearchCar, TaskId: 20, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.560] Client 21 → START (Op: SearchCar, TaskId: 21, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.560] Client 21 → END (Op: SearchCar, TaskId: 21, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.561] Client 20 → START (Op: SearchCar, TaskId: 22, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.562] Client 20 → END (Op: SearchCar, TaskId: 22, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.562] Client 19 → START (Op: SearchCar, TaskId: 23, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] [Instance: riot-server-754686b847-8rjs7] [17:31:43.562] Client 19 → END (Op: SearchCar, TaskId: 23, ThreadId: 6)
+[pod/riot-server-754686b847-8rjs7/server] Client 23 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 22 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 21 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 20 отключился
+[pod/riot-server-754686b847-8rjs7/server] Client 19 отключился
+[pod/riot-server-754686b847-cvhtq/server] [BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+[pod/riot-server-754686b847-cvhtq/server] Сервер запущен на порту 5000
+[pod/riot-server-754686b847-cvhtq/server] Client 1 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 1 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 2 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 2 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 3 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 3 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 4 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 4 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 5 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 5 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 6 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 6 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 7 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 7 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 8 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 8 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 9 подключился
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:37.356] Client 9 → START (Op: SearchCar, TaskId: 9, ThreadId: 10)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:37.358] Client 9 → END (Op: SearchCar, TaskId: 9, ThreadId: 10)
+[pod/riot-server-754686b847-cvhtq/server] Client 9 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 10 подключился
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:37.371] Client 10 → START (Op: SearchCar, TaskId: 10, ThreadId: 9)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:37.385] Client 10 → END (Op: SearchCar, TaskId: 10, ThreadId: 9)
+[pod/riot-server-754686b847-cvhtq/server] Client 10 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 11 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 11 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 12 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 12 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 13 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 14 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 15 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 16 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 17 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 18 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 19 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 20 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 21 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 22 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 23 подключился
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.471] Client 14 → START (Op: SearchCar, TaskId: 14, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.483] Client 14 → END (Op: SearchCar, TaskId: 14, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.483] Client 13 → START (Op: SearchCar, TaskId: 13, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.485] Client 13 → END (Op: SearchCar, TaskId: 13, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.485] Client 15 → START (Op: SearchCar, TaskId: 15, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.486] Client 15 → END (Op: SearchCar, TaskId: 15, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.486] Client 16 → START (Op: SearchCar, TaskId: 16, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.487] Client 16 → END (Op: SearchCar, TaskId: 16, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.488] Client 17 → START (Op: SearchCar, TaskId: 17, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.488] Client 17 → END (Op: SearchCar, TaskId: 17, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.489] Client 18 → START (Op: SearchCar, TaskId: 18, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.490] Client 18 → END (Op: SearchCar, TaskId: 18, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.490] Client 19 → START (Op: SearchCar, TaskId: 19, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.491] Client 19 → END (Op: SearchCar, TaskId: 19, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] Client 24 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 25 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 26 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 27 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 28 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 29 подключился
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.491] Client 20 → START (Op: SearchCar, TaskId: 20, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.492] Client 20 → END (Op: SearchCar, TaskId: 20, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.492] Client 22 → START (Op: SearchCar, TaskId: 22, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.493] Client 22 → END (Op: SearchCar, TaskId: 22, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.493] Client 21 → START (Op: SearchCar, TaskId: 21, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.494] Client 21 → END (Op: SearchCar, TaskId: 21, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.494] Client 23 → START (Op: SearchCar, TaskId: 23, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.495] Client 23 → END (Op: SearchCar, TaskId: 23, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] Client 14 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 13 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 15 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 16 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 17 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 18 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 19 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 20 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 22 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 21 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 23 отключился
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.496] Client 29 → START (Op: SearchCar, TaskId: 24, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.497] Client 29 → END (Op: SearchCar, TaskId: 24, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.497] Client 28 → START (Op: SearchCar, TaskId: 25, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.497] Client 28 → END (Op: SearchCar, TaskId: 25, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.498] Client 27 → START (Op: SearchCar, TaskId: 26, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.498] Client 27 → END (Op: SearchCar, TaskId: 26, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.499] Client 26 → START (Op: SearchCar, TaskId: 27, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.499] Client 26 → END (Op: SearchCar, TaskId: 27, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.499] Client 25 → START (Op: SearchCar, TaskId: 28, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.500] Client 25 → END (Op: SearchCar, TaskId: 28, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.500] Client 24 → START (Op: SearchCar, TaskId: 29, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] [Instance: riot-server-754686b847-cvhtq] [17:31:43.501] Client 24 → END (Op: SearchCar, TaskId: 29, ThreadId: 8)
+[pod/riot-server-754686b847-cvhtq/server] Client 29 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 28 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 27 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 26 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 25 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 24 отключился
+[pod/riot-server-754686b847-cvhtq/server] Client 30 подключился
+[pod/riot-server-754686b847-cvhtq/server] Client 30 отключился
+configmap/riot-config configured
+deployment.apps/riot-server restarted
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 2 out of 3 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+deployment "riot-server" successfully rolled out
+NAME                           READY   STATUS        RESTARTS   AGE   IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-65d4f657f-k4zq8    1/1     Running       0          18s   10.1.0.33   docker-desktop   <none>           <none>
+riot-server-65d4f657f-lc9tq    1/1     Running       0          6s    10.1.0.35   docker-desktop   <none>           <none>
+riot-server-65d4f657f-m7tfc    1/1     Running       0          12s   10.1.0.34   docker-desktop   <none>           <none>
+riot-server-754686b847-cvhtq   1/1     Terminating   0          53s   10.1.0.28   docker-desktop   <none>           <none>
+**********************
+PowerShell transcript end
+End time: 20261130203204
+**********************
