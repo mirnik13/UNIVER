@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <style>
+    :root {
+        --primary-color: #3f51b5;
+        --accent-color: #2196f3;
+        --bg-color: #f4f7f9;
+        --text-color: #333;
+        --card-bg: #ffffff;
+        --border-radius: 8px;
+        --shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        display: flex;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.2rem;
+        color: var(--primary-color);
+        margin-top: 0;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 8px;
+        margin-bottom: 15px;
+    }
+
+    /* Секции-карточки */
+    .section, .prime-section, .factor-section, .task3-section, .task5-section {
+        background: var(--card-bg);
+        padding: 20px;
+        margin-bottom: 25px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        border: none;
+    }
+
+    /* Навигация кнопок вверху */
+    .operations {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+    }
+
+    .operations button {
+        background-color: #e0e7ff;
+        color: var(--primary-color);
+        border: 1px solid var(--primary-color);
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .operations button:hover {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+    /* Поля ввода */
+    .inputs {
+        display: flex;
+        gap: 10px;
+        margin: 15px 0;
+        flex-wrap: wrap;
+    }
+
+    input[type="number"] {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: var(--border-radius);
+        outline: none;
+        transition: border-color 0.3s;
+        flex: 1;
+        min-width: 120px;
+    }
+
+    input[type="number"]:focus {
+        border-color: var(--accent-color);
+        box-shadow: 0 0 5px rgba(33, 150, 243, 0.2);
+    }
+
+    /* Кнопки действий */
+    button#calculate, 
+    button#find-primes, 
+    button#find-factors, 
+    button#find-task3-primes, 
+    button#check-concat-prime {
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: var(--border-radius);
+        cursor: pointer;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: background 0.3s;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #1976d2;
+    }
+
+    /* Блок результата */
+    .result {
+        margin-top: 15px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-left: 4px solid var(--accent-color);
+        border-radius: 4px;
+        font-family: 'Courier New', Courier, monospace;
+        font-weight: bold;
+        width: auto; /* Убрал фиксированную ширину 200px */
+        color: #2c3e50;
+        min-height: 20px;
+    }
+
+    /* Специальный стиль для первой секции, чтобы она была как карточка */
+    .main-tool {
+        background: var(--card-bg);
+        padding: 20px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 25px;
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="operations">
+            <button data-operation="gcd2">нод 2х</button>
+            <button data-operation="gcd3">нод 3х</button>
+            <button data-operation="primes">простые</button>
+        </div>
+
+        <div id="input-gcd2" class="inputs">
+            <input type="number" id="gcd2-a" placeholder="число1">
+            <input type="number" id="gcd2-b" placeholder="число2">
+        </div>
+
+        <div id="input-gcd3" class="inputs" style="display: none;">
+            <input type="number" id="gcd3-a" placeholder="Ч1">
+            <input type="number" id="gcd3-b" placeholder="Ч2">
+            <input type="number" id="gcd3-c" placeholder="Ч3">
+        </div>
+
+        <div id="input-primes" class="inputs" style="display: none;">
+            <input type="number" id="primes-start" placeholder="Начало">
+            <input type="number" id="primes-end" placeholder="Конец">
+        </div>
+
+        <button id="calculate">вычислить</button>
+
+        <div class="result" id="result"></div>
+    </div>
+
+    <div class="prime-section">
+        <h1>Задача 2: Работа с простыми числами</h1>
+        <input type="number" id="prime-start" placeholder="Начало диапазона">
+        <input type="number" id="prime-end" placeholder="Конец диапазона">
+        <button id="find-primes">Найти простые числа</button>
+        <div class="result" id="prime-result"></div>
+    </div>
+
+    <div class="factor-section">
+        <h1>Задача 4: Каноническая форма числа</h1>
+        <input type="number" id="factor-input" placeholder="Введите число">
+        <button id="find-factors">Найти каноническую форму</button>
+        <div class="result" id="factor-result"></div>
+    </div>
+
+    <div class="task3-section">
+        <h1>Задача 3: Поиск простых чисел</h1>
+        <input type="number" id="task3-start" placeholder="Начало диапазона">
+        <input type="number" id="task3-end" placeholder="Конец диапазона">
+        <button id="find-task3-primes">Найти простые числа</button>
+        <div class="result" id="task3-result"></div>
+    </div>
+
+
+    <div class="task5-section">
+        <h1>Задача 5: Проверка конкатенированного числа</h1>
+        <input type="number" id="task5-m" placeholder="Число M">
+        <input type="number" id="task5-n" placeholder="Число N">
+        <button id="check-concat-prime">Проверить, простое ли конкатенированное число</button>
+        <div class="result" id="task5-result"></div>
+    </div>
+
+    <script src="task1.js"></script>
+    <script>
+        document.getElementById('find-primes').addEventListener('click', function() {
+            const start = parseInt(document.getElementById('prime-start').value);
+            const end = parseInt(document.getElementById('prime-end').value);
+            const primes = findPrimesInRange(start, end);
+            const actualPrimeCount = primes.length;
+            const theoreticalCount = theoreticalPrimeCount(end);
+            const resultDiv = document.getElementById('prime-result');
+            //Простые числа: ${primes.join(', ')}<br>
+            resultDiv.innerHTML = `
+                
+                Количество простых чисел: ${actualPrimeCount}<br>
+                Теоретическое количество: ${Math.round(theoreticalCount)}
+            `;
+        });
+
+        document.getElementById('find-factors').addEventListener('click', function() {
+            const num = parseInt(document.getElementById('factor-input').value);
+            const resultDiv = document.getElementById('factor-result');
+            resultDiv.innerHTML = `Каноническая форма числа ${num}: ${canonicalForm(num)}`;
+        });
+
+        document.getElementById('find-task3-primes').addEventListener('click', function() {
+            const start = parseInt(document.getElementById('task3-start').value);
+            const end = parseInt(document.getElementById('task3-end').value);
+            const primes = countPrimesInRange3(start, end);
+            const actualPrimeCount = primes.length;
+            const theoreticalCount = theoreticalPrimeCount3(end);
+            const resultDiv = document.getElementById('task3-result');
+            resultDiv.innerHTML = `
+                Простые числа: ${primes.join(', ')}<br>
+                Реальное количество: ${actualPrimeCount}<br>
+            `;
+            //   Теоретическое количество: ${Math.round(theoreticalCount)}
+        });
+
+        document.getElementById('check-concat-prime').addEventListener('click', function() {
+            const m = parseInt(document.getElementById('task5-m').value);
+            const n = parseInt(document.getElementById('task5-n').value);
+            const resultDiv = document.getElementById('task5-result');
+            const result = checkConcatenatedNumberIsPrime5(m, n);
+            resultDiv.innerHTML = `Число, полученное из конкатенации ${m} и ${n}, ${result ? "является" : "не является"} простым.`;
+        });
+    </script>
+</body>
+</html>
