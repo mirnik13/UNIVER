@@ -1,0 +1,7 @@
+
+.env
+.audit/
+**/node_modules/
+client/dist/
+server/tests/*-fixtures.json
+server/tests/*-results.json

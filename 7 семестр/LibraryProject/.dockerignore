@@ -1,0 +1,14 @@
+node_modules
+client/node_modules
+server/node_modules
+build
+client/build
+.env
+client/.env
+server/.env
+
+.audit
+Новая Макулатура
+Макулатура
+Книги
+Обложки

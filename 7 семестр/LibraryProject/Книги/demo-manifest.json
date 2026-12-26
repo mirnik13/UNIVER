@@ -1,0 +1,1062 @@
+[
+  {
+    "title": "Маяк на тихом берегу (EPUB)",
+    "file": "demo-lighthouse.epub",
+    "cover": "demo-lighthouse.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Маяк на тихом берегу (FB2)",
+    "file": "demo-lighthouse.fb2",
+    "cover": "demo-lighthouse.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Маяк на тихом берегу (PDF)",
+    "file": "demo-lighthouse.pdf",
+    "cover": "demo-lighthouse.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Поезд за полночь (EPUB)",
+    "file": "demo-midnight-train.epub",
+    "cover": "demo-midnight-train.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Поезд за полночь (FB2)",
+    "file": "demo-midnight-train.fb2",
+    "cover": "demo-midnight-train.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Поезд за полночь (PDF)",
+    "file": "demo-midnight-train.pdf",
+    "cover": "demo-midnight-train.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Карта забытых улиц (EPUB)",
+    "file": "demo-old-map.epub",
+    "cover": "demo-old-map.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Карта забытых улиц (FB2)",
+    "file": "demo-old-map.fb2",
+    "cover": "demo-old-map.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Карта забытых улиц (PDF)",
+    "file": "demo-old-map.pdf",
+    "cover": "demo-old-map.jpg",
+    "author": "Учебная библиотека",
+    "description": "Оригинальный учебный рассказ. Полный текст в восьми главах; демонстрационное издание для сравнения EPUB, FB2 и PDF."
+  },
+  {
+    "title": "Хамелеон",
+    "file": "classic-ru-001.epub",
+    "cover": "classic-ru-001.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Хамелеон» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A5%D0%B0%D0%BC%D0%B5%D0%BB%D0%B5%D0%BE%D0%BD+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29%2F%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F+2&oldid=5612259",
+    "revision": 5612259,
+    "characters": 5701,
+    "sha256": "891b7a6f601229ca0f6046c6c6d83ff974c85d8996716700f4185e688e684136"
+  },
+  {
+    "title": "Хорь и Калиныч",
+    "file": "classic-ru-002.fb2",
+    "cover": "classic-ru-002.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Хорь и Калиныч» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A5%D0%BE%D1%80%D1%8C+%D0%B8+%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D1%8B%D1%87+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29%2F%D0%94%D0%9E&oldid=4722069",
+    "revision": 4722069,
+    "characters": 24454,
+    "sha256": "c5261553c20be5657851fd034cee67986cd042fd499fd5117261df720ebfba2f"
+  },
+  {
+    "title": "После бала",
+    "file": "classic-ru-003.pdf",
+    "cover": "classic-ru-003.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «После бала» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%BE%D1%81%D0%BB%D0%B5+%D0%B1%D0%B0%D0%BB%D0%B0+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5828564",
+    "revision": 5828564,
+    "characters": 18695,
+    "sha256": "7dd018aab572ceadaecc68b438370465b1dfef72f51f02b9b5f7e45875c6e5b5"
+  },
+  {
+    "title": "Шинель",
+    "file": "classic-ru-004.epub",
+    "cover": "classic-ru-004.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Шинель» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A8%D0%B8%D0%BD%D0%B5%D0%BB%D1%8C+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29%2F%D0%A1%D0%A1+1967+%28%D0%A1%D0%9E%29&oldid=5805729",
+    "revision": 5805729,
+    "characters": 65486,
+    "sha256": "7e3706437e59b6470e65f733d7aa50aaf361ebf834c34a14410166ea8bc05a30"
+  },
+  {
+    "title": "Выстрел",
+    "file": "classic-ru-005.fb2",
+    "cover": "classic-ru-005.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Выстрел» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%BE%D0%B2%D0%B5%D1%81%D1%82%D0%B8+%D0%BF%D0%BE%D0%BA%D0%BE%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE+%D0%98%D0%B2%D0%B0%D0%BD%D0%B0+%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D0%B0+%D0%91%D0%B5%D0%BB%D0%BA%D0%B8%D0%BD%D0%B0+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%92%D1%8B%D1%81%D1%82%D1%80%D0%B5%D0%BB&oldid=5637650",
+    "revision": 5637650,
+    "characters": 22926,
+    "sha256": "39f008c5be779cc157b770228030940b51c0e6f1086668bf4be21cfed6685b83"
+  },
+  {
+    "title": "Толстый и тонкий",
+    "file": "classic-ru-006.pdf",
+    "cover": "classic-ru-006.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Толстый и тонкий» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D1%8B%D0%B9+%D0%B8+%D1%82%D0%BE%D0%BD%D0%BA%D0%B8%D0%B9+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29%2F%D0%9F%D0%A1%D0%A1+1975&oldid=5636082",
+    "revision": 5636082,
+    "characters": 3441,
+    "sha256": "8474924f2a3abc3eee695c62b687b3ded64b09459aaacf2521983b034912dd04"
+  },
+  {
+    "title": "Ермолай и мельничиха",
+    "file": "classic-ru-007.epub",
+    "cover": "classic-ru-007.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Ермолай и мельничиха» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A0%D0%B0%D0%B7%D0%B1%D0%BE%D1%80+%D1%85%D1%83%D0%B4%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE-%D0%BB%D0%B8%D1%82%D0%B5%D1%80%D0%B0%D1%82%D1%83%D1%80%D0%BD%D1%8B%D1%85+%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B9%3A+%C2%AB%D0%95%D1%80%D0%BC%D0%BE%D0%BB%D0%B0%D0%B9+%D0%B8+%D0%9C%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%87%D0%B8%D1%85%D0%B0%C2%BB+%28%D0%91%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%86%D0%BA%D0%B8%D0%B9%29%2F1899+%28%D0%92%D0%A2%3A%D0%81%29&oldid=5634596",
+    "revision": 5634596,
+    "characters": 8726,
+    "sha256": "e0d96c201503411e3ea990996ec7060186145234c8db55196ac1abc5282fa05c"
+  },
+  {
+    "title": "Кавказский пленник",
+    "file": "classic-ru-008.fb2",
+    "cover": "classic-ru-008.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Кавказский пленник» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D0%B0%D0%B2%D0%BA%D0%B0%D0%B7%D1%81%D0%BA%D0%B8%D0%B9+%D0%BF%D0%BB%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5643453",
+    "revision": 5643453,
+    "characters": 40719,
+    "sha256": "aefe600f6e84c8398cc4b68285838b8d5ef184b9a4343d993f6b7f72735c26f3"
+  },
+  {
+    "title": "Нос",
+    "file": "classic-ru-009.pdf",
+    "cover": "classic-ru-009.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Нос» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9D%D0%BE%D1%81+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29%2F%D0%A1+1836+%28%D0%94%D0%9E%29&oldid=5689599",
+    "revision": 5689599,
+    "characters": 46631,
+    "sha256": "32a111f6c6622fac204e7b90f8c95cd0539e83ece683911c2f932a48fba4bff3"
+  },
+  {
+    "title": "Метель",
+    "file": "classic-ru-010.epub",
+    "cover": "classic-ru-010.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Метель» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%BE%D0%B2%D0%B5%D1%81%D1%82%D0%B8+%D0%BF%D0%BE%D0%BA%D0%BE%D0%B9%D0%BD%D0%BE%D0%B3%D0%BE+%D0%98%D0%B2%D0%B0%D0%BD%D0%B0+%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87%D0%B0+%D0%91%D0%B5%D0%BB%D0%BA%D0%B8%D0%BD%D0%B0+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%9C%D0%B5%D1%82%D0%B5%D0%BB%D1%8C&oldid=5726085",
+    "revision": 5726085,
+    "characters": 22205,
+    "sha256": "7acd0f09903b80b7f29a7ec18cc7098973d2a440f153a5d4033dd0193b0cfaaa"
+  },
+  {
+    "title": "Гробовщик",
+    "file": "classic-ru-011.fb2",
+    "cover": "classic-ru-011.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Гробовщик» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%93%D1%80%D0%BE%D0%B1%D0%BE%D0%B2%D1%89%D0%B8%D0%BA+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29&oldid=5709885",
+    "revision": 5709885,
+    "characters": 13152,
+    "sha256": "dd5881a315618477dfbebf8a204b619e41fd1c467ff626d1f03a58296857c61d"
+  },
+  {
+    "title": "Портрет",
+    "file": "classic-ru-012.pdf",
+    "cover": "classic-ru-012.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Портрет» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29&oldid=5604084",
+    "revision": 5604084,
+    "characters": 113132,
+    "sha256": "b2a39f82a90e2e3997c035ef6bea3b08fba6989f929fea584546c32d377eb266"
+  },
+  {
+    "title": "Станционный смотритель",
+    "file": "classic-ru-013.epub",
+    "cover": "classic-ru-013.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Станционный смотритель» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9+%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29&oldid=5634936",
+    "revision": 5634936,
+    "characters": 21992,
+    "sha256": "0b2a602c8bd8062ddcbbdd91bf39ddf64c15a2a4dfa71b4488c90ae664ba3fe3"
+  },
+  {
+    "title": "Записки сумасшедшего",
+    "file": "classic-ru-014.fb2",
+    "cover": "classic-ru-014.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Записки сумасшедшего» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%97%D0%B0%D0%BF%D0%B8%D1%81%D0%BA%D0%B8+%D1%81%D1%83%D0%BC%D0%B0%D1%81%D1%88%D0%B5%D0%B4%D1%88%D0%B5%D0%B3%D0%BE+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29&oldid=5816170",
+    "revision": 5816170,
+    "characters": 40680,
+    "sha256": "a53c1e19f0b57564b39bd057c3d8840fbf5b8a4fe8598a288891d07ab2ff2fed"
+  },
+  {
+    "title": "Барышня-крестьянка",
+    "file": "classic-ru-015.pdf",
+    "cover": "classic-ru-015.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Барышня-крестьянка» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%91%D0%B0%D1%80%D1%8B%D1%88%D0%BD%D1%8F-%D0%BA%D1%80%D0%B5%D1%81%D1%82%D1%8C%D1%8F%D0%BD%D0%BA%D0%B0+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29&oldid=5731214",
+    "revision": 5731214,
+    "characters": 34957,
+    "sha256": "1b7f40c8f9533f5d79ecb42044a8f8a7516ac573288311e8bedb28fff4dbd43a"
+  },
+  {
+    "title": "Смерть чиновника",
+    "file": "classic-ru-016.epub",
+    "cover": "classic-ru-016.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Смерть чиновника» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%BC%D0%B5%D1%80%D1%82%D1%8C+%D1%87%D0%B8%D0%BD%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA%D0%B0+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5617610",
+    "revision": 5617610,
+    "characters": 4487,
+    "sha256": "2426b849055f8e0638f0ddb1ad1aeb16904e45f000bcd856fccfb78b2d1d7732"
+  },
+  {
+    "title": "Малиновая вода",
+    "file": "classic-ru-017.fb2",
+    "cover": "classic-ru-017.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Малиновая вода» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9C%D0%B0%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F+%D0%B2%D0%BE%D0%B4%D0%B0+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5619666",
+    "revision": 5619666,
+    "characters": 17484,
+    "sha256": "614942f316e25b115dbd035d4152ea6374238b1671095cf21d49ddf9fe79384c"
+  },
+  {
+    "title": "Чем люди живы",
+    "file": "classic-ru-018.pdf",
+    "cover": "classic-ru-018.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Чем люди живы» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A7%D0%B5%D0%BC+%D0%BB%D1%8E%D0%B4%D0%B8+%D0%B6%D0%B8%D0%B2%D1%8B+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5796292",
+    "revision": 5796292,
+    "characters": 32366,
+    "sha256": "6a1a58bce415dafa49c2911617a2502255afbcbbc04a12e674f5b34b656e703b"
+  },
+  {
+    "title": "Невский проспект",
+    "file": "classic-ru-019.epub",
+    "cover": "classic-ru-019.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Невский проспект» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9D%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29&oldid=5628084",
+    "revision": 5628084,
+    "characters": 71412,
+    "sha256": "3b36da373b74e2bcea26887e02c3b19416effbd35224212f78dd4503ae3c7f1b"
+  },
+  {
+    "title": "Злоумышленник",
+    "file": "classic-ru-020.fb2",
+    "cover": "classic-ru-020.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Злоумышленник» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%97%D0%BB%D0%BE%D1%83%D0%BC%D1%8B%D1%88%D0%BB%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5628098",
+    "revision": 5628098,
+    "characters": 6491,
+    "sha256": "6ff636c6f51ae1f5397260cb3b3aa29922790567368268cb19b91d32a2ab8286"
+  },
+  {
+    "title": "Уездный лекарь",
+    "file": "classic-ru-021.pdf",
+    "cover": "classic-ru-021.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Уездный лекарь» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A3%D0%B5%D0%B7%D0%B4%D0%BD%D1%8B%D0%B9+%D0%BB%D0%B5%D0%BA%D0%B0%D1%80%D1%8C+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5625150",
+    "revision": 5625150,
+    "characters": 18655,
+    "sha256": "6f30e2f5c5579074552692464a807408e7b535e625e86a3fd9c5e57c1a72c90b"
+  },
+  {
+    "title": "Два старика",
+    "file": "classic-ru-022.epub",
+    "cover": "classic-ru-022.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Два старика» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D0%B2%D0%B0+%D1%81%D1%82%D0%B0%D1%80%D0%B8%D0%BA%D0%B0+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=1069533",
+    "revision": 1069533,
+    "characters": 33419,
+    "sha256": "0e87e0f8002206b2e8a7405cca1e23042d010f82ec0a4435c152b0d5d52c261d"
+  },
+  {
+    "title": "Лошадиная фамилия",
+    "file": "classic-ru-023.fb2",
+    "cover": "classic-ru-023.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Лошадиная фамилия» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9B%D0%BE%D1%88%D0%B0%D0%B4%D0%B8%D0%BD%D0%B0%D1%8F+%D1%84%D0%B0%D0%BC%D0%B8%D0%BB%D0%B8%D1%8F+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5644354",
+    "revision": 5644354,
+    "characters": 5999,
+    "sha256": "67c18b9e33948642dc38629634a93f8e07d347fceecffaa7d2b2f59d12cd6467"
+  },
+  {
+    "title": "Мой сосед Радилов",
+    "file": "classic-ru-024.pdf",
+    "cover": "classic-ru-024.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Мой сосед Радилов» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9C%D0%BE%D0%B9+%D1%81%D0%BE%D1%81%D0%B5%D0%B4+%D0%A0%D0%B0%D0%B4%D0%B8%D0%BB%D0%BE%D0%B2+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5619185",
+    "revision": 5619185,
+    "characters": 14778,
+    "sha256": "80f8be47d862d61f99f7516a63b5c1b361dabf2aa71b6bdbfffc3527e94d8818"
+  },
+  {
+    "title": "Три смерти",
+    "file": "classic-ru-025.epub",
+    "cover": "classic-ru-025.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Три смерти» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A2%D1%80%D0%B8+%D1%81%D0%BC%D0%B5%D1%80%D1%82%D0%B8+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5640720",
+    "revision": 5640720,
+    "characters": 23115,
+    "sha256": "3b382531dedf4f21401c9b484878601b8c4f18f4168798e0706e12723c55d901"
+  },
+  {
+    "title": "Хирургия",
+    "file": "classic-ru-026.fb2",
+    "cover": "classic-ru-026.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Хирургия» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A5%D0%B8%D1%80%D1%83%D1%80%D0%B3%D0%B8%D1%8F+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5640216",
+    "revision": 5640216,
+    "characters": 6280,
+    "sha256": "58861681ebc2aad8c15faf592c972114b3f24471e2a1509688e76984ccb3b123"
+  },
+  {
+    "title": "Однодворец Овсяников",
+    "file": "classic-ru-027.pdf",
+    "cover": "classic-ru-027.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Однодворец Овсяников» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9E%D0%B4%D0%BD%D0%BE%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86+%D0%9E%D0%B2%D1%81%D1%8F%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5620037",
+    "revision": 5620037,
+    "characters": 32900,
+    "sha256": "e08573c0710c81370742f6cbab3f7f2b3d70e399370a96d03c3fb9996a6d6f15"
+  },
+  {
+    "title": "Холстомер",
+    "file": "classic-ru-028.epub",
+    "cover": "classic-ru-028.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Холстомер» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A5%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%BC%D0%B5%D1%80+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5827930",
+    "revision": 5827930,
+    "characters": 70620,
+    "sha256": "3ea84ddb2c8608421f375675ff6ab0113445d5701d8f25e27746ee20b3f83b12"
+  },
+  {
+    "title": "Коляска",
+    "file": "classic-ru-029.fb2",
+    "cover": "classic-ru-029.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Коляска» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D0%BE%D0%BB%D1%8F%D1%81%D0%BA%D0%B0+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29&oldid=5628140",
+    "revision": 5628140,
+    "characters": 22671,
+    "sha256": "6f6d5bc2b3cec9f85b5478fb847d67a4b259528be2d4caef55f083f4cc37eeda"
+  },
+  {
+    "title": "Пиковая дама",
+    "file": "classic-ru-030.pdf",
+    "cover": "classic-ru-030.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Пиковая дама» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%B8%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F+%D0%B4%D0%B0%D0%BC%D0%B0+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29&oldid=5833452",
+    "revision": 5833452,
+    "characters": 45825,
+    "sha256": "21bc706949d415052e9a0a6aeac9793d25a47fbe7d944faa80854164df5e2d15"
+  },
+  {
+    "title": "Пересолил",
+    "file": "classic-ru-031.epub",
+    "cover": "classic-ru-031.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Пересолил» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%B5%D1%80%D0%B5%D1%81%D0%BE%D0%BB%D0%B8%D0%BB+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5635182",
+    "revision": 5635182,
+    "characters": 6987,
+    "sha256": "2e681a2d5acd386eb9528f22d23837516738a7bc209da6973eaac99a82411cd8"
+  },
+  {
+    "title": "Льгов",
+    "file": "classic-ru-032.fb2",
+    "cover": "classic-ru-032.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Льгов» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9B%D1%8C%D0%B3%D0%BE%D0%B2+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5620285",
+    "revision": 5620285,
+    "characters": 19206,
+    "sha256": "344136e064d429ac106034ff4335eda597f44594297fbeff16720b93fac1a51d"
+  },
+  {
+    "title": "Смерть Ивана Ильича",
+    "file": "classic-ru-033.pdf",
+    "cover": "classic-ru-033.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Смерть Ивана Ильича» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%BC%D0%B5%D1%80%D1%82%D1%8C+%D0%98%D0%B2%D0%B0%D0%BD%D0%B0+%D0%98%D0%BB%D1%8C%D0%B8%D1%87%D0%B0+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5726104",
+    "revision": 5726104,
+    "characters": 108562,
+    "sha256": "5e63b433dea5f35188848b7bcffce0bc74ce67a59db585c13b96593b696f3a4e"
+  },
+  {
+    "title": "Старосветские помещики",
+    "file": "classic-ru-034.epub",
+    "cover": "classic-ru-034.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Старосветские помещики» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D1%81%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B5+%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B8%D0%BA%D0%B8+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29&oldid=5572598",
+    "revision": 5572598,
+    "characters": 46190,
+    "sha256": "80113d120edfe8a63688d9366be3cb2cde3ae01c86bb076a83064aa25fe9da8d"
+  },
+  {
+    "title": "Дубровский",
+    "file": "classic-ru-035.fb2",
+    "cover": "classic-ru-035.jpg",
+    "author": "Александр Сергеевич Пушкин",
+    "genre": "Русская классика",
+    "description": "Русская классика. Александр Сергеевич Пушкин. Полный текст произведения «Дубровский» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+I&oldid=5646637",
+    "revision": 5646637,
+    "characters": 135895,
+    "sha256": "0a54c80e7a962d5861d20d7af70bcfcc8ddd5fde0085b1d9e17fb3d75de661ad",
+    "source_chapters": [
+      {
+        "title": "Дубровский (Пушкин)/Глава I",
+        "revision": 5646637,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+I&oldid=5646637"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава II",
+        "revision": 3693272,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+II&oldid=3693272"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава III",
+        "revision": 5647050,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+III&oldid=5647050"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава IV",
+        "revision": 2381489,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+IV&oldid=2381489"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава V",
+        "revision": 5646913,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+V&oldid=5646913"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава VI",
+        "revision": 2381491,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+VI&oldid=2381491"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава VII",
+        "revision": 1874516,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+VII&oldid=1874516"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава VIII",
+        "revision": 3505069,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+VIII&oldid=3505069"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава IX",
+        "revision": 1874514,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+IX&oldid=1874514"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава X",
+        "revision": 1874513,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+X&oldid=1874513"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XI",
+        "revision": 1874511,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XI&oldid=1874511"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XII",
+        "revision": 1874510,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XII&oldid=1874510"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XIII",
+        "revision": 3878806,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XIII&oldid=3878806"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XIV",
+        "revision": 1874507,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XIV&oldid=1874507"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XV",
+        "revision": 5677385,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XV&oldid=5677385"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XVI",
+        "revision": 1874505,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XVI&oldid=1874505"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XVII",
+        "revision": 1874503,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XVII&oldid=1874503"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XVIII",
+        "revision": 1874502,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XVIII&oldid=1874502"
+      },
+      {
+        "title": "Дубровский (Пушкин)/Глава XIX",
+        "revision": 3870669,
+        "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D0%B1%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9+%28%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD%29%2F%D0%93%D0%BB%D0%B0%D0%B2%D0%B0+XIX&oldid=3870669"
+      }
+    ]
+  },
+  {
+    "title": "Тоска",
+    "file": "classic-ru-036.pdf",
+    "cover": "classic-ru-036.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Тоска» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A2%D0%BE%D1%81%D0%BA%D0%B0+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5644347",
+    "revision": 5644347,
+    "characters": 9271,
+    "sha256": "3306ad6e526fdec015ed0131faad1a0f94a564144e4fbf75a695d61ffd230622"
+  },
+  {
+    "title": "Бежин луг",
+    "file": "classic-ru-037.epub",
+    "cover": "classic-ru-037.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Бежин луг» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%91%D0%B5%D0%B6%D0%B8%D0%BD+%D0%BB%D1%83%D0%B3+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5635118",
+    "revision": 5635118,
+    "characters": 38029,
+    "sha256": "7b66e3bff752411e33242b045f7091fbb39331835fea9d5a565762687a98f082"
+  },
+  {
+    "title": "Отец Сергий",
+    "file": "classic-ru-038.fb2",
+    "cover": "classic-ru-038.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Отец Сергий» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9E%D1%82%D0%B5%D1%86+%D0%A1%D0%B5%D1%80%D0%B3%D0%B8%D0%B9+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5832768",
+    "revision": 5832768,
+    "characters": 81960,
+    "sha256": "ebd3e6ea27a70786cf617f61d66cd70844a33c4a308cca2570db82b9fbd650a8"
+  },
+  {
+    "title": "Иван Фёдорович Шпонька и его тётушка",
+    "file": "classic-ru-039.pdf",
+    "cover": "classic-ru-039.jpg",
+    "author": "Николай Васильевич Гоголь",
+    "genre": "Русская классика",
+    "description": "Русская классика. Николай Васильевич Гоголь. Полный текст произведения «Иван Фёдорович Шпонька и его тётушка» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%98%D0%B2%D0%B0%D0%BD+%D0%A4%D1%91%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D0%B8%D1%87+%D0%A8%D0%BF%D0%BE%D0%BD%D1%8C%D0%BA%D0%B0+%D0%B8+%D0%B5%D0%B3%D0%BE+%D1%82%D1%91%D1%82%D1%83%D1%88%D0%BA%D0%B0+%28%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%29&oldid=5635256",
+    "revision": 5635256,
+    "characters": 48527,
+    "sha256": "cb7f06642ca06e4120d51857c5897f62782819aed86fe8d9cd11a1eb93673f20"
+  },
+  {
+    "title": "Касьян с Красивой Мечи",
+    "file": "classic-ru-040.epub",
+    "cover": "classic-ru-040.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Касьян с Красивой Мечи» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D0%B0%D1%81%D1%8C%D1%8F%D0%BD+%D1%81+%D0%9A%D1%80%D0%B0%D1%81%D0%B8%D0%B2%D0%BE%D0%B9+%D0%9C%D0%B5%D1%87%D0%B8+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5618508",
+    "revision": 5618508,
+    "characters": 33622,
+    "sha256": "34276ea3b157dfc7ad05d153adbfc97f239e8c0d061b61cf95775488deb83118"
+  },
+  {
+    "title": "Поликушка",
+    "file": "classic-ru-041.fb2",
+    "cover": "classic-ru-041.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Поликушка» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%BE%D0%BB%D0%B8%D0%BA%D1%83%D1%88%D0%BA%D0%B0+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5842280",
+    "revision": 5842280,
+    "characters": 105369,
+    "sha256": "dad864c92b134f929fe0b2de3e8c523697e7ba6fd588bb2d286a9e7aacb6132e"
+  },
+  {
+    "title": "Спать хочется",
+    "file": "classic-ru-042.pdf",
+    "cover": "classic-ru-042.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Спать хочется» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%BF%D0%B0%D1%82%D1%8C+%D1%85%D0%BE%D1%87%D0%B5%D1%82%D1%81%D1%8F+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5321446",
+    "revision": 5321446,
+    "characters": 9898,
+    "sha256": "b8458451161694040adcfe19ab0efb249d16d21e7fc3fe8ed157ca8751d06566"
+  },
+  {
+    "title": "Бурмистр",
+    "file": "classic-ru-043.epub",
+    "cover": "classic-ru-043.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Бурмистр» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%91%D1%83%D1%80%D0%BC%D0%B8%D1%81%D1%82%D1%80+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5614842",
+    "revision": 5614842,
+    "characters": 25152,
+    "sha256": "de0401e43d4dd7361465d050a22f55401d9a87a8a7cd57d0a32187c7f0e2e3dd"
+  },
+  {
+    "title": "Крейцерова соната",
+    "file": "classic-ru-044.fb2",
+    "cover": "classic-ru-044.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Крейцерова соната» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D1%80%D0%B5%D0%B9%D1%86%D0%B5%D1%80%D0%BE%D0%B2%D0%B0+%D1%81%D0%BE%D0%BD%D0%B0%D1%82%D0%B0+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5635200",
+    "revision": 5635200,
+    "characters": 153028,
+    "sha256": "07df9f3e20a85c919dea7bbd80d72622708d442b7a9da4372e1f5aef17f25ad1"
+  },
+  {
+    "title": "Размазня",
+    "file": "classic-ru-045.pdf",
+    "cover": "classic-ru-045.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Размазня» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A0%D0%B0%D0%B7%D0%BC%D0%B0%D0%B7%D0%BD%D1%8F+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5642321",
+    "revision": 5642321,
+    "characters": 2929,
+    "sha256": "7cc5f7bf8cd55bd7496689fa089ec535fe704a09c56c78d67381508ab842d346"
+  },
+  {
+    "title": "Контора",
+    "file": "classic-ru-046.epub",
+    "cover": "classic-ru-046.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Контора» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D0%BE%D0%BD%D1%82%D0%BE%D1%80%D0%B0+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5847342",
+    "revision": 5847342,
+    "characters": 28392,
+    "sha256": "d09cc9569b65aab9d352929fec5a60cd579cd2d1a9679a123ca8e46097cc32b7"
+  },
+  {
+    "title": "Много ли человеку земли нужно",
+    "file": "classic-ru-047.fb2",
+    "cover": "classic-ru-047.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Много ли человеку земли нужно» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE+%D0%BB%D0%B8+%D1%87%D0%B5%D0%BB%D0%BE%D0%B2%D0%B5%D0%BA%D1%83+%D0%B7%D0%B5%D0%BC%D0%BB%D0%B8+%D0%BD%D1%83%D0%B6%D0%BD%D0%BE+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=1071293",
+    "revision": 1071293,
+    "characters": 22832,
+    "sha256": "0f273f3a9e5db5d54c597ef9ad4487d110414628a5d2a028198fd4cd7607224e"
+  },
+  {
+    "title": "Налим",
+    "file": "classic-ru-048.pdf",
+    "cover": "classic-ru-048.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Налим» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9D%D0%B0%D0%BB%D0%B8%D0%BC+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5644359",
+    "revision": 5644359,
+    "characters": 8206,
+    "sha256": "4ceead9a787d7b6264aa95b7f45ae4cd9390e376c40e8eea515b4a82e18cabdf"
+  },
+  {
+    "title": "Бирюк",
+    "file": "classic-ru-049.epub",
+    "cover": "classic-ru-049.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Бирюк» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%91%D0%B8%D1%80%D1%8E%D0%BA+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5618352",
+    "revision": 5618352,
+    "characters": 13353,
+    "sha256": "aa546913d88daa52160ada9f1e5248be8208dccefb70d48dd4bc9172243fa5ca"
+  },
+  {
+    "title": "Унтер Пришибеев",
+    "file": "classic-ru-050.fb2",
+    "cover": "classic-ru-050.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Унтер Пришибеев» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A3%D0%BD%D1%82%D0%B5%D1%80+%D0%9F%D1%80%D0%B8%D1%88%D0%B8%D0%B1%D0%B5%D0%B5%D0%B2+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5644360",
+    "revision": 5644360,
+    "characters": 7662,
+    "sha256": "e070cadde15d1531668571c713e1f8e76b0abe7164b47b31c8849c9eddfcdb82"
+  },
+  {
+    "title": "Два помещика",
+    "file": "classic-ru-051.pdf",
+    "cover": "classic-ru-051.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Два помещика» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D0%B2%D0%B0+%D0%BF%D0%BE%D0%BC%D0%B5%D1%89%D0%B8%D0%BA%D0%B0+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5636102",
+    "revision": 5636102,
+    "characters": 16823,
+    "sha256": "1acef9e76d50c65add7a4631434ccf2638d25b0e1ac3166c9d0a7a9cc1339740"
+  },
+  {
+    "title": "Филипок",
+    "file": "classic-ru-052.epub",
+    "cover": "classic-ru-052.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Филипок» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A4%D0%B8%D0%BB%D0%B8%D0%BF%D0%BE%D0%BA+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5642607",
+    "revision": 5642607,
+    "characters": 2528,
+    "sha256": "f16a928d17901df2c29f237220438ae9e4baf9fa5e905e592a479b24aef4c2e6"
+  },
+  {
+    "title": "Мальчики",
+    "file": "classic-ru-053.fb2",
+    "cover": "classic-ru-053.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Мальчики» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9C%D0%B0%D0%BB%D1%8C%D1%87%D0%B8%D0%BA%D0%B8+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5619646",
+    "revision": 5619646,
+    "characters": 11201,
+    "sha256": "605d8bd2637ea3b3827bc9d68f2687c3e3591c0b33a257cdb3eb8a1fac5d7359"
+  },
+  {
+    "title": "Лебедянь",
+    "file": "classic-ru-054.pdf",
+    "cover": "classic-ru-054.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Лебедянь» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9B%D0%B5%D0%B1%D0%B5%D0%B4%D1%8F%D0%BD%D1%8C+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5618643",
+    "revision": 5618643,
+    "characters": 21569,
+    "sha256": "186d13a4172c90748fba7a23021896513a5147babdd50becfd6969091776aa35"
+  },
+  {
+    "title": "Прыжок",
+    "file": "classic-ru-055.epub",
+    "cover": "classic-ru-055.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Прыжок» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D1%80%D1%8B%D0%B6%D0%BE%D0%BA+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5644071",
+    "revision": 5644071,
+    "characters": 3016,
+    "sha256": "137a7cb7517f82bbc4a5f9fb6332763ae34b1dd37ff6a56a12c33dd8d2a220a5"
+  },
+  {
+    "title": "Беглец",
+    "file": "classic-ru-056.fb2",
+    "cover": "classic-ru-056.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Беглец» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%91%D0%B5%D0%B3%D0%BB%D0%B5%D1%86+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5620268",
+    "revision": 5620268,
+    "characters": 13036,
+    "sha256": "19ca1fd98e01fb6f6b0f4b40771088022787e0e5fc591ddcf5e3975f9eef91dc"
+  },
+  {
+    "title": "Татьяна Борисовна и её племянник",
+    "file": "classic-ru-057.pdf",
+    "cover": "classic-ru-057.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Татьяна Борисовна и её племянник» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A2%D0%B0%D1%82%D1%8C%D1%8F%D0%BD%D0%B0+%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D0%BD%D0%B0+%D0%B8+%D0%B5%D1%91+%D0%BF%D0%BB%D0%B5%D0%BC%D1%8F%D0%BD%D0%BD%D0%B8%D0%BA+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5619186",
+    "revision": 5619186,
+    "characters": 23405,
+    "sha256": "3ab68eb001ed99833b9e030f86c97cf98c51e3a1d0a9dbf05e66621ebf7e0d2d"
+  },
+  {
+    "title": "Событие",
+    "file": "classic-ru-058.epub",
+    "cover": "classic-ru-058.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Событие» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B5+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5642437",
+    "revision": 5642437,
+    "characters": 9018,
+    "sha256": "d6d0476e624332e7c7247566abbad684de03bd79fa858ba0e357c10b4af87a91"
+  },
+  {
+    "title": "Смерть",
+    "file": "classic-ru-059.fb2",
+    "cover": "classic-ru-059.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Смерть» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%BC%D0%B5%D1%80%D1%82%D1%8C+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5620940",
+    "revision": 5620940,
+    "characters": 21738,
+    "sha256": "61235c8c6c26eaa98564de282f74f1b387e41852f80eda94ba41a5e3b5f019f6"
+  },
+  {
+    "title": "Лев и собачка",
+    "file": "classic-ru-060.pdf",
+    "cover": "classic-ru-060.jpg",
+    "author": "Лев Николаевич Толстой",
+    "genre": "Русская классика",
+    "description": "Русская классика. Лев Николаевич Толстой. Полный текст произведения «Лев и собачка» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9B%D0%B5%D0%B2+%D0%B8+%D1%81%D0%BE%D0%B1%D0%B0%D1%87%D0%BA%D0%B0+%28%D0%A2%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%29&oldid=5641650",
+    "revision": 5641650,
+    "characters": 1812,
+    "sha256": "b9c081de8136b78dec261569cb53f6ec7103e821e1de154329f676c9d807d12f"
+  },
+  {
+    "title": "Каштанка",
+    "file": "classic-ru-061.epub",
+    "cover": "classic-ru-061.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Каштанка» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D0%B0%D1%88%D1%82%D0%B0%D0%BD%D0%BA%D0%B0+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5628147",
+    "revision": 5628147,
+    "characters": 36653,
+    "sha256": "3872df08e2367513532e0872814199f1752e47ab367511f772c76d0fb5a81d73"
+  },
+  {
+    "title": "Певцы",
+    "file": "classic-ru-062.fb2",
+    "cover": "classic-ru-062.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Певцы» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D0%B5%D0%B2%D1%86%D1%8B+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5620052",
+    "revision": 5620052,
+    "characters": 35002,
+    "sha256": "e83299a8b2d03c9c32016b44a70aec817040b5a9e8f2cf8575a6eb68a5feb28a"
+  },
+  {
+    "title": "Белолобый",
+    "file": "classic-ru-063.pdf",
+    "cover": "classic-ru-063.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Белолобый» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%91%D0%B5%D0%BB%D0%BE%D0%BB%D0%BE%D0%B1%D1%8B%D0%B9+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5642389",
+    "revision": 5642389,
+    "characters": 9926,
+    "sha256": "402361a0d6572854052e4e9eddf8c0516b749a69525bf20ab3f6b98b348fbedd"
+  },
+  {
+    "title": "Пётр Петрович Каратаев",
+    "file": "classic-ru-064.epub",
+    "cover": "classic-ru-064.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Пётр Петрович Каратаев» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9F%D1%91%D1%82%D1%80+%D0%9F%D0%B5%D1%82%D1%80%D0%BE%D0%B2%D0%B8%D1%87+%D0%9A%D0%B0%D1%80%D0%B0%D1%82%D0%B0%D0%B5%D0%B2+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=1050553",
+    "revision": 1050553,
+    "characters": 26120,
+    "sha256": "3f2b70b42e441a3d27dbb3eed3125ef22654ead3bbdb492e014113a33ffacb6b"
+  },
+  {
+    "title": "Дома",
+    "file": "classic-ru-065.fb2",
+    "cover": "classic-ru-065.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Дома» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D0%BE%D0%BC%D0%B0+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5620621",
+    "revision": 5620621,
+    "characters": 17392,
+    "sha256": "5d0f1c2488fcf415906101fdb9913dcd316b48c064d4b26bc2db9df15beb351e"
+  },
+  {
+    "title": "Свидание",
+    "file": "classic-ru-066.pdf",
+    "cover": "classic-ru-066.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Свидание» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D0%B2%D0%B8%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5619667",
+    "revision": 5619667,
+    "characters": 17305,
+    "sha256": "93db9a378fac7e549c6d8c87fd124d16a75af90eddda6c2e1ab605950e2137d0"
+  },
+  {
+    "title": "Студент",
+    "file": "classic-ru-067.epub",
+    "cover": "classic-ru-067.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Студент» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A1%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5321457",
+    "revision": 5321457,
+    "characters": 7045,
+    "sha256": "dea52b6c222d523ba99150dde5c018f63cde222d8903fbb2b4ff286de0373fe2"
+  },
+  {
+    "title": "Гамлет Щигровского уезда",
+    "file": "classic-ru-068.fb2",
+    "cover": "classic-ru-068.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Гамлет Щигровского уезда» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%93%D0%B0%D0%BC%D0%BB%D0%B5%D1%82+%D0%A9%D0%B8%D0%B3%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+%D1%83%D0%B5%D0%B7%D0%B4%D0%B0+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5061260",
+    "revision": 5061260,
+    "characters": 49120,
+    "sha256": "e9f1facaceba6ee4e34a64e87917a0d145d268840a63fa897ce8fa01b4912397"
+  },
+  {
+    "title": "О любви",
+    "file": "classic-ru-069.pdf",
+    "cover": "classic-ru-069.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «О любви» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9E+%D0%BB%D1%8E%D0%B1%D0%B2%D0%B8+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5700007",
+    "revision": 5700007,
+    "characters": 18178,
+    "sha256": "467955dfee352041d14a7399c87625886d9e5cf2be16b755d28697eac437e0d1"
+  },
+  {
+    "title": "Чертопханов и Недопюскин",
+    "file": "classic-ru-070.epub",
+    "cover": "classic-ru-070.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Чертопханов и Недопюскин» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%A7%D0%B5%D1%80%D1%82%D0%BE%D0%BF%D1%85%D0%B0%D0%BD%D0%BE%D0%B2+%D0%B8+%D0%9D%D0%B5%D0%B4%D0%BE%D0%BF%D1%8E%D1%81%D0%BA%D0%B8%D0%BD+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5624556",
+    "revision": 5624556,
+    "characters": 33819,
+    "sha256": "7feed084442b58ba33f47f6e38ee11aeeb331b15c1ddd3630069b65f21b7b3b2"
+  },
+  {
+    "title": "Ионыч",
+    "file": "classic-ru-071.fb2",
+    "cover": "classic-ru-071.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Ионыч» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%98%D0%BE%D0%BD%D1%8B%D1%87+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5321162",
+    "revision": 5321162,
+    "characters": 33456,
+    "sha256": "bd2e474378250fa52cb27f2a018aeccc6fa7ff4782eb0e336db34c03121263be"
+  },
+  {
+    "title": "Конец Чертопханова",
+    "file": "classic-ru-072.pdf",
+    "cover": "classic-ru-072.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Конец Чертопханова» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D0%BE%D0%BD%D0%B5%D1%86+%D0%A7%D0%B5%D1%80%D1%82%D0%BE%D0%BF%D1%85%D0%B0%D0%BD%D0%BE%D0%B2%D0%B0+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5620530",
+    "revision": 5620530,
+    "characters": 60378,
+    "sha256": "0397a8c5d26394fdfbeb0ec7dbfa78a37b99e378b128329dde8795bd1f425829"
+  },
+  {
+    "title": "Душечка",
+    "file": "classic-ru-073.epub",
+    "cover": "classic-ru-073.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Душечка» по электронной редакции Викитеки. Формат EPUB.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%94%D1%83%D1%88%D0%B5%D1%87%D0%BA%D0%B0+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5618790",
+    "revision": 5618790,
+    "characters": 23358,
+    "sha256": "5bb929de02c773e6ea41dbfa430be24623381759840afe9db2150918691f3f63"
+  },
+  {
+    "title": "Живые мощи",
+    "file": "classic-ru-074.fb2",
+    "cover": "classic-ru-074.jpg",
+    "author": "Иван Сергеевич Тургенев",
+    "genre": "Русская классика",
+    "description": "Русская классика. Иван Сергеевич Тургенев. Полный текст произведения «Живые мощи» по электронной редакции Викитеки. Формат FB2.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%96%D0%B8%D0%B2%D1%8B%D0%B5+%D0%BC%D0%BE%D1%89%D0%B8+%28%D0%A2%D1%83%D1%80%D0%B3%D0%B5%D0%BD%D0%B5%D0%B2%29&oldid=5619187",
+    "revision": 5619187,
+    "characters": 24925,
+    "sha256": "b5d459612ecde6cadab879925eb048c910a449109b870ebbaff7fc5f37c7800c"
+  },
+  {
+    "title": "Крыжовник",
+    "file": "classic-ru-075.pdf",
+    "cover": "classic-ru-075.jpg",
+    "author": "Антон Павлович Чехов",
+    "genre": "Русская классика",
+    "description": "Русская классика. Антон Павлович Чехов. Полный текст произведения «Крыжовник» по электронной редакции Викитеки. Формат PDF.",
+    "source": "https://ru.wikisource.org/w/index.php?title=%D0%9A%D1%80%D1%8B%D0%B6%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA+%28%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%29&oldid=5680511",
+    "revision": 5680511,
+    "characters": 19689,
+    "sha256": "c3efcb28da3069971bd59dea0110e5b694f7edd324cc5ab8c9d5c7bccb404a19"
+  }
+]

@@ -1,0 +1,16 @@
+/* Статический ресурс для лабораторной работы 10 (тестирование API) */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f4f6f9;
+    color: #444;
+    padding: 30px;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 30px;
+}

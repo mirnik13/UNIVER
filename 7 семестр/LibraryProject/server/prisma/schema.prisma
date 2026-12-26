@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  ID             Int              @id @default(autoincrement())
+  EMAIL          String           @unique @db.VarChar(50)
+  pass           String           @db.VarChar(500)
+  USER_NAME      String           @db.VarChar(20)
+  USER_INFO      String?          @db.Text
+  AVATAR_FILE    String?          @db.VarChar(255)
+  ACCESS_LEVEL   String           @db.VarChar(20) @default("USER")
+  DATA_CREATE    DateTime         @default(now())
+  
+  feedback       feedback[]
+  user_bookmarks user_bookmarks[]
+}
+
+model books {
+  ID               Int              @id @default(autoincrement())
+  BOOK_NAME        String           @db.Text
+  BOOK_SERIES      String?          @db.Text
+  BOOK_DESCRIPTION String?          @db.Text
+  LLM_SUMMARY      String?          @db.Text
+  CHAPTERS         Int?
+  DATA_RELEASE     Int?
+  COVER_FILE       String?          @db.VarChar(255)
+  BOOK_FILE        String?          @db.VarChar(255)
+  DATA_ADD         DateTime         @default(now())
+  
+  book_author      book_author[]
+  book_genre       book_genre[]
+  book_tag         book_tag[]
+  feedback         feedback[]
+  user_bookmarks   user_bookmarks[]
+}
+
+model system_settings {
+  ID            Int      @id @default(autoincrement())
+  SETTING_KEY   String   @unique @db.VarChar(50)
+  SETTING_VALUE String   @db.Text
+  DESCRIPTION   String?  @db.VarChar(255)
+}
+
+model authors {
+  ID          Int           @id @default(autoincrement())
+  AUTHOR_NAME String        @unique @db.VarChar(50)
+  book_author book_author[]
+}
+
+model genre {
+  ID         Int          @id @default(autoincrement())
+  GENRE_NAME String       @unique @db.VarChar(50)
+  book_genre book_genre[]
+}
+
+model tag {
+  ID       Int        @id @default(autoincrement())
+  TAG_NAME String     @unique @db.VarChar(50)
+  book_tag book_tag[]
+}
+
+model book_author {
+  ID       Int     @id @default(autoincrement())
+  BOOKID   Int
+  AUTHORID Int
+  books    books   @relation(fields: [BOOKID], references: [ID], onDelete: Cascade)
+  authors  authors @relation(fields:[AUTHORID], references: [ID], onDelete: Cascade)
+}
+
+model book_genre {
+  ID      Int   @id @default(autoincrement())
+  BOOKID  Int
+  GENREID Int
+  books   books @relation(fields: [BOOKID], references: [ID], onDelete: Cascade)
+  genre   genre @relation(fields: [GENREID], references: [ID], onDelete: Cascade)
+}
+
+model book_tag {
+  ID     Int   @id @default(autoincrement())
+  BOOKID Int
+  TAGID  Int
+  books  books @relation(fields:[BOOKID], references:[ID], onDelete: Cascade)
+  tag    tag   @relation(fields:[TAGID], references:[ID], onDelete: Cascade)
+}
+
+model feedback {
+  ID       Int      @id @default(autoincrement())
+  ID_USER  Int
+  ID_BOOK  Int
+  FEEDBACK String?  @db.Text
+  RATING   Float
+  DATE     DateTime @default(now())
+  
+  users    users    @relation(fields: [ID_USER], references: [ID], onDelete: Cascade)
+  books    books    @relation(fields:[ID_BOOK], references: [ID], onDelete: Cascade)
+}
+
+model user_bookmarks {
+  ID             Int       @id @default(autoincrement())
+  USERID         Int
+  BOOKID         Int
+  STATUS_READING String    @db.VarChar(25)
+  DATA_READING   DateTime?
+  DATA_ADD       DateTime  @default(now())
+  MARKS          String?   @db.Text
+  
+  users          users     @relation(fields:[USERID], references: [ID], onDelete: Cascade)
+  books          books     @relation(fields: [BOOKID], references: [ID], onDelete: Cascade)
+  @@unique([USERID, BOOKID])
+}
