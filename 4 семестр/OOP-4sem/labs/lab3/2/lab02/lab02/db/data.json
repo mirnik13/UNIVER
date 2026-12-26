@@ -1,0 +1,270 @@
+[
+  {
+    "Name": "uherj efj fhj fhjv dfv dfjv dfjv b",
+    "Type": "Ноутбук",
+    "InstallationDate": "2025-04-01T00:00:00",
+    "InstallationTime": "05:55",
+    "RAM": {
+      "Type": "LPDDR2",
+      "Volume": 3434,
+      "VolumeType": "KB"
+    },
+    "ROM": {
+      "Type": "SSHD",
+      "Volume": 23,
+      "VolumeType": "KB"
+    },
+    "CPU": {
+      "Manufacturer": "erjhnje nv ne vnj efn ",
+      "Series": "f gfg gf ",
+      "Model": "f ffberfer",
+      "CoresCount": 333,
+      "WorkingFrequency": {
+        "Value": 2332.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 233.0,
+        "Type": "Hz"
+      },
+      "Architecture": "32-Bit",
+      "Cache": [
+        {
+          "Type": "L1",
+          "Volume": 222,
+          "VolumeType": "B"
+        },
+        {
+          "Type": "L2",
+          "Volume": 444,
+          "VolumeType": "MB"
+        },
+        {
+          "Type": "L3",
+          "Volume": 555,
+          "VolumeType": "B"
+        }
+      ]
+    },
+    "GPU": {
+      "Manufacturer": "trgrg fgrtrtrrtrr",
+      "Series": "44",
+      "Model": "rfvgtr3",
+      "Memory": {
+        "Type": "GPU",
+        "Volume": 3434,
+        "VolumeType": "KB"
+      },
+      "WorkingFrequency": {
+        "Value": 3443.0,
+        "Type": "Hz"
+      },
+      "MaxFrequency": {
+        "Value": 344334.0,
+        "Type": "GHz"
+      },
+      "DX11Support": true
+    }
+  },
+  {
+    "Name": "уркпи ки питке аитп кеип ик ",
+    "Type": "Ноутбук",
+    "InstallationDate": "2025-04-10T00:00:00+03:00",
+    "InstallationTime": "02:02",
+    "RAM": {
+      "Type": "DDR5",
+      "Volume": 323,
+      "VolumeType": "KB"
+    },
+    "ROM": {
+      "Type": "SSHD",
+      "Volume": 344343,
+      "VolumeType": "KB"
+    },
+    "CPU": {
+      "Manufacturer": "труоиукт тук тук тук тьу пть",
+      "Series": "8н34кн3984н834н8н",
+      "Model": "та ьу ктьп уктьп тьук ",
+      "CoresCount": 7373,
+      "WorkingFrequency": {
+        "Value": 333.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 332.0,
+        "Type": "MHz"
+      },
+      "Architecture": "64-Bit",
+      "Cache": [
+        {
+          "Type": "L1",
+          "Volume": 2332,
+          "VolumeType": "KB"
+        },
+        {
+          "Type": "L2",
+          "Volume": 23,
+          "VolumeType": "KB"
+        },
+        {
+          "Type": "L3",
+          "Volume": 2332,
+          "VolumeType": "B"
+        }
+      ]
+    },
+    "GPU": {
+      "Manufacturer": "вап ук  уатп уктьп ",
+      "Series": "ат тук т укть ",
+      "Model": "а у т у тм у",
+      "Memory": {
+        "Type": "GPU",
+        "Volume": 3334334,
+        "VolumeType": "GB"
+      },
+      "WorkingFrequency": {
+        "Value": 332332.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 323434.0,
+        "Type": "MHz"
+      },
+      "DX11Support": false
+    }
+  },
+  {
+    "Name": "т вамт ва мтва тва тва мтва ",
+    "Type": "Рабочая станция",
+    "InstallationDate": "2025-04-10T00:00:00+03:00",
+    "InstallationTime": "00:12",
+    "RAM": {
+      "Type": "DDR5",
+      "Volume": 323,
+      "VolumeType": "KB"
+    },
+    "ROM": {
+      "Type": "HDD",
+      "Volume": 344343,
+      "VolumeType": "KB"
+    },
+    "CPU": {
+      "Manufacturer": "труоиукт тук тук тук тьу пть",
+      "Series": "8н34кн3984н834н8н",
+      "Model": "та ьу ктьп уктьп тьук ",
+      "CoresCount": 7373,
+      "WorkingFrequency": {
+        "Value": 333.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 332.0,
+        "Type": "MHz"
+      },
+      "Architecture": "64-Bit",
+      "Cache": [
+        {
+          "Type": "L1",
+          "Volume": 2332,
+          "VolumeType": "KB"
+        },
+        {
+          "Type": "L2",
+          "Volume": 23,
+          "VolumeType": "KB"
+        },
+        {
+          "Type": "L3",
+          "Volume": 2332,
+          "VolumeType": "B"
+        }
+      ]
+    },
+    "GPU": {
+      "Manufacturer": "вап ук  уатп уктьп ",
+      "Series": "ат тук т укть ",
+      "Model": "а у т у тм у",
+      "Memory": {
+        "Type": "GPU",
+        "Volume": 3334334,
+        "VolumeType": "GB"
+      },
+      "WorkingFrequency": {
+        "Value": 332332.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 323434.0,
+        "Type": "MHz"
+      },
+      "DX11Support": false
+    }
+  },
+  {
+    "Name": "иоулкаит уки уктику миу ",
+    "Type": "Рабочая станция",
+    "InstallationDate": "2025-04-10T00:00:00+03:00",
+    "InstallationTime": "12:22",
+    "RAM": {
+      "Type": "DDR5",
+      "Volume": 323,
+      "VolumeType": "KB"
+    },
+    "ROM": {
+      "Type": "SSHD",
+      "Volume": 344343,
+      "VolumeType": "KB"
+    },
+    "CPU": {
+      "Manufacturer": "труоиукт тук тук тук тьу пть",
+      "Series": "8н34кн3984н834н8н",
+      "Model": "та ьу ктьп уктьп тьук ",
+      "CoresCount": 7373,
+      "WorkingFrequency": {
+        "Value": 333.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 332.0,
+        "Type": "MHz"
+      },
+      "Architecture": "64-Bit",
+      "Cache": [
+        {
+          "Type": "L1",
+          "Volume": 2332,
+          "VolumeType": "KB"
+        },
+        {
+          "Type": "L2",
+          "Volume": 23,
+          "VolumeType": "KB"
+        },
+        {
+          "Type": "L3",
+          "Volume": 2332,
+          "VolumeType": "B"
+        }
+      ]
+    },
+    "GPU": {
+      "Manufacturer": "вап ук  уатп уктьп ",
+      "Series": "ат тук т укть ",
+      "Model": "а у т у тм у",
+      "Memory": {
+        "Type": "GPU",
+        "Volume": 3334334,
+        "VolumeType": "GB"
+      },
+      "WorkingFrequency": {
+        "Value": 332332.0,
+        "Type": "MHz"
+      },
+      "MaxFrequency": {
+        "Value": 323434.0,
+        "Type": "MHz"
+      },
+      "DX11Support": false
+    }
+  }
+]

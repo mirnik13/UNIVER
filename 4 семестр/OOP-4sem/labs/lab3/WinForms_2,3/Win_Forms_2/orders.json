@@ -1,0 +1,13 @@
+[
+  {
+    "ComputerType": "Рабочая станция",
+    "Processor": "AMD Processor 2 7 cores , 3512 Hz",
+    "VideoCard": "Intel  1 7036 VRAM , 1012",
+    "RAMType": "SDRAM",
+    "RAMSize": 18,
+    "HardDiskType": "SSD",
+    "HardDiskSize": 0,
+    "Date": "20.06.2024 00:00:00",
+    "isHasDiscreteVideoCard": false
+  }
+]
