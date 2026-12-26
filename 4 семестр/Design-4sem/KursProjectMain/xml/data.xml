@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data>
+    <section id="Delivery">
+        <header>Про наш магазин компьютерной техники:</header>
+        <content>
+            <paragraph>
+                Выбор магазина компьютерной техники MirIt может быть обоснован несколькими причинами:
+            </paragraph>
+            <list>
+                <item>Широкий ассортимент товаров.</item>
+                <item>Качество товаров.</item>
+            </list>
+        </content>
+    </section>
+    <section>
+        <header>Доставка:</header>
+        <content>
+            <paragraph>
+                Доставка в интернет-магазине компьютерной техники MirIt осуществляется следующим образом:
+            </paragraph>
+            <list>
+                <item>Стоимость доставки составляет 10,00 белорусских рублей.</item>
+                <item>Рабочие дни и часы доставки.</item>
+            </list>
+        </content>
+    </section>
+    <section id="WhyUs">
+        <header>Почему мыedddsf?</header>
+        <content>
+            <paragraph>
+                Почему именно MirIt?
+            </paragraph>
+            <list>
+                <item>Гибкие условия покупки.</item>
+                <item>Репутация и отзывы клиентов.</item>
+            </list>
+        </content>
+    </section>
+</data>
