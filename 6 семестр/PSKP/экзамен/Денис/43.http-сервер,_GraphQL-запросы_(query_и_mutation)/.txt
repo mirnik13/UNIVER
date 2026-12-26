@@ -1,0 +1,125 @@
+Задание 43. Node.JS: http-сервер, GraphQL (query и mutation).
+
+=== БД ===
+ http://localhost:5000/graphql
+Body → raw → JSON
+ВЕЗДЕ POST
+Query — получить все факультеты
+Шаг 3. Query — проверить, что запись появилась
+{
+    "query": "{ getFaculties { FACULTY FACULTY_NAME } }"
+}
+
+Шаг 2. Mutation — добавить факультет
+{
+    "query": "mutation($f: FacultyInput!) { setFaculty(faculty: $f) { FACULTY FACULTY_NAME } }",
+    "variables": {
+        "f": {
+            "FACULTY": "EXAM",
+            "FACULTY_NAME": "Exam Faculty"
+        }
+    }
+}
+Mutation — изменить факультет
+{
+    "query": "mutation($f: FacultyInput!) { setFaculty(faculty: $f) { FACULTY FACULTY_NAME } }",
+    "variables": {
+        "f": {
+            "FACULTY": "EXAM",
+            "FACULTY_NAME": "Updated Name"
+        }
+    }
+}
+Шаг 5. Mutation — удалить факультет
+{
+    "query": "mutation($f: String!) { deleteFaculty(faculty: $f) { FACULTY FACULTY_NAME } }",
+    "variables": {
+        "f": "EXAM"
+    }
+}
+Та же Docker-БД, что в задании 38: exam/38.../docker → docker compose up -d
+
+=== ЗАПУСК ===
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+# Query — список
+Bash:       curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d '{"query":"{ getFaculties { FACULTY FACULTY_NAME } }"}'
+CMD:        curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{\"query\":\"{ getFaculties { FACULTY FACULTY_NAME } }\"}"
+PowerShell: curl.exe --% -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{\"query\":\"{ getFaculties { FACULTY FACULTY_NAME } }\"}"
+
+# Mutation — добавить/изменить
+Bash:       curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d '{"query":"mutation($f: FacultyInput!) { setFaculty(faculty: $f) { FACULTY FACULTY_NAME } }","variables":{"f":{"FACULTY":"EXAM","FACULTY_NAME":"Exam Faculty"}}}'
+CMD:        curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{\"query\":\"mutation($f: FacultyInput!) { setFaculty(faculty: $f) { FACULTY FACULTY_NAME } }\",\"variables\":{\"f\":{\"FACULTY\":\"EXAM\",\"FACULTY_NAME\":\"Exam Faculty\"}}}"
+PowerShell: curl.exe --% -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{\"query\":\"mutation($f: FacultyInput!) { setFaculty(faculty: $f) { FACULTY FACULTY_NAME } }\",\"variables\":{\"f\":{\"FACULTY\":\"EXAM\",\"FACULTY_NAME\":\"Exam Faculty\"}}}"
+
+# Mutation — удалить
+Bash:       curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d '{"query":"mutation($f: String!) { deleteFaculty(faculty: $f) { FACULTY FACULTY_NAME } }","variables":{"f":"EXAM"}}'
+CMD:        curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{\"query\":\"mutation($f: String!) { deleteFaculty(faculty: $f) { FACULTY FACULTY_NAME } }\",\"variables\":{\"f\":\"EXAM\"}}"
+PowerShell: curl.exe --% -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{\"query\":\"mutation($f: String!) { deleteFaculty(faculty: $f) { FACULTY FACULTY_NAME } }\",\"variables\":{\"f\":\"EXAM\"}}"
+
+В Postman: POST /graphql, Body → raw → JSON, поле query (или mutation).
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/graphql
+  Bash:       curl http://localhost:5000/graphql
+
+400 Bad Request — битый JSON:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d "{broken"
+  Bash:       curl -X POST http://localhost:5000/graphql -H "Content-Type: application/json" -d '{broken'
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+GraphQL — один endpoint POST /graphql, клиент сам описывает нужные поля.
+
+schema.gql: типы Query (чтение) и Mutation (изменение).
+
+buildSchema() + graphql({ schema, source, rootValue: resolver }).
+
+Тело запроса — JSON: { "query": "..." } или { "mutation": "..." }.
+
+Резолвер — объект где каждый ключ соответствует полю в схеме.
+Когда GraphQL выполняет запрос { getFaculties { ... } } — он ищет функцию resolver.getFaculties и вызывает её.
+
+Отличие от REST (38–41): не /api/faculties GET/POST, а одна схема и резолверы.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab16/16-01.js — graphql(), buildSchema, POST с JSON
+- lab16/16-01.gql — схема Query/Mutation
+- lab16/16-01db.js — резолверы + mssql
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 43.
+
+
+REST — архитектурный стиль. Это набор принципов и ограничений (stateless, единый интерфейс, ресурсы через URL и т.д.). Не протокол, не стандарт — просто концепция.
+GraphQL — язык запросов + среда выполнения. Это конкретная спецификация с чёткими правилами, разработанная Facebook в 2015 году.
+
+
+Архитектурные стили
+Это концепции и принципы — не конкретные технологии:
+REST — ресурсы через URL, HTTP-методы, stateless.
+RPC — вызов удалённых функций. Это именно стиль — "думай действиями".
+SOA (Service-Oriented Architecture) — система из независимых сервисов, общаются через шину. Популярен в enterprise.
+Event-Driven — сервисы общаются через события (Kafka, RabbitMQ). Не запрос-ответ, а "что-то произошло".
+
+Языки запросов / спецификации
+Это конкретные реализации:
+GraphQL — клиент описывает нужные поля, один endpoint.
+OData — клиент выбирает поля через параметры URL, от Microsoft.
+SQL — язык запросов к реляционным БД (не API, но тоже язык запросов).
+SPARQL — язык запросов к графовым БД.
+
+Протоколы/фреймворки
+Отдельная категория — конкретные технологии:
+gRPC — бинарный протокол от Google, реализует стиль RPC.
+JSON-RPC — лёгкий протокол, реализует стиль RPC через JSON.
+SOAP — протокол на XML, реализует стиль SOA.
+tRPC — типобезопасный фреймворк для TypeScript.

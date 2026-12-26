@@ -1,0 +1,86 @@
+Задание 17. Node.JS: HTTP-сервер, маршрутизация. Обработка GET, POST, PUT и DELETE. Код 405.
+
+=== ЗАПУСК ===
+
+1. Перейти в папку с программой.
+2. Выполнить: node index.js
+3. Сервер слушает порт 5000, маршрут: /api
+4.Просто в постмане запускать методы 
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+GET /api (ответ: 200, {"method":"GET"}):
+  PowerShell: curl.exe --% http://localhost:5000/api
+  CMD:        curl http://localhost:5000/api
+  Bash:       curl http://localhost:5000/api
+
+POST (ответ: 201, {"method":"POST"}):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api
+  CMD:        curl -X POST http://localhost:5000/api
+  Bash:       curl -X POST http://localhost:5000/api
+
+PUT (ответ: 200, {"method":"PUT"}):
+  PowerShell: curl.exe --% -X PUT http://localhost:5000/api
+  CMD:        curl -X PUT http://localhost:5000/api
+  Bash:       curl -X PUT http://localhost:5000/api
+
+DELETE (ответ: 200, {"method":"DELETE"}):
+  PowerShell: curl.exe --% -X DELETE http://localhost:5000/api
+  CMD:        curl -X DELETE http://localhost:5000/api
+  Bash:       curl -X DELETE http://localhost:5000/api
+
+405 — метод не разрешён (ответ: 405 Method Not Allowed):
+  PowerShell: curl.exe --% -X PATCH http://localhost:5000/api
+  CMD:        curl -X PATCH http://localhost:5000/api
+  Bash:       curl -X PATCH http://localhost:5000/api
+
+404 — маршрут не найден (ответ: 404 Not Found):
+  PowerShell: curl.exe --% http://localhost:5000/other
+  CMD:        curl http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+http.createServer((req, res) => { ... }) — подписка на событие request.
+При каждом входящем запросе event loop вызывает этот callback.
+
+Маршрутизация — выбор обработчика по URI (pathname) и HTTP-методу запроса.
+
+1. url.parse(req.url, true) разбирает URL:
+   - pathname — путь (/api);
+   - query — query-параметры.
+
+2. Сначала проверяем маршрут (pathname === '/api').
+   Если маршрут не найден — 404.
+
+3. Если маршрут найден — смотрим req.method (GET, POST, PUT, DELETE).
+   Для каждого метода свой обработчик и свой код ответа.
+
+4. Если маршрут существует, но метод не поддерживается — 405 Method Not Allowed.
+   Это клиентская ошибка (серия 4xx): сервер понял запрос, но метод запрещён для ресурса.
+
+HTTP-методы:
+- GET — получение данных (безопасный, идемпотентный);
+- POST — создание ресурса (201 Created);
+- PUT — изменение ресурса;
+- DELETE — удаление ресурса.
+
+Ответ формируется через writeHead + end, Content-Type: application/json.
+
+Семантика методов (из методички):
+- GET — безопасный, идемпотентный, тело не рекомендуется;
+- POST — не идемпотентный, создаёт ресурс, тело обязательно;
+- PUT — идемпотентный, полная замена ресурса;
+- DELETE — идемпотентный, удаление ресурса.
+
+Тестирование: Postman или curl (браузер отправляет только GET).
+
+=== ЛАБЫ (на что сослаться) ===
+- lab5/05-01.js — маршрут /api/db, GET/POST/PUT/DELETE по req.method
+- lab7/07-01.js — 405 Method Not Allowed для не-GET на статику
+- lab5/05-01.js — 404 для неизвестного pathname
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 6.
+Примечание: в методичке указан 404 для неверного маршрута; в билете 2026 для
+неверного метода на существующем маршруте — 405 (у нас реализовано так).

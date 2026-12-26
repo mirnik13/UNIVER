@@ -1,0 +1,17 @@
+pytest -v --html=report_lab8.html --self-contained-html
+pytest -v -m search
+pytest -v -m auth
+pytest -v -m demoqa
+pytest -v --html=report_lab8.html --self-contained-html
+
+pytest -v -m demoqa --html=report_demoqa_new.html --self-contained-html
+pytest -v -m search --html=report_search.html --self-contained-html
+pytest -v -m auth --html=report_auth_new.html --self-contained-html
+
+pytest -m auth
+pytest -m search
+pytest -m cart
+pytest -m checkout
+pytest -m demoqa
+pytest -m cookie_setup
+pytest -m auth_cookie

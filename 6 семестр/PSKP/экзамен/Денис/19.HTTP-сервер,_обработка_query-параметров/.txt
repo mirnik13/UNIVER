@@ -1,0 +1,69 @@
+Задание 19. Node.JS: HTTP-сервер, обработка query-параметров.
+
+=== ЗАПУСК ===
+
+1. Перейти в папку с программой.
+2. Выполнить: node index.js
+3. Сервер слушает порт 5000
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Открыть в браузере:
+
+http://localhost:5000/calc?op=add&a=10&b=5
+Ответ: Result: 15
+
+http://localhost:5000/calc?op=sub&a=10&b=5
+Ответ: Result: 5
+
+http://localhost:5000/calc?op=mul&a=10&b=5
+Ответ: Result: 50
+
+http://localhost:5000/calc?op=div&a=10&b=5
+Ответ: Result: 2
+
+Без параметров:
+http://localhost:5000/calc
+Ответ: 400 Bad Request
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Обработчик в createServer — слушатель события request.
+Callback вызывается асинхронно через event loop при поступлении HTTP-запроса.
+
+Query-параметры — данные в URL после символа "?" в формате key=value, пары разделяются "&".
+
+Из методички: query string — дополнительные данные в URL после ?.
+Несколько параметров разделяются &. Формат такой же, как у x-www-form-urlencoded.
+
+Пример: /calc?op=add&a=10&b=5
+
+- op=add — операция;
+- a=10 — первое число;
+- b=5 — второе число.
+
+Разбор:
+1. url.parse(req.url, true) — второй аргумент true включает разбор query-строки.
+2. parsedUrl.pathname — путь (/calc).
+3. parsedUrl.query — объект с параметрами { op: 'add', a: '10', b: '5' }.
+4. query.op, query.a, query.b — получаем значения.
+
+Отличие от route-параметров:
+- route — параметры внутри пути: /calc/add/10/5;
+- query — параметры после "?": /calc?op=add&a=10&b=5.
+
+Query-параметры удобны для необязательных и фильтрующих данных.
+Route-параметры — для идентификаторов и обязательных частей URI.
+
+Формат x-www-form-urlencoded для query похож на кодирование параметров URL.
+
+Сравнение с URI-параметрами — см. таблицу в задании 18 (.txt).
+
+Тестирование: браузер.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — GET /parameter?x=&y=, url.parse(req.url, true).query
+- lab3/task2/03-02.js — GET /fact?k=, query-параметры + JSON-ответ
+- lab9/server.js — GET /task2/data, query.x, query.y
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 8.

@@ -1,0 +1,2 @@
+1:DllRegisterServer rc = 0
+2:DllInstall install

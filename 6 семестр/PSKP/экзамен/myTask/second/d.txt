@@ -1,0 +1,161 @@
+// Подключаем встроенные модули http и url
+const http = require('http');
+const url = require('url');
+
+// ---------- ХРАНИЛИЩЕ ДАННЫХ (в памяти) ----------
+// Массив объектов, имитирующий таблицу базы данных
+let items = [
+    { id: 1, name: 'Item 1', category: 'general' },
+    { id: 2, name: 'Item 2', category: 'work' }
+];
+// Счётчик для генерации новых id (автоинкремент)
+let nextId = 3;
+
+// ---------- ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ДЛЯ ОТПРАВКИ JSON ----------
+// Упрощает отправку ответов в формате JSON с заданным статусом
+const sendJson = (res, status, data) => {
+    res.writeHead(status, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify(data));
+};
+
+// ---------- ОСНОВНОЙ ОБРАБОТЧИК ЗАПРОСОВ ----------
+const handler = (req, res) => {
+    // Разбираем URL, извлекаем путь (без параметров)
+    const { pathname } = url.parse(req.url, true);
+    const method = req.method;
+    // Список разрешённых HTTP-методов (для заголовка Allow)
+    const allowed = ['GET', 'POST', 'PUT', 'DELETE'];
+
+    // ----- ПРОВЕРКА ПУТИ -----
+    // Все запросы должны начинаться с /api/items
+    if (!pathname.startsWith('/api/items')) {
+        sendJson(res, 404, { error: 'Not Found' });
+        return;
+    }
+
+    // Разбиваем путь на части, фильтруя пустые элементы
+    const parts = pathname.split('/').filter(p => p);
+    // Проверяем: есть ли id в конце (например, /api/items/1 -> parts = ['api','items','1'])
+    // Длина 3 (api, items, id) и последняя часть состоит только из цифр
+    const hasId = parts.length === 3 && /^\d+$/.test(parts[2]);
+    const id = hasId ? parseInt(parts[2], 10) : null;
+
+    // ----- НЕКОРРЕКТНЫЙ ПУТЬ (слишком много сегментов или неверный формат) -----
+    if ((parts.length === 3 && !hasId) || parts.length > 3) {
+        sendJson(res, 404, { error: 'Not Found' });
+        return;
+    }
+
+    // ----- МЕТОД НЕ РАЗРЕШЁН -----
+    if (!allowed.includes(method)) {
+        res.writeHead(405, {
+            'Content-Type': 'application/json',
+            'Allow': allowed.join(', ')  // указываем допустимые методы
+        });
+        res.end(JSON.stringify({
+            error: 'Method Not Allowed',
+            allowed
+        }));
+        return;
+    }
+
+    // ----- ОБРАБОТКА GET -----
+    if (method === 'GET') {
+        if (hasId) {
+            // GET /api/items/:id – поиск по id
+            const item = items.find(i => i.id === id);
+            if (!item) {
+                sendJson(res, 404, { error: 'Item not found' });
+            } else {
+                sendJson(res, 200, item);
+            }
+        } else {
+            // GET /api/items – получить все элементы
+            sendJson(res, 200, items);
+        }
+        return;
+    }
+
+    // ----- ОБРАБОТКА POST -----
+    if (method === 'POST') {
+        // POST не должен содержать id в пути – создаётся новый ресурс
+        if (hasId) {
+            sendJson(res, 400, { error: 'POST does not support id in path' });
+            return;
+        }
+
+        // Читаем тело запроса
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => {
+            try {
+                // Парсим JSON
+                const { name, category } = JSON.parse(body);
+                // Проверяем обязательные поля
+                if (!name || !category) {
+                    throw new Error('Both "name" and "category" are required');
+                }
+                // Создаём новый объект с уникальным id
+                const newItem = { id: nextId++, name, category };
+                items.push(newItem);
+                sendJson(res, 201, newItem); // 201 Created
+            } catch (err) {
+                sendJson(res, 400, { error: err.message });
+            }
+        });
+        return;
+    }
+
+    // ----- ОБРАБОТКА PUT -----
+    if (method === 'PUT') {
+        // PUT требует id в пути
+        if (!hasId) {
+            sendJson(res, 400, { error: 'PUT requires id in path, e.g. /api/items/1' });
+            return;
+        }
+
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => {
+            try {
+                const updates = JSON.parse(body);
+                const item = items.find(i => i.id === id);
+                if (!item) {
+                    sendJson(res, 404, { error: 'Item not found' });
+                    return;
+                }
+                // Обновляем только переданные поля
+                if (updates.name !== undefined) item.name = updates.name;
+                if (updates.category !== undefined) item.category = updates.category;
+                sendJson(res, 200, item);
+            } catch (err) {
+                sendJson(res, 400, { error: err.message });
+            }
+        });
+        return;
+    }
+
+    // ----- ОБРАБОТКА DELETE -----
+    if (method === 'DELETE') {
+        if (!hasId) {
+            sendJson(res, 400, { error: 'DELETE requires id in path, e.g. /api/items/1' });
+            return;
+        }
+
+        const index = items.findIndex(i => i.id === id);
+        if (index === -1) {
+            sendJson(res, 404, { error: 'Item not found' });
+        } else {
+            const deleted = items.splice(index, 1); // удаляем из массива
+            sendJson(res, 200, { deleted: deleted[0] }); // возвращаем удалённый объект
+        }
+        return;
+    }
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+const server = http.createServer();   // создаём пустой сервер
+server.on('request', handler);        // привязываем обработчик
+server.listen(5000, () => {
+    console.log('Server running at http://localhost:5000/api/items');
+});

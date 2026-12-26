@@ -1,0 +1,88 @@
+Задание 49. Node.JS: Express — body-параметры POST (x-www-form-urlencoded).
+
+=== ЗАПУСК ===
+npm install
+node index.js
+postman
+post
+http://localhost:5000/calc
+Body → x-www-form-urlencoded: op=add, a=10, b=5
+post
+http://localhost:5000/calc
+Body → x-www-form-urlencoded: op=div, a=10, b=5
+get
+http://localhost:5000/calc
+(ответ 405)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+200 OK — сложение (POST, body в формате x-www-form-urlencoded):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+  Ответ: Result: 15
+
+200 OK — деление:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=div&a=10&b=5"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=div&a=10&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=div&a=10&b=5"
+  Ответ: Result: 2
+
+400 Bad Request — пустое body:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded"
+
+400 Bad Request — не все поля:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10"
+
+400 Bad Request — a или b не число:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=ten&b=5"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=ten&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=ten&b=5"
+
+404 Not Found — неизвестная операция:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=pow&a=2&b=3"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=pow&a=2&b=3"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=pow&a=2&b=3"
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/calc
+  CMD:        curl http://localhost:5000/calc
+  Bash:       curl http://localhost:5000/calc
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  CMD:        curl http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+Код ответа (PowerShell):
+  curl.exe --% -s -o NUL -w "%{http_code}" -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+
+В Postman: POST /calc, Body → x-www-form-urlencoded, поля op, a, b.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Body — данные в теле POST-запроса, не в URL.
+
+Content-Type: application/x-www-form-urlencoded — формат key=value&key2=value2 (как query string).
+
+Express не парсит body сам: нужен middleware express.urlencoded({ extended: true }).
+
+После middleware параметры в req.body (аналог querystring.parse в задании 20/24).
+
+405 — GET на /calc (маршрут только POST). 404 — путь не /calc или неизвестная op.
+
+400 — нет op/a/b в body, или a и b не числа (аналог задания 48 для query).
+
+Отличие от JSON (задание 50): другой Content-Type и другой middleware.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab20_4/app.js — express.urlencoded({ extended: true })
+- exam/20..., exam/24... — body на чистом http + querystring.parse
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 49.

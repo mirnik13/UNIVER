@@ -1,0 +1,163 @@
+/ Сущность item.entity.ts — описание таблицы и её колонок
+/ Импортируем декораторы TypeORM для описания сущности
+import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+// @Entity указывает, что класс соответствует таблице в БД.
+// { name: 'CELEBRITIES' } – явно задаём имя таблицы (в Oracle оно в верхнем регистре).
+@Entity({ name: 'CELEBRITIES' })
+export class Item {
+  // @PrimaryGeneratedColumn – поле, которое будет первичным ключом
+  // и генерироваться автоматически (IDENTITY в Oracle).
+  // { name: 'ID' } – имя колонки в таблице (в верхнем регистре).
+  @PrimaryGeneratedColumn({ name: 'ID' })
+  id: number;
+
+  // @Column – обычная колонка.
+  // name – имя в БД, length – максимальная длина (VARCHAR2(200)).
+  @Column({ name: 'FULL_NAME', length: 200 })
+  full_name: string;
+
+  // nullable: true – колонка может быть NULL (в БД она создана без NOT NULL).
+  @Column({ name: 'NATIONALITY', length: 100, nullable: true })
+  nationality: string;
+
+  // аналогично
+  @Column({ name: 'REQ_PHOTO_PATH', length: 500, nullable: true })
+  req_photo_path: string;
+}
+
+2. Сервис item.service.ts – бизнес-логика и работа с репозиторием
+
+
+import { Injectable } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Item } from './item.entity';
+
+// @Injectable() помечает класс как провайдер, который можно внедрять в другие компоненты
+@Injectable()
+export class ItemService {
+  // Внедряем репозиторий TypeORM для сущности Item.
+  // Репозиторий предоставляет методы для работы с БД (find, save, update, delete и т.д.)
+  constructor(
+    @InjectRepository(Item)
+    private itemRepository: Repository<Item>,
+  ) {}
+
+  // Возвращает все записи из таблицы
+  findAll(): Promise<Item[]> {
+    return this.itemRepository.find();
+  }
+
+  // Находит одну запись по id (первичному ключу)
+  findOne(id: number): Promise<Item | null> {
+    return this.itemRepository.findOneBy({ id });
+  }
+
+  // Создаёт новую запись.
+  // itemData – частичный объект (может не содержать id, его сгенерирует БД)
+  async create(itemData: Partial<Item>): Promise<Item> {
+    // create() создаёт экземпляр сущности из переданных данных
+    const newItem = this.itemRepository.create(itemData);
+    // save() вставляет запись в БД и возвращает сохранённый объект с присвоенным id
+    return this.itemRepository.save(newItem);
+  }
+
+  // Обновляет запись по id.
+  // itemData – объект с полями, которые нужно изменить
+  async update(id: number, itemData: Partial<Item>): Promise<Item | null> {
+    // update() выполняет SQL UPDATE, возвращает информацию о результате
+    await this.itemRepository.update(id, itemData);
+    // После обновления возвращаем актуальные данные (находим запись заново)
+    return this.findOne(id);
+  }
+
+  // Удаляет запись по id
+  async remove(id: number): Promise<void> {
+    await this.itemRepository.delete(id);
+  }
+}
+
+
+3. Контроллер item.controller.ts – обработка HTTP-запросов
+
+
+import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { ItemService } from './app.service';  // хотя название файла app.service, но класс ItemService
+import { Item } from './item.entity';
+
+// @Controller('CELEBRITIES') – базовый путь для всех маршрутов в этом контроллере.
+// Все методы будут доступны по адресу /CELEBRITIES/...
+@Controller('CELEBRITIES')
+export class ItemController {
+  // Внедряем сервис (через конструктор)
+  constructor(private readonly itemService: ItemService) {}
+
+  // GET /CELEBRITIES – получить все записи
+  @Get()
+  findAll(): Promise<Item[]> {
+    return this.itemService.findAll();
+  }
+
+  // GET /CELEBRITIES/:id – получить одну запись по id
+  // @Param('id') извлекает значение параметра из URL
+  // Преобразуем строку в число с помощью +id
+  @Get(':id')
+  findOne(@Param('id') id: string): Promise<Item | null> {
+    return this.itemService.findOne(+id);
+  }
+
+  // POST /CELEBRITIES – создать новую запись
+  // @Body() извлекает тело запроса (ожидается JSON с полями сущности)
+  @Post()
+  create(@Body() itemData: Partial<Item>): Promise<Item> {
+    return this.itemService.create(itemData);
+  }
+
+  // PUT /CELEBRITIES/:id – обновить запись
+  @Put(':id')
+  update(
+    @Param('id') id: string,
+    @Body() itemData: Partial<Item>,
+  ): Promise<Item | null> {
+    return this.itemService.update(+id, itemData);
+  }
+
+  // DELETE /CELEBRITIES/:id – удалить запись
+  @Delete(':id')
+  remove(@Param('id') id: string): Promise<void> {
+    return this.itemService.remove(+id);
+  }
+}
+
+
+4. Модуль app.module.ts – настройка приложения и регистрация компонентов
+
+
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ItemController } from './app.controller';   // ваш контроллер
+import { ItemService } from './app.service';         // ваш сервис
+import { Item } from './item.entity';                // сущность
+
+@Module({
+  imports: [
+    // Настройка подключения к Oracle через TypeORM
+    TypeOrmModule.forRoot({
+      type: 'oracle',               // тип СУБД
+      host: 'localhost',            // адрес сервера
+      port: 1521,                   // порт Oracle
+      username: 'KPIZZA',           // пользователь БД
+      password: '555555',           // пароль
+      serviceName: 'KIPIZZA_PDB',   // имя сервиса (можно указать SID)
+      entities: [Item],             // список сущностей, которые использует приложение
+      synchronize: false,           // ОТКЛЮЧЕНО – не менять структуру существующей таблицы!
+      logging: true,                // выводить SQL-запросы в консоль (полезно для отладки)
+    }),
+    // Регистрируем репозиторий для сущности Item, чтобы его можно было внедрить в сервис
+    TypeOrmModule.forFeature([Item]),
+  ],
+  controllers: [ItemController],   // регистрируем контроллер
+  providers: [ItemService],        // регистрируем сервис (как провайдер)
+})
+export class AppModule {}

@@ -1,0 +1,66 @@
+// Подключаем Express
+const express = require('express');
+
+// Создаём экземпляр приложения
+const app = express();
+
+// ---------- МАРШРУТ: КАЛЬКУЛЯТОР С QUERY-ПАРАМЕТРАМИ ----------
+// GET /calc?op=add&a=10&b=5 – выполняет арифметическую операцию
+// Параметры: op (add, sub, mul, div), a и b (числа)
+app.get('/calc', (req, res) => {
+    // Извлекаем параметры из строки запроса (req.query)
+    const { op, a, b } = req.query;
+
+    // Проверяем наличие всех обязательных параметров
+    if (!op || a === undefined || b === undefined) {
+        // 400 Bad Request – не хватает параметров
+        res.status(400).send('400 Bad Request');
+    } else {
+        // Преобразуем строки в числа
+        const x = Number(a);
+        const y = Number(b);
+
+        // Проверяем, что a и b – валидные числа
+        if (isNaN(x) || isNaN(y)) {
+            res.status(400).send('400 Bad Request');
+        } else {
+            // Выполняем операцию в зависимости от op
+            if (op === 'add') {
+                const result = x + y;
+                res.send(`Result: ${result}`);
+            } else if (op === 'sub') {
+                const result = x - y;
+                res.send(`Result: ${result}`);
+            } else if (op === 'mul') {
+                const result = x * y;
+                res.send(`Result: ${result}`);
+            } else if (op === 'div') {
+                // Отдельная проверка деления на ноль
+                if (y === 0) {
+                    res.status(400).send('Division by zero');
+                } else {
+                    const result = x / y;
+                    res.send(`Result: ${result}`);
+                }
+            } else {
+                // Неизвестная операция – 404 Not Found
+                res.status(404).send('Unknown operation');
+            }
+        }
+    }
+});
+
+// ---------- ОБРАБОТЧИК 405 И 404 (для остальных запросов) ----------
+// Этот middleware срабатывает, если ни один маршрут не обработал запрос
+app.use((req, res) => {
+    // Если путь /calc, но метод не GET – возвращаем 405
+    if (req.path === '/calc') {
+        res.status(405).send('405 Method Not Allowed');
+    } else {
+        // Иначе путь не существует – 404
+        res.status(404).send('404 Not Found');
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+app.listen(5000, () => console.log('http://localhost:5000/calc?op=add&a=10&b=5'));

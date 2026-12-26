@@ -1,0 +1,131 @@
+// Подключаем встроенные модули: http – для создания сервера, url – для разбора адресов
+const http = require('http');
+const url = require('url');
+
+// ---------- ОБРАБОТЧИК ЗАПРОСОВ ----------
+const handler = (req, res) => {
+    // Разбираем URL на компоненты: pathname (путь) и query (строка параметров)
+    // Второй аргумент true преобразует строку запроса в объект
+    const { pathname, query } = url.parse(req.url, true);
+
+    // Проверяем: метод GET и путь '/calc'
+    if (req.method === 'GET' && pathname === '/calc') {
+        // Извлекаем параметры op, a, b из объекта query
+        const { op, a, b } = query;
+
+        // Преобразуем a и b в числа (parseFloat поддерживает десятичные дроби)
+        const numA = parseFloat(a);
+        const numB = parseFloat(b);
+
+        // Проверка: a и b должны быть числами
+        if (isNaN(numA) || isNaN(numB)) {
+            // 400 Bad Request – неверные параметры
+            res.writeHead(400, { 'Content-Type': 'text/plain' });
+            res.end('Error: a and b must be numbers');
+        }
+        // Операция сложения
+        else if (op === 'add') {
+            const result = numA + numB;
+            res.writeHead(200, { 'Content-Type': 'text/plain' });
+            res.end(`Result: ${result}`);
+        }
+        // Операция вычитания
+        else if (op === 'sub') {
+            const result = numA - numB;
+            res.writeHead(200, { 'Content-Type': 'text/plain' });
+            res.end(`Result: ${result}`);
+        }
+        // Операция умножения
+        else if (op === 'mul') {
+            const result = numA * numB;
+            res.writeHead(200, { 'Content-Type': 'text/plain' });
+            res.end(`Result: ${result}`);
+        }
+        // Операция деления
+        else if (op === 'div') {
+            // Проверка деления на ноль
+            if (numB === 0) {
+                res.writeHead(400, { 'Content-Type': 'text/plain' });
+                res.end('Error: division by zero');
+            } else {
+                const result = numA / numB;
+                res.writeHead(200, { 'Content-Type': 'text/plain' });
+                res.end(`Result: ${result}`);
+            }
+        }
+        // Неизвестная операция
+        else {
+            res.writeHead(400, { 'Content-Type': 'text/plain' });
+            res.end('Error: unknown operation');
+        }
+    } else {
+        // Если запрос не GET /calc – возвращаем 404
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Not Found');
+    }
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+// Создаём экземпляр сервера (без обработчика, чтобы настроить через событие)
+const server = http.createServer();
+
+// Запускаем сервер на порту 5000
+server.listen(5000, () => console.log('Server: http://localhost:5000/calc?op=add&a=10&b=5'))
+      // Обработчик ошибок при запуске (например, порт занят)
+      .on('error', (e) => console.log('Error:', e.code))
+      // Назначаем обработчик входящих запросов
+      .on('request', handler);
+
+
+-------------------------------------
+
+
+// Подключаем встроенный модуль http для отправки HTTP-запросов
+const http = require('http');
+
+// ---------- МАССИВ ОПЕРАЦИЙ ДЛЯ ТЕСТИРОВАНИЯ ----------
+// Определяем список тестовых операций с параметрами
+// Каждый объект содержит операцию и два числа
+const operations = [
+    { op: 'add', a: 10, b: 5 },   // сложение
+    { op: 'sub', a: 10, b: 5 },   // вычитание
+    { op: 'mul', a: 10, b: 5 },   // умножение
+    { op: 'div', a: 10, b: 5 },   // деление (корректное)
+    { op: 'div', a: 10, b: 0 }    // деление на ноль (должно вызвать ошибку)
+];
+
+// ---------- ОТПРАВКА ЗАПРОСОВ ДЛЯ КАЖДОЙ ОПЕРАЦИИ ----------
+// Проходим по массиву операций и для каждой отправляем GET-запрос
+operations.forEach(({ op, a, b }) => {
+    // Формируем путь с query-параметрами: /calc?op=<op>&a=<a>&b=<b>
+    const path = `/calc?op=${op}&a=${a}&b=${b}`;
+
+    // Настройка опций запроса: локальный сервер, порт 5000, метод GET
+    const options = {
+        hostname: 'localhost',
+        port: 5000,
+        path: path,
+        method: 'GET'
+    };
+
+    // Создаём HTTP-запрос с указанными опциями
+    const req = http.request(options, (res) => {
+        // Переменная для накопления тела ответа
+        let body = '';
+
+        // Событие 'data' – каждый фрагмент ответа добавляем в строку
+        res.on('data', chunk => body += chunk);
+
+        // Событие 'end' – ответ полностью получен
+        res.on('end', () => {
+            // Выводим в консоль: операция, аргументы и тело ответа (результат или ошибку)
+            console.log(`${op}(${a},${b}) ${body}`);
+        });
+    });
+
+    // Обработчик ошибок запроса (например, сервер недоступен)
+    req.on('error', err => console.error(err.message));
+
+    // Завершаем отправку запроса (в GET-запросе тело не передаётся)
+    req.end();
+});

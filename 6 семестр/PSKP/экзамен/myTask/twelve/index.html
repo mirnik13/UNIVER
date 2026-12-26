@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>WebSocket Auto Messages</title>
+</head>
+<body>
+    <h2>WebSocket</h2>
+    <pre id="log"></pre>
+    <script>
+        const ws = new WebSocket('ws://localhost:3033');
+        ws.onopen = () => log('Connected to server');
+        ws.onmessage = e => log(e.data);
+        ws.onclose = () => log('Disconnected');
+        function log(msg) {
+            document.getElementById('log').textContent += msg + '\n';
+        }
+    </script>
+</body>
+</html>

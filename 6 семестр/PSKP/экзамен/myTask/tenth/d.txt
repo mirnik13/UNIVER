@@ -1,0 +1,129 @@
+// Подключаем встроенные модули: http – для сервера, fs – для файлов, path – для путей
+const http = require('http');
+// Подключаем стороннюю библиотеку multiparty для парсинга multipart/form-data
+const multiparty = require('multiparty');
+const fs = require('fs');
+const path = require('path');
+
+// Папка для сохранения загруженных файлов (в той же директории, что и скрипт)
+const uploadDir = path.join(__dirname, 'uploads');
+// Создаём папку, если её нет (recursive: true – создаёт вложенные папки)
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+
+// ---------- ЗАГРУЗКА HTML-ФОРМЫ ПРИ СТАРТЕ ----------
+// Читаем файл index.html один раз при старте сервера (для эффективности)
+let uploadForm = '';
+try {
+    uploadForm = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+} catch (err) {
+    // Если файл не найден – выводим ошибку в консоль и показываем заглушку
+    console.error('Error reading index.html:', err.message);
+    uploadForm = '<h1>File index.html not found</h1>';
+}
+
+// ---------- ОСНОВНОЙ ОБРАБОТЧИК ЗАПРОСОВ ----------
+const handler = (req, res) => {
+    const { method, url } = req;
+    // Выводим заголовок Content-Type для отладки (видим, что приходит multipart/form-data)
+    console.log("Header: " + req.headers['content-type']);
+
+    // ----- GET /upload-form – отдаём HTML-форму -----
+    if (method === 'GET' && url === '/upload-form') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(uploadForm);
+    }
+
+    // ----- POST /upload – обработка загрузки файла -----
+    if (method === 'POST' && url === '/upload') {
+        const contentType = req.headers['content-type'];
+        // Проверяем, что это multipart/form-data (иначе multiparty не сможет обработать)
+        if (!contentType || !contentType.includes('multipart/form-data')) {
+            res.writeHead(400, { 'Content-Type': 'text/plain' });
+            return res.end('Expected multipart/form-data');
+        }
+
+        // Создаём экземпляр multiparty.Form с настройками
+        const form = new multiparty.Form({
+            uploadDir: uploadDir,      // куда сохранять файлы
+            autoFiles: true,           // автоматически сохранять загруженные файлы
+            autoFields: true           // автоматически извлекать поля формы
+        });
+
+        // Парсим запрос: form.parse читает multipart-данные и вызывает колбэк
+        form.parse(req, (err, fields, files) => {
+            if (err) {
+                // Ошибка парсинга – возвращаем 500
+                res.writeHead(500, { 'Content-Type': 'text/html; charset=utf-8' });
+                return res.end(`<h3>Ошибка: ${err.message}</h3>`);
+            }
+
+            // Извлекаем текстовое поле "text" (если оно было)
+            const textValue = fields.text ? fields.text[0] : '';
+            // Получаем информацию о загруженном файле (поле с именем "upload")
+            const uploadedFile = files.upload ? files.upload[0] : null;
+            // Оригинальное имя файла на клиенте
+            const fileName = uploadedFile ? uploadedFile.originalFilename : 'none';
+            // Путь, куда multiparty сохранил файл (генерируется автоматически)
+            const savedPath = uploadedFile ? uploadedFile.path : '';
+
+            // Формируем HTML-ответ с результатами
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end(`
+                <!DOCTYPE html>
+                <html>
+                <head><meta charset="utf-8"><title>Upload result</title></head>
+                <body>
+                    <h2>Файл получен</h2>
+                    <p>Текст: ${textValue}</p>
+                    <p>Имя файла: ${fileName}</p>
+                    <p>Сохранён как: ${savedPath}</p>
+                    <a href="/upload-form">Загрузить ещё</a>
+                </body>
+                </html>
+            `);
+        });
+        return;
+    }
+
+    // Если запрос не подошёл ни под один из обработанных маршрутов – 404
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not Found');
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+const server = http.createServer();
+server.listen(3025, () => console.log('Server: http://localhost:3025/upload-form'))
+        .on('error', (e) => console.log('Error:', e.code))
+        .on('request', handler);
+
+--------
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Upload file</title>
+    <style>
+        /* Стили для формы – делают её аккуратной и удобной */
+        body { font-family: sans-serif; padding: 20px; }
+        form { border: 1px solid #ccc; padding: 20px; width: 400px; border-radius: 8px; }
+        input, button { margin: 10px 0; display: block; }
+        button { padding: 8px 16px; background: #394859; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Загрузка файла</h2>
+    <!--
+        Форма отправляет данные методом POST на путь /upload.
+        enctype="multipart/form-data" – обязательный атрибут для загрузки файлов.
+        Сервер (на Node.js с multiparty) ожидает именно такой тип.
+    -->
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <!-- Поле для дополнительного текста (необязательно, но на сервере обрабатывается) -->
+        <input type="text" name="text" placeholder="Дополнительный текст" required>
+        <!-- Поле для выбора файла (имя поля "upload" – сервер ожидает именно его) -->
+        <input type="file" name="upload" required>
+        <button type="submit">Отправить</button>
+    </form>
+</body>
+</html>

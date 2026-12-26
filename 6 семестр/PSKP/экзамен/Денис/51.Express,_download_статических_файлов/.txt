@@ -1,0 +1,66 @@
+Задание 51. Node.JS: Express — download статических файлов.
+
+=== ЗАПУСК ===
+npm install
+node index.js
+браузер
+http://localhost:5000/static/sample.txt
+http://localhost:5000/download/sample.txt
+postman
+get
+http://localhost:5000/static/sample.txt
+get
+http://localhost:5000/download/sample.txt
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman, браузер или curl.
+
+Просмотр (браузер):
+http://localhost:5000/static/sample.txt
+
+Скачивание (браузер):
+http://localhost:5000/download/sample.txt
+
+Скачивание (curl):
+  PowerShell: curl.exe --% http://localhost:5000/static/sample.txt
+  CMD:        curl http://localhost:5000/static/sample.txt
+  Bash:       curl http://localhost:5000/static/sample.txt
+
+  PowerShell: curl.exe --% -O http://localhost:5000/download/sample.txt
+  CMD:        curl -O http://localhost:5000/download/sample.txt
+  Bash:       curl -O http://localhost:5000/download/sample.txt
+
+Нестатическое расширение (→ 404: File Not Found):
+  PowerShell: curl.exe --% http://localhost:5000/static/secret.exe
+  CMD:        curl http://localhost:5000/static/secret.exe
+  Bash:       curl http://localhost:5000/static/secret.exe
+
+Неверный метод (→ 405: Method Not Allowed):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/static/sample.txt
+  CMD:        curl -X POST http://localhost:5000/static/sample.txt
+  Bash:       curl -X POST http://localhost:5000/static/sample.txt
+
+400 Bad Request — URI без имени файла:
+  PowerShell: curl.exe --% http://localhost:5000/static
+  CMD:        curl http://localhost:5000/static
+  Bash:       curl http://localhost:5000/static
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Та же логика, что lab7/07-01.js: сначала isStatic по расширению (.txt, .html, .css, .js, .png, .docx, .json, .xml, .mp4).
+
+GET /static/:file — sendFile (показать в браузере).
+GET /download/:file — res.download (attachment).
+
+405 — POST/PUT на маршрут статики.
+400 — /static или /download без имени файла.
+404 — расширение не статическое или файла нет.
+
+Express не заменяет проверку isStatic — express.static отдавал бы любой файл из папки без контроля расширений.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab7/07-01.js — isStatic, MIME по расширению, 405/404
+- exam/22... — та же схема на чистом http
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 51.

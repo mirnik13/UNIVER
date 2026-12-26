@@ -1,0 +1,972 @@
+sm-callback-time-fix boot 2026-05-22T05:41:42.359Z
+{
+  DRY_RUN: false,
+  SINCE_DATE: "2026-05-08",
+  UNTIL_DATE: null,
+  BATCH_SIZE: 500,
+  MAX_ROWS: null,
+  VISIT_ID: null,
+  hasHasura: true,
+}
+Candidates in window: 741103
+Visit timezones loaded: 118382 / 156481
+Stats: {
+  skip_unix_ok: 0,
+  skip_already_ok: 77240,
+  skip_no_tz: 66,
+  skip_bad_raw: 0,
+  skip_not_wrong_pattern: 53013,
+  skip_no_issue: 186480,
+  to_fix: 424304,
+}
+Sample fixes (up to 10):
+{
+  id: "01KR2R1RJACW67M6RJ560CXVY9",
+  visit_id: "visit_01KR2R1QN1C1HF4C77FX588SV5",
+  raw: "2026-05-08 12:53:34",
+  pos_tz: "GMT +10",
+  iana: "Etc/GMT-10",
+  old_utc: "2026-05-08T12:53:34.000Z",
+  new_utc: "2026-05-08T02:53:34.000Z",
+  delta_hours: "10.00",
+}
+{
+  id: "01KR317Y2DHAXJMDR77MVAKV82",
+  visit_id: "visit_01KR317WT3K79QEAF7T8EJXQ2S",
+  raw: "2026-05-08 15:40:36",
+  pos_tz: "GMT +10",
+  iana: "Etc/GMT-10",
+  old_utc: "2026-05-08T15:40:36.000Z",
+  new_utc: "2026-05-08T05:40:36.000Z",
+  delta_hours: "10.00",
+}
+{
+  id: "01KR307SKP3W2TCB6GK0K3Q79X",
+  visit_id: "visit_01KR307SCBYSKS66AGFAZZV5V8",
+  raw: "2026-05-08 10:00:39",
+  pos_tz: "GMT +4",
+  iana: "Etc/GMT-4",
+  old_utc: "2026-05-08T10:00:39.000Z",
+  new_utc: "2026-05-08T06:00:39.000Z",
+  delta_hours: "4.00",
+}
+{
+  id: "01KR33WAHBNB63JP12YWEXH5Y5",
+  visit_id: "visit_01KR33WAC2VA9M5DE3VHKYR3VS",
+  raw: "2026-05-08 09:21:18",
+  pos_tz: "GMT +3",
+  iana: "Etc/GMT-3",
+  old_utc: "2026-05-08T09:21:18.000Z",
+  new_utc: "2026-05-08T06:21:18.000Z",
+  delta_hours: "3.00",
+}
+{
+  id: "01KR34YC708H3R57VZ74MX9NBA",
+  visit_id: "visit_01KR34YC27QWAJTQQDQX4QQ9AT",
+  raw: "2026-05-08 10:01:36",
+  pos_tz: "GMT +3",
+  iana: "Etc/GMT-3",
+  old_utc: "2026-05-08T10:01:36.000Z",
+  new_utc: "2026-05-08T07:01:36.000Z",
+  delta_hours: "3.00",
+}
+{
+  id: "01KR35MAWRP3Q7V9TDYM6HS55P",
+  visit_id: "visit_01KR35MARRQ4VGBCRRQ182PYR1",
+  raw: "2026-05-08 10:19:21",
+  pos_tz: "GMT +3",
+  iana: "Etc/GMT-3",
+  old_utc: "2026-05-08T10:19:21.000Z",
+  new_utc: "2026-05-08T07:19:21.000Z",
+  delta_hours: "3.00",
+}
+{
+  id: "01KR35MAWRTC1D96MSQ1ZQSTGM",
+  visit_id: "visit_01KR35MARRQ4VGBCRRQ182PYR1",
+  raw: "2026-05-08 10:19:33",
+  pos_tz: "GMT +3",
+  iana: "Etc/GMT-3",
+  old_utc: "2026-05-08T10:19:33.000Z",
+  new_utc: "2026-05-08T07:19:33.000Z",
+  delta_hours: "3.00",
+}
+{
+  id: "01KR35MAWR0PD6N9GHAG1RK5CM",
+  visit_id: "visit_01KR35MARRQ4VGBCRRQ182PYR1",
+  raw: "2026-05-08 10:18:52",
+  pos_tz: "GMT +3",
+  iana: "Etc/GMT-3",
+  old_utc: "2026-05-08T10:18:52.000Z",
+  new_utc: "2026-05-08T07:18:52.000Z",
+  delta_hours: "3.00",
+}
+{
+  id: "01KR35MAWR74H9WPY4Q5QER09Q",
+  visit_id: "visit_01KR35MARRQ4VGBCRRQ182PYR1",
+  raw: "2026-05-08 10:19:43",
+  pos_tz: "GMT +3",
+  iana: "Etc/GMT-3",
+  old_utc: "2026-05-08T10:19:43.000Z",
+  new_utc: "2026-05-08T07:19:43.000Z",
+  delta_hours: "3.00",
+}
+{
+  id: "01KR3702KQ54E3QPJWJ51DCJAX",
+  visit_id: "visit_01KR3701CSV3V4N8G1W54Q7S2F",
+  raw: "2026-05-08 11:23:32",
+  pos_tz: "GMT +4",
+  iana: "Etc/GMT-4",
+  old_utc: "2026-05-08T11:23:32.000Z",
+  new_utc: "2026-05-08T07:23:32.000Z",
+  delta_hours: "4.00",
+}
+Committed batch 1, total 500
+Committed batch 2, total 1000
+Committed batch 3, total 1500
+Committed batch 4, total 2000
+Committed batch 5, total 2500
+Committed batch 6, total 3000
+Committed batch 7, total 3500
+Committed batch 8, total 4000
+Committed batch 9, total 4500
+Committed batch 10, total 5000
+Committed batch 11, total 5500
+Committed batch 12, total 6000
+Committed batch 13, total 6500
+Committed batch 14, total 7000
+Committed batch 15, total 7500
+Committed batch 16, total 8000
+Committed batch 17, total 8500
+Committed batch 18, total 9000
+Committed batch 19, total 9500
+Committed batch 20, total 10000
+Committed batch 21, total 10500
+Committed batch 22, total 11000
+Committed batch 23, total 11500
+Committed batch 24, total 12000
+Committed batch 25, total 12500
+Committed batch 26, total 13000
+Committed batch 27, total 13500
+Committed batch 28, total 14000
+Committed batch 29, total 14500
+Committed batch 30, total 15000
+Committed batch 31, total 15500
+Committed batch 32, total 16000
+Committed batch 33, total 16500
+Committed batch 34, total 17000
+Committed batch 35, total 17500
+Committed batch 36, total 18000
+Committed batch 37, total 18500
+Committed batch 38, total 19000
+Committed batch 39, total 19500
+Committed batch 40, total 20000
+Committed batch 41, total 20500
+Committed batch 42, total 21000
+Committed batch 43, total 21500
+Committed batch 44, total 22000
+Committed batch 45, total 22500
+Committed batch 46, total 23000
+Committed batch 47, total 23500
+Committed batch 48, total 24000
+Committed batch 49, total 24500
+Committed batch 50, total 25000
+Committed batch 51, total 25500
+Committed batch 52, total 26000
+Committed batch 53, total 26500
+Committed batch 54, total 27000
+Committed batch 55, total 27500
+Committed batch 56, total 28000
+Committed batch 57, total 28500
+Committed batch 58, total 29000
+Committed batch 59, total 29500
+Committed batch 60, total 30000
+Committed batch 61, total 30500
+Committed batch 62, total 31000
+Committed batch 63, total 31500
+Committed batch 64, total 32000
+Committed batch 65, total 32500
+Committed batch 66, total 33000
+Committed batch 67, total 33500
+Committed batch 68, total 34000
+Committed batch 69, total 34500
+Committed batch 70, total 35000
+Committed batch 71, total 35500
+Committed batch 72, total 36000
+Committed batch 73, total 36500
+Committed batch 74, total 37000
+Committed batch 75, total 37500
+Committed batch 76, total 38000
+Committed batch 77, total 38500
+Committed batch 78, total 39000
+Committed batch 79, total 39500
+Committed batch 80, total 40000
+Committed batch 81, total 40500
+Committed batch 82, total 41000
+Committed batch 83, total 41500
+Committed batch 84, total 42000
+Committed batch 85, total 42500
+Committed batch 86, total 43000
+Committed batch 87, total 43500
+Committed batch 88, total 44000
+Committed batch 89, total 44500
+Committed batch 90, total 45000
+Committed batch 91, total 45500
+Committed batch 92, total 46000
+Committed batch 93, total 46500
+Committed batch 94, total 47000
+Committed batch 95, total 47500
+Committed batch 96, total 48000
+Committed batch 97, total 48500
+Committed batch 98, total 49000
+Committed batch 99, total 49500
+Committed batch 100, total 50000
+Committed batch 101, total 50500
+Committed batch 102, total 51000
+Committed batch 103, total 51500
+Committed batch 104, total 52000
+Committed batch 105, total 52500
+Committed batch 106, total 53000
+Committed batch 107, total 53500
+Committed batch 108, total 54000
+Committed batch 109, total 54500
+Committed batch 110, total 55000
+Committed batch 111, total 55500
+Committed batch 112, total 56000
+Committed batch 113, total 56500
+Committed batch 114, total 57000
+Committed batch 115, total 57500
+Committed batch 116, total 58000
+Committed batch 117, total 58500
+Committed batch 118, total 59000
+Committed batch 119, total 59500
+Committed batch 120, total 60000
+Committed batch 121, total 60500
+Committed batch 122, total 61000
+Committed batch 123, total 61500
+Committed batch 124, total 62000
+Committed batch 125, total 62500
+Committed batch 126, total 63000
+Committed batch 127, total 63500
+Committed batch 128, total 64000
+Committed batch 129, total 64500
+Committed batch 130, total 65000
+Committed batch 131, total 65500
+Committed batch 132, total 66000
+Committed batch 133, total 66500
+Committed batch 134, total 67000
+Committed batch 135, total 67500
+Committed batch 136, total 68000
+Committed batch 137, total 68500
+Committed batch 138, total 69000
+Committed batch 139, total 69500
+Committed batch 140, total 70000
+Committed batch 141, total 70500
+Committed batch 142, total 71000
+Committed batch 143, total 71500
+Committed batch 144, total 72000
+Committed batch 145, total 72500
+Committed batch 146, total 73000
+Committed batch 147, total 73500
+Committed batch 148, total 74000
+Committed batch 149, total 74500
+Committed batch 150, total 75000
+Committed batch 151, total 75500
+Committed batch 152, total 76000
+Committed batch 153, total 76500
+Committed batch 154, total 77000
+Committed batch 155, total 77500
+Committed batch 156, total 78000
+Committed batch 157, total 78500
+Committed batch 158, total 79000
+Committed batch 159, total 79500
+Committed batch 160, total 80000
+Committed batch 161, total 80500
+Committed batch 162, total 81000
+Committed batch 163, total 81500
+Committed batch 164, total 82000
+Committed batch 165, total 82500
+Committed batch 166, total 83000
+Committed batch 167, total 83500
+Committed batch 168, total 84000
+Committed batch 169, total 84500
+Committed batch 170, total 85000
+Committed batch 171, total 85500
+Committed batch 172, total 86000
+Committed batch 173, total 86500
+Committed batch 174, total 87000
+Committed batch 175, total 87500
+Committed batch 176, total 88000
+Committed batch 177, total 88500
+Committed batch 178, total 89000
+Committed batch 179, total 89500
+Committed batch 180, total 90000
+Committed batch 181, total 90500
+Committed batch 182, total 91000
+Committed batch 183, total 91500
+Committed batch 184, total 92000
+Committed batch 185, total 92500
+Committed batch 186, total 93000
+Committed batch 187, total 93500
+Committed batch 188, total 94000
+Committed batch 189, total 94500
+Committed batch 190, total 95000
+Committed batch 191, total 95500
+Committed batch 192, total 96000
+Committed batch 193, total 96500
+Committed batch 194, total 97000
+Committed batch 195, total 97500
+Committed batch 196, total 98000
+Committed batch 197, total 98500
+Committed batch 198, total 99000
+Committed batch 199, total 99500
+Committed batch 200, total 100000
+Committed batch 201, total 100500
+Committed batch 202, total 101000
+Committed batch 203, total 101500
+Committed batch 204, total 102000
+Committed batch 205, total 102500
+Committed batch 206, total 103000
+Committed batch 207, total 103500
+Committed batch 208, total 104000
+Committed batch 209, total 104500
+Committed batch 210, total 105000
+Committed batch 211, total 105500
+Committed batch 212, total 106000
+Committed batch 213, total 106500
+Committed batch 214, total 107000
+Committed batch 215, total 107500
+Committed batch 216, total 108000
+Committed batch 217, total 108500
+Committed batch 218, total 109000
+Committed batch 219, total 109500
+Committed batch 220, total 110000
+Committed batch 221, total 110500
+Committed batch 222, total 111000
+Committed batch 223, total 111500
+Committed batch 224, total 112000
+Committed batch 225, total 112500
+Committed batch 226, total 113000
+Committed batch 227, total 113500
+Committed batch 228, total 114000
+Committed batch 229, total 114500
+Committed batch 230, total 115000
+Committed batch 231, total 115500
+Committed batch 232, total 116000
+Committed batch 233, total 116500
+Committed batch 234, total 117000
+Committed batch 235, total 117500
+Committed batch 236, total 118000
+Committed batch 237, total 118500
+Committed batch 238, total 119000
+Committed batch 239, total 119500
+Committed batch 240, total 120000
+Committed batch 241, total 120500
+Committed batch 242, total 121000
+Committed batch 243, total 121500
+Committed batch 244, total 122000
+Committed batch 245, total 122500
+Committed batch 246, total 123000
+Committed batch 247, total 123500
+Committed batch 248, total 124000
+Committed batch 249, total 124500
+Committed batch 250, total 125000
+Committed batch 251, total 125500
+Committed batch 252, total 126000
+Committed batch 253, total 126500
+Committed batch 254, total 127000
+Committed batch 255, total 127500
+Committed batch 256, total 128000
+Committed batch 257, total 128500
+Committed batch 258, total 129000
+Committed batch 259, total 129500
+Committed batch 260, total 130000
+Committed batch 261, total 130500
+Committed batch 262, total 131000
+Committed batch 263, total 131500
+Committed batch 264, total 132000
+Committed batch 265, total 132500
+Committed batch 266, total 133000
+Committed batch 267, total 133500
+Committed batch 268, total 134000
+Committed batch 269, total 134500
+Committed batch 270, total 135000
+Committed batch 271, total 135500
+Committed batch 272, total 136000
+Committed batch 273, total 136500
+Committed batch 274, total 137000
+Committed batch 275, total 137500
+Committed batch 276, total 138000
+Committed batch 277, total 138500
+Committed batch 278, total 139000
+Committed batch 279, total 139500
+Committed batch 280, total 140000
+Committed batch 281, total 140500
+Committed batch 282, total 141000
+Committed batch 283, total 141500
+Committed batch 284, total 142000
+Committed batch 285, total 142500
+Committed batch 286, total 143000
+Committed batch 287, total 143500
+Committed batch 288, total 144000
+Committed batch 289, total 144500
+Committed batch 290, total 145000
+Committed batch 291, total 145500
+Committed batch 292, total 146000
+Committed batch 293, total 146500
+Committed batch 294, total 147000
+Committed batch 295, total 147500
+Committed batch 296, total 148000
+Committed batch 297, total 148500
+Committed batch 298, total 149000
+Committed batch 299, total 149500
+Committed batch 300, total 150000
+Committed batch 301, total 150500
+Committed batch 302, total 151000
+Committed batch 303, total 151500
+Committed batch 304, total 152000
+Committed batch 305, total 152500
+Committed batch 306, total 153000
+Committed batch 307, total 153500
+Committed batch 308, total 154000
+Committed batch 309, total 154500
+Committed batch 310, total 155000
+Committed batch 311, total 155500
+Committed batch 312, total 156000
+Committed batch 313, total 156500
+Committed batch 314, total 157000
+Committed batch 315, total 157500
+Committed batch 316, total 158000
+Committed batch 317, total 158500
+Committed batch 318, total 159000
+Committed batch 319, total 159500
+Committed batch 320, total 160000
+Committed batch 321, total 160500
+Committed batch 322, total 161000
+Committed batch 323, total 161500
+Committed batch 324, total 162000
+Committed batch 325, total 162500
+Committed batch 326, total 163000
+Committed batch 327, total 163500
+Committed batch 328, total 164000
+Committed batch 329, total 164500
+Committed batch 330, total 165000
+Committed batch 331, total 165500
+Committed batch 332, total 166000
+Committed batch 333, total 166500
+Committed batch 334, total 167000
+Committed batch 335, total 167500
+Committed batch 336, total 168000
+Committed batch 337, total 168500
+Committed batch 338, total 169000
+Committed batch 339, total 169500
+Committed batch 340, total 170000
+Committed batch 341, total 170500
+Committed batch 342, total 171000
+Committed batch 343, total 171500
+Committed batch 344, total 172000
+Committed batch 345, total 172500
+Committed batch 346, total 173000
+Committed batch 347, total 173500
+Committed batch 348, total 174000
+Committed batch 349, total 174500
+Committed batch 350, total 175000
+Committed batch 351, total 175500
+Committed batch 352, total 176000
+Committed batch 353, total 176500
+Committed batch 354, total 177000
+Committed batch 355, total 177500
+Committed batch 356, total 178000
+Committed batch 357, total 178500
+Committed batch 358, total 179000
+Committed batch 359, total 179500
+Committed batch 360, total 180000
+Committed batch 361, total 180500
+Committed batch 362, total 181000
+Committed batch 363, total 181500
+Committed batch 364, total 182000
+Committed batch 365, total 182500
+Committed batch 366, total 183000
+Committed batch 367, total 183500
+Committed batch 368, total 184000
+Committed batch 369, total 184500
+Committed batch 370, total 185000
+Committed batch 371, total 185500
+Committed batch 372, total 186000
+Committed batch 373, total 186500
+Committed batch 374, total 187000
+Committed batch 375, total 187500
+Committed batch 376, total 188000
+Committed batch 377, total 188500
+Committed batch 378, total 189000
+Committed batch 379, total 189500
+Committed batch 380, total 190000
+Committed batch 381, total 190500
+Committed batch 382, total 191000
+Committed batch 383, total 191500
+Committed batch 384, total 192000
+Committed batch 385, total 192500
+Committed batch 386, total 193000
+Committed batch 387, total 193500
+Committed batch 388, total 194000
+Committed batch 389, total 194500
+Committed batch 390, total 195000
+Committed batch 391, total 195500
+Committed batch 392, total 196000
+Committed batch 393, total 196500
+Committed batch 394, total 197000
+Committed batch 395, total 197500
+Committed batch 396, total 198000
+Committed batch 397, total 198500
+Committed batch 398, total 199000
+Committed batch 399, total 199500
+Committed batch 400, total 200000
+Committed batch 401, total 200500
+Committed batch 402, total 201000
+Committed batch 403, total 201500
+Committed batch 404, total 202000
+Committed batch 405, total 202500
+Committed batch 406, total 203000
+Committed batch 407, total 203500
+Committed batch 408, total 204000
+Committed batch 409, total 204500
+Committed batch 410, total 205000
+Committed batch 411, total 205500
+Committed batch 412, total 206000
+Committed batch 413, total 206500
+Committed batch 414, total 207000
+Committed batch 415, total 207500
+Committed batch 416, total 208000
+Committed batch 417, total 208500
+Committed batch 418, total 209000
+Committed batch 419, total 209500
+Committed batch 420, total 210000
+Committed batch 421, total 210500
+Committed batch 422, total 211000
+Committed batch 423, total 211500
+Committed batch 424, total 212000
+Committed batch 425, total 212500
+Committed batch 426, total 213000
+Committed batch 427, total 213500
+Committed batch 428, total 214000
+Committed batch 429, total 214500
+Committed batch 430, total 215000
+Committed batch 431, total 215500
+Committed batch 432, total 216000
+Committed batch 433, total 216500
+Committed batch 434, total 217000
+Committed batch 435, total 217500
+Committed batch 436, total 218000
+Committed batch 437, total 218500
+Committed batch 438, total 219000
+Committed batch 439, total 219500
+Committed batch 440, total 220000
+Committed batch 441, total 220500
+Committed batch 442, total 221000
+Committed batch 443, total 221500
+Committed batch 444, total 222000
+Committed batch 445, total 222500
+Committed batch 446, total 223000
+Committed batch 447, total 223500
+Committed batch 448, total 224000
+Committed batch 449, total 224500
+Committed batch 450, total 225000
+Committed batch 451, total 225500
+Committed batch 452, total 226000
+Committed batch 453, total 226500
+Committed batch 454, total 227000
+Committed batch 455, total 227500
+Committed batch 456, total 228000
+Committed batch 457, total 228500
+Committed batch 458, total 229000
+Committed batch 459, total 229500
+Committed batch 460, total 230000
+Committed batch 461, total 230500
+Committed batch 462, total 231000
+Committed batch 463, total 231500
+Committed batch 464, total 232000
+Committed batch 465, total 232500
+Committed batch 466, total 233000
+Committed batch 467, total 233500
+Committed batch 468, total 234000
+Committed batch 469, total 234500
+Committed batch 470, total 235000
+Committed batch 471, total 235500
+Committed batch 472, total 236000
+Committed batch 473, total 236500
+Committed batch 474, total 237000
+Committed batch 475, total 237500
+Committed batch 476, total 238000
+Committed batch 477, total 238500
+Committed batch 478, total 239000
+Committed batch 479, total 239500
+Committed batch 480, total 240000
+Committed batch 481, total 240500
+Committed batch 482, total 241000
+Committed batch 483, total 241500
+Committed batch 484, total 242000
+Committed batch 485, total 242500
+Committed batch 486, total 243000
+Committed batch 487, total 243500
+Committed batch 488, total 244000
+Committed batch 489, total 244500
+Committed batch 490, total 245000
+Committed batch 491, total 245500
+Committed batch 492, total 246000
+Committed batch 493, total 246500
+Committed batch 494, total 247000
+Committed batch 495, total 247500
+Committed batch 496, total 248000
+Committed batch 497, total 248500
+Committed batch 498, total 249000
+Committed batch 499, total 249500
+Committed batch 500, total 250000
+Committed batch 501, total 250500
+Committed batch 502, total 251000
+Committed batch 503, total 251500
+Committed batch 504, total 252000
+Committed batch 505, total 252500
+Committed batch 506, total 253000
+Committed batch 507, total 253500
+Committed batch 508, total 254000
+Committed batch 509, total 254500
+Committed batch 510, total 255000
+Committed batch 511, total 255500
+Committed batch 512, total 256000
+Committed batch 513, total 256500
+Committed batch 514, total 257000
+Committed batch 515, total 257500
+Committed batch 516, total 258000
+Committed batch 517, total 258500
+Committed batch 518, total 259000
+Committed batch 519, total 259500
+Committed batch 520, total 260000
+Committed batch 521, total 260500
+Committed batch 522, total 261000
+Committed batch 523, total 261500
+Committed batch 524, total 262000
+Committed batch 525, total 262500
+Committed batch 526, total 263000
+Committed batch 527, total 263500
+Committed batch 528, total 264000
+Committed batch 529, total 264500
+Committed batch 530, total 265000
+Committed batch 531, total 265500
+Committed batch 532, total 266000
+Committed batch 533, total 266500
+Committed batch 534, total 267000
+Committed batch 535, total 267500
+Committed batch 536, total 268000
+Committed batch 537, total 268500
+Committed batch 538, total 269000
+Committed batch 539, total 269500
+Committed batch 540, total 270000
+Committed batch 541, total 270500
+Committed batch 542, total 271000
+Committed batch 543, total 271500
+Committed batch 544, total 272000
+Committed batch 545, total 272500
+Committed batch 546, total 273000
+Committed batch 547, total 273500
+Committed batch 548, total 274000
+Committed batch 549, total 274500
+Committed batch 550, total 275000
+Committed batch 551, total 275500
+Committed batch 552, total 276000
+Committed batch 553, total 276500
+Committed batch 554, total 277000
+Committed batch 555, total 277500
+Committed batch 556, total 278000
+Committed batch 557, total 278500
+Committed batch 558, total 279000
+Committed batch 559, total 279500
+Committed batch 560, total 280000
+Committed batch 561, total 280500
+Committed batch 562, total 281000
+Committed batch 563, total 281500
+Committed batch 564, total 282000
+Committed batch 565, total 282500
+Committed batch 566, total 283000
+Committed batch 567, total 283500
+Committed batch 568, total 284000
+Committed batch 569, total 284500
+Committed batch 570, total 285000
+Committed batch 571, total 285500
+Committed batch 572, total 286000
+Committed batch 573, total 286500
+Committed batch 574, total 287000
+Committed batch 575, total 287500
+Committed batch 576, total 288000
+Committed batch 577, total 288500
+Committed batch 578, total 289000
+Committed batch 579, total 289500
+Committed batch 580, total 290000
+Committed batch 581, total 290500
+Committed batch 582, total 291000
+Committed batch 583, total 291500
+Committed batch 584, total 292000
+Committed batch 585, total 292500
+Committed batch 586, total 293000
+Committed batch 587, total 293500
+Committed batch 588, total 294000
+Committed batch 589, total 294500
+Committed batch 590, total 295000
+Committed batch 591, total 295500
+Committed batch 592, total 296000
+Committed batch 593, total 296500
+Committed batch 594, total 297000
+Committed batch 595, total 297500
+Committed batch 596, total 298000
+Committed batch 597, total 298500
+Committed batch 598, total 299000
+Committed batch 599, total 299500
+Committed batch 600, total 300000
+Committed batch 601, total 300500
+Committed batch 602, total 301000
+Committed batch 603, total 301500
+Committed batch 604, total 302000
+Committed batch 605, total 302500
+Committed batch 606, total 303000
+Committed batch 607, total 303500
+Committed batch 608, total 304000
+Committed batch 609, total 304500
+Committed batch 610, total 305000
+Committed batch 611, total 305500
+Committed batch 612, total 306000
+Committed batch 613, total 306500
+Committed batch 614, total 307000
+Committed batch 615, total 307500
+Committed batch 616, total 308000
+Committed batch 617, total 308500
+Committed batch 618, total 309000
+Committed batch 619, total 309500
+Committed batch 620, total 310000
+Committed batch 621, total 310500
+Committed batch 622, total 311000
+Committed batch 623, total 311500
+Committed batch 624, total 312000
+Committed batch 625, total 312500
+Committed batch 626, total 313000
+Committed batch 627, total 313500
+Committed batch 628, total 314000
+Committed batch 629, total 314500
+Committed batch 630, total 315000
+Committed batch 631, total 315500
+Committed batch 632, total 316000
+Committed batch 633, total 316500
+Committed batch 634, total 317000
+Committed batch 635, total 317500
+Committed batch 636, total 318000
+Committed batch 637, total 318500
+Committed batch 638, total 319000
+Committed batch 639, total 319500
+Committed batch 640, total 320000
+Committed batch 641, total 320500
+Committed batch 642, total 321000
+Committed batch 643, total 321500
+Committed batch 644, total 322000
+Committed batch 645, total 322500
+Committed batch 646, total 323000
+Committed batch 647, total 323500
+Committed batch 648, total 324000
+Committed batch 649, total 324500
+Committed batch 650, total 325000
+Committed batch 651, total 325500
+Committed batch 652, total 326000
+Committed batch 653, total 326500
+Committed batch 654, total 327000
+Committed batch 655, total 327500
+Committed batch 656, total 328000
+Committed batch 657, total 328500
+Committed batch 658, total 329000
+Committed batch 659, total 329500
+Committed batch 660, total 330000
+Committed batch 661, total 330500
+Committed batch 662, total 331000
+Committed batch 663, total 331500
+Committed batch 664, total 332000
+Committed batch 665, total 332500
+Committed batch 666, total 333000
+Committed batch 667, total 333500
+Committed batch 668, total 334000
+Committed batch 669, total 334500
+Committed batch 670, total 335000
+Committed batch 671, total 335500
+Committed batch 672, total 336000
+Committed batch 673, total 336500
+Committed batch 674, total 337000
+Committed batch 675, total 337500
+Committed batch 676, total 338000
+Committed batch 677, total 338500
+Committed batch 678, total 339000
+Committed batch 679, total 339500
+Committed batch 680, total 340000
+Committed batch 681, total 340500
+Committed batch 682, total 341000
+Committed batch 683, total 341500
+Committed batch 684, total 342000
+Committed batch 685, total 342500
+Committed batch 686, total 343000
+Committed batch 687, total 343500
+Committed batch 688, total 344000
+Committed batch 689, total 344500
+Committed batch 690, total 345000
+Committed batch 691, total 345500
+Committed batch 692, total 346000
+Committed batch 693, total 346500
+Committed batch 694, total 347000
+Committed batch 695, total 347500
+Committed batch 696, total 348000
+Committed batch 697, total 348500
+Committed batch 698, total 349000
+Committed batch 699, total 349500
+Committed batch 700, total 350000
+Committed batch 701, total 350500
+Committed batch 702, total 351000
+Committed batch 703, total 351500
+Committed batch 704, total 352000
+Committed batch 705, total 352500
+Committed batch 706, total 353000
+Committed batch 707, total 353500
+Committed batch 708, total 354000
+Committed batch 709, total 354500
+Committed batch 710, total 355000
+Committed batch 711, total 355500
+Committed batch 712, total 356000
+Committed batch 713, total 356500
+Committed batch 714, total 357000
+Committed batch 715, total 357500
+Committed batch 716, total 358000
+Committed batch 717, total 358500
+Committed batch 718, total 359000
+Committed batch 719, total 359500
+Committed batch 720, total 360000
+Committed batch 721, total 360500
+Committed batch 722, total 361000
+Committed batch 723, total 361500
+Committed batch 724, total 362000
+Committed batch 725, total 362500
+Committed batch 726, total 363000
+Committed batch 727, total 363500
+Committed batch 728, total 364000
+Committed batch 729, total 364500
+Committed batch 730, total 365000
+Committed batch 731, total 365500
+Committed batch 732, total 366000
+Committed batch 733, total 366500
+Committed batch 734, total 367000
+Committed batch 735, total 367500
+Committed batch 736, total 368000
+Committed batch 737, total 368500
+Committed batch 738, total 369000
+Committed batch 739, total 369500
+Committed batch 740, total 370000
+Committed batch 741, total 370500
+Committed batch 742, total 371000
+Committed batch 743, total 371500
+Committed batch 744, total 372000
+Committed batch 745, total 372500
+Committed batch 746, total 373000
+Committed batch 747, total 373500
+Committed batch 748, total 374000
+Committed batch 749, total 374500
+Committed batch 750, total 375000
+Committed batch 751, total 375500
+Committed batch 752, total 376000
+Committed batch 753, total 376500
+Committed batch 754, total 377000
+Committed batch 755, total 377500
+Committed batch 756, total 378000
+Committed batch 757, total 378500
+Committed batch 758, total 379000
+Committed batch 759, total 379500
+Committed batch 760, total 380000
+Committed batch 761, total 380500
+Committed batch 762, total 381000
+Committed batch 763, total 381500
+Committed batch 764, total 382000
+Committed batch 765, total 382500
+Committed batch 766, total 383000
+Committed batch 767, total 383500
+Committed batch 768, total 384000
+Committed batch 769, total 384500
+Committed batch 770, total 385000
+Committed batch 771, total 385500
+Committed batch 772, total 386000
+Committed batch 773, total 386500
+Committed batch 774, total 387000
+Committed batch 775, total 387500
+Committed batch 776, total 388000
+Committed batch 777, total 388500
+Committed batch 778, total 389000
+Committed batch 779, total 389500
+Committed batch 780, total 390000
+Committed batch 781, total 390500
+Committed batch 782, total 391000
+Committed batch 783, total 391500
+Committed batch 784, total 392000
+Committed batch 785, total 392500
+Committed batch 786, total 393000
+Committed batch 787, total 393500
+Committed batch 788, total 394000
+Committed batch 789, total 394500
+Committed batch 790, total 395000
+Committed batch 791, total 395500
+Committed batch 792, total 396000
+Committed batch 793, total 396500
+Committed batch 794, total 397000
+Committed batch 795, total 397500
+Committed batch 796, total 398000
+Committed batch 797, total 398500
+Committed batch 798, total 399000
+Committed batch 799, total 399500
+Committed batch 800, total 400000
+Committed batch 801, total 400500
+Committed batch 802, total 401000
+Committed batch 803, total 401500
+Committed batch 804, total 402000
+Committed batch 805, total 402500
+Committed batch 806, total 403000
+Committed batch 807, total 403500
+Committed batch 808, total 404000
+Committed batch 809, total 404500
+Committed batch 810, total 405000
+Committed batch 811, total 405500
+Committed batch 812, total 406000
+Committed batch 813, total 406500
+Committed batch 814, total 407000
+Committed batch 815, total 407500
+Committed batch 816, total 408000
+Committed batch 817, total 408500
+Committed batch 818, total 409000
+Committed batch 819, total 409500
+Committed batch 820, total 410000
+Committed batch 821, total 410500
+Committed batch 822, total 411000
+Committed batch 823, total 411500
+Committed batch 824, total 412000
+Committed batch 825, total 412500
+Committed batch 826, total 413000
+Committed batch 827, total 413500
+Committed batch 828, total 414000
+Committed batch 829, total 414500
+Committed batch 830, total 415000
+Committed batch 831, total 415500
+Committed batch 832, total 416000
+Committed batch 833, total 416500
+Committed batch 834, total 417000
+Committed batch 835, total 417500
+Committed batch 836, total 418000
+Committed batch 837, total 418500
+Committed batch 838, total 419000
+Committed batch 839, total 419500
+Committed batch 840, total 420000
+Committed batch 841, total 420500
+Committed batch 842, total 421000
+Committed batch 843, total 421500
+Committed batch 844, total 422000
+Committed batch 845, total 422500
+Committed batch 846, total 423000
+Committed batch 847, total 423500
+Committed batch 848, total 424000
+Committed batch 849, total 424304
+Done. Updated 424304 callbacks (+ matching sm_sku).

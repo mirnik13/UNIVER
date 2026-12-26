@@ -1,0 +1,76 @@
+Задание 16. Node.JS: структура простейшего HTTP-сервера. Генерация ответа с кодом 404.
+
+=== ЗАПУСК ===
+
+1. Перейти в папку с программой.
+2. Выполнить: node index.js
+3. В консоли появится: "Сервер запущен: http://localhost:5000"
+
+=== ДЕМОНСТРАЦИЯ ===
+
+1. Открыть в браузере: http://localhost:5000/
+   Ответ: 200 OK, текст "Главная страница"
+
+2. Открыть: http://localhost:5000/any-page
+   Ответ: 404 Not Found, текст "404 Not Found"
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+HTTP — протокол прикладного уровня, stateless, работает по схеме request-response.
+Клиент инициирует соединение и отправляет запрос, сервер формирует ответ.
+
+Node.js — event-driven платформа: работа строится на событиях и callback-функциях.
+HTTP-сервер (http.Server) наследует EventEmitter.
+
+Структура простейшего HTTP-сервера на Node.js:
+
+1. Подключаем встроенный модуль http: require('http').
+
+2. Создаём сервер: http.createServer(callback).
+
+   Важно: createServer — это не просто «создание сервера», а подписка на событие request.
+   Запись
+     http.createServer((req, res) => { ... })
+   эквивалентна
+     const server = http.createServer();
+     server.on('request', (req, res) => { ... });
+
+   Когда клиент присылает HTTP-запрос, Node генерирует событие request,
+   event loop вызывает наш callback (слушатель события).
+
+   В callback передаются два объекта:
+   - req (Request) — входящий HTTP-запрос (метод, URL, заголовки);
+   - res (Response) — исходящий HTTP-ответ.
+
+   req и res — потоки (streams); у req тоже есть события data и end
+   (см. lab1/01-03.js), если нужно читать тело запроса.
+
+3. Внутри обработчика анализируем req.url и формируем ответ:
+   - res.writeHead(код, заголовки) — стартовая строка ответа и заголовки;
+   - res.end(тело) — тело ответа и завершение обработки запроса.
+
+4. server.listen(порт, callback) — сервер начинает прослушивать TCP-порт.
+   После успешного запуска срабатывает событие listening, вызывается callback.
+
+Коды состояния:
+- 200 — успешный ответ;
+- 404 — клиентская ошибка, ресурс не найден (серия 4xx).
+
+Заголовок Content-Type задаёт MIME-тип тела ответа (text/plain).
+
+Жизненный цикл запроса (из методички):
+1. Клиент устанавливает TCP-соединение (модуль http построен поверх net).
+2. Node получает HTTP-запрос, парсит его в объект req (IncomingMessage).
+3. Генерируется событие request — вызывается наш callback.
+4. В callback формируем res (ServerResponse): writeHead / end.
+5. Ответ уходит клиенту по TCP.
+
+Тестирование: браузер или AJAX (Fetch/XMLHttpRequest) — GET-запрос на сервер.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab1/01-02.js — минимальный HTTP-сервер: createServer, writeHead, end, listen
+- lab1/01-03.js — req как поток (data/end), разбор method/url/headers
+- lab2/app.js — обработчик request, req.url
+- lab7/m07-01.js — writeHTTP404 (404 Not Found)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 5.

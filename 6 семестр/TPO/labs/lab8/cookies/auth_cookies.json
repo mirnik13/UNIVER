@@ -1,0 +1,282 @@
+[
+    {
+        "domain": ".21vek.by",
+        "expiry": 1812699494,
+        "httpOnly": false,
+        "name": "directCrm-session",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "%7B%22deviceGuid%22%3A%224c7d58e1-f5e4-40de-8b69-8c8ecaac747d%22%7D"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675492,
+        "httpOnly": false,
+        "name": "consentMode",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "{%22ad_storage%22:%22granted%22%2C%22analytics_storage%22:%22granted%22%2C%22functionality_storage%22:%22granted%22}"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809697094,
+        "httpOnly": true,
+        "name": "refreshToken",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJqdGkiOiJmOTUzMmY0OC0xMmIwLTRiZDMtYTZmYy05NDI1MjAwYjMxMGIiLCJzdWIiOiIxMjk1NDUyMiIsImFubyI6MCwiaWF0IjoxNzc4MTM5NDkzLjE0MzM1MywicHJlbWl1bSI6MCwicm9sZSI6InBlcnNvbmFsIiwiZXhwIjoxODA5Njc1NDkzLjE0MzM1MywidmVyIjowLjF9.f53wuVMWmc3BY17LL7yOFGpKaTY1wuDZ0wFeQmuwBP0"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675494,
+        "httpOnly": false,
+        "name": "Settings[ft_split_group]",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "251"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675494,
+        "httpOnly": false,
+        "name": "_ym_d",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "value": "1778139494"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675492,
+        "httpOnly": false,
+        "name": "partner-cookies",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "{%22isFunctionalCookies%22:true%2C%22isAnalyticsCookies%22:true}"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1778211494,
+        "httpOnly": false,
+        "name": "_ym_isad",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "value": "2"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691492,
+        "httpOnly": false,
+        "name": "sbjs_current_add",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "fd%3D2026-05-07%2010%3A38%3A12%7C%7C%7Cep%3Dhttps%3A%2F%2Fwww.21vek.by%2F%7C%7C%7Crf%3D%28none%29"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691495,
+        "httpOnly": false,
+        "name": "sbjs_current",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "typ%3Dtypein%7C%7C%7Csrc%3D%28direct%29%7C%7C%7Cmdm%3D%28none%29%7C%7C%7Ccmp%3D%28none%29%7C%7C%7Ccnt%3D%28none%29%7C%7C%7Ctrm%3D%28none%29"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1806910694,
+        "httpOnly": false,
+        "name": "tmr_lvid",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "3e28d9a01348875800ef12543ac4e324"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1806910694,
+        "httpOnly": false,
+        "name": "tmr_lvidTS",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "1778139494680"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1812699493,
+        "httpOnly": false,
+        "name": "_ga",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "GA1.1.2089057838.1778139494"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1778141294,
+        "httpOnly": false,
+        "name": "_ym_visorc",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "value": "w"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675494,
+        "httpOnly": false,
+        "name": "blueID",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "77f36efb-8d08-4338-bb8a-04ba0e299bb6"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675495,
+        "httpOnly": false,
+        "name": "ajs_user_id",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "12954522"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691494,
+        "httpOnly": false,
+        "name": "popmechanic_sbjs_migrations",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "popmechanic_1418474375998%3D1%7C%7C%7C1471519752600%3D1%7C%7C%7C1471519752605%3D1"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691492,
+        "httpOnly": false,
+        "name": "sbjs_first",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "typ%3Dtypein%7C%7C%7Csrc%3D%28direct%29%7C%7C%7Cmdm%3D%28none%29%7C%7C%7Ccmp%3D%28none%29%7C%7C%7Ccnt%3D%28none%29%7C%7C%7Ctrm%3D%28none%29"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1778141295,
+        "httpOnly": false,
+        "name": "sbjs_session",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "pgs%3D2%7C%7C%7Ccpg%3Dhttps%3A%2F%2Fwww.21vek.by%2F"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675494,
+        "httpOnly": true,
+        "name": "Settings[u_source]",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "Q3FrZQ%3D%3D.BBIfFzcABhpBXwJGV0MfElkdUU0%3D"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675495,
+        "httpOnly": false,
+        "name": "ajs_anonymous_id",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "ddf1a6b3-a791-4da6-87da-dac422c8a6bc"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691492,
+        "httpOnly": false,
+        "name": "sbjs_migrations",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "1418474375998%3D1"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809697094,
+        "httpOnly": true,
+        "name": "accessToken",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjk1NDUyMiIsImFubyI6MCwiaWF0IjoxNzc4MTM5NDkzLjE0MzM1MywiZXhwIjoxNzc4MTQwMDkzLjE0MzM1MywidmVyIjowLjF9.8HfJ5kXd-5YvH3V4T-Wg0DgkSsCn5hkfnXSojEzwriU"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1809675494,
+        "httpOnly": false,
+        "name": "_ym_uid",
+        "path": "/",
+        "sameSite": "None",
+        "secure": true,
+        "value": "1778139494989077349"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1785915494,
+        "httpOnly": false,
+        "name": "_gcl_au",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "1.1.1631141894.1778139494"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1812699493,
+        "httpOnly": false,
+        "name": "_ga_KBL22GMK8D",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "GS2.1.s1778139493$o1$g0$t1778139493$j60$l0$h1622479699"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691495,
+        "httpOnly": false,
+        "name": "sbjs_udata",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "vst%3D1%7C%7C%7Cuip%3D%28none%29%7C%7C%7Cuag%3DMozilla%2F5.0%20%28Windows%20NT%2010.0%3B%20Win64%3B%20x64%29%20AppleWebKit%2F537.36%20%28KHTML%2C%20like%20Gecko%29%20HeadlessChrome%2F147.0.0.0%20Safari%2F537.36"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1812699494,
+        "httpOnly": false,
+        "name": "mindboxDeviceUUID",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "4c7d58e1-f5e4-40de-8b69-8c8ecaac747d"
+    },
+    {
+        "domain": ".21vek.by",
+        "expiry": 1793691492,
+        "httpOnly": false,
+        "name": "sbjs_first_add",
+        "path": "/",
+        "sameSite": "Lax",
+        "secure": false,
+        "value": "fd%3D2026-05-07%2010%3A38%3A12%7C%7C%7Cep%3Dhttps%3A%2F%2Fwww.21vek.by%2F%7C%7C%7Crf%3D%28none%29"
+    }
+]

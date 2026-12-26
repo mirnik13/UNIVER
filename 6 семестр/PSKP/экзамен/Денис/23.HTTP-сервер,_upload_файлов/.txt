@@ -1,0 +1,46 @@
+Задание 23. Node.JS: HTTP-сервер, upload файлов.
+
+=== ЗАПУСК ===
+
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ (браузер) ===
+
+http://localhost:5000/upload
+→ форма с выбором файла → Upload
+
+Ответ: File "имя.txt" uploaded
+Файл появится в папке static/
+
+Проверка (если есть задание 22): http://localhost:5000/files/имя.txt
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Upload — передача файла с клиента на сервер (POST).
+
+Форма: enctype="multipart/form-data" — иначе файл не отправится.
+Content-Type запроса: multipart/form-data; boundary=----...
+boundary — разделитель частей в теле (поля формы, файл). Вручную не парсят.
+
+Отличие от задания 20 (body urlencoded):
+- urlencoded: op=add&a=10, querystring.parse, boundary нет;
+- multipart: части разделены boundary, нужна библиотека (multiparty, formidable, multer в Express).
+
+multiparty.Form({ uploadDir: 'static' }) — парсит req (поток), сохраняет файл во временный путь.
+form.parse(req, callback) — fields (текстовые поля), files (загруженные файлы).
+fs.rename(tempPath, targetPath) — переименовываем в исходное имя файла.
+
+createServer(callback) = подписка на событие request.
+req передаётся в multiparty целиком — библиотека сама читает поток data/end.
+
+Если спросят про Express — multer middleware.
+Если спросят про безопасность — проверять имя файла, лимит размера, не перезаписывать системные пути.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — POST /upload, multiparty.Form, fs.rename в static/
+- lab8/form2.html — форма enctype="multipart/form-data", input type="file"
+- lab8/package.json — зависимость multiparty
+- задание 20 (.txt) — сравнение urlencoded vs multipart/boundary
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 12.

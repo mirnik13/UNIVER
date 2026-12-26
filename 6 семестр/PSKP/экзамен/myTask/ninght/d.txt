@@ -1,0 +1,95 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+
+// ---------- ОБРАБОТЧИК ВХОДЯЩИХ ЗАПРОСОВ ----------
+// Функция handler вызывается для каждого запроса
+const handler = (req, res) => {
+    // Проверяем, что метод запроса – POST
+    if (req.method !== 'POST') {
+        // Если метод не POST – возвращаем 405 Method Not Allowed
+        res.writeHead(405, { 'Content-Type': 'text/plain' });
+        return res.end('Method Not Allowed');
+    }
+
+    // Выводим в консоль значение заголовка Content-Type (для отладки)
+    console.log("Header: " + req.headers['content-type']);
+
+    // ---------- ЧТЕНИЕ ТЕЛА ЗАПРОСА ----------
+    // Переменная для накопления данных
+    let body = '';
+    req.on('data', chunk => body += chunk);   // собираем фрагменты
+
+    // Когда все данные получены
+    req.on('end', () => {
+        // Парсим тело как x-www-form-urlencoded с помощью URLSearchParams
+        // Создаём объект из пар ключ-значение
+        const fields = Object.fromEntries(new URLSearchParams(body));
+
+        // Отправляем успешный ответ (200) с JSON, содержащим распарсенные поля
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ fields }));
+    });
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+// Создаём сервер
+const server = http.createServer();
+
+// Слушаем порт 3024
+server.listen(3024, () => console.log('Server: http://localhost:3024 (POST x-www-form-urlencoded)'))
+      // Обработчик ошибок (например, порт занят)
+      .on('error', (e) => console.log('Error:', e.code))
+      // Назначаем обработчик запросов
+      .on('request', handler);
+
+---------------------------------------------------
+
+// Подключаем встроенный модуль http для отправки HTTP-запросов
+const http = require('http');
+
+// ---------- ПОДГОТОВКА ДАННЫХ ДЛЯ ОТПРАВКИ ----------
+// Формируем строку в формате x-www-form-urlencoded
+// Ключи и значения разделены '=', пары разделены '&'
+const postData = 'name=Alice&age=30&city=Moscow';
+
+// ---------- НАСТРОЙКА ОПЦИЙ ЗАПРОСА ----------
+const options = {
+    hostname: 'localhost',   // адрес сервера
+    port: 3024,              // порт, на котором слушает сервер
+    path: '/',               // путь (корневой)
+    method: 'POST',          // метод POST
+    headers: {
+        // Указываем тип содержимого – данные формы в URL-кодировке
+        'Content-Type': 'application/x-www-form-urlencoded',
+        // Content-Length – размер тела в байтах (обязательный для POST)
+        'Content-Length': Buffer.byteLength(postData)
+    }
+};
+
+// ---------- ОТПРАВКА ЗАПРОСА ----------
+// Создаём HTTP-запрос с опциями и обработчиком ответа
+const req = http.request(options, (res) => {
+    // Переменная для накопления тела ответа
+    let data = '';
+
+    // Событие 'data' – каждый фрагмент ответа добавляем в строку
+    res.on('data', chunk => data += chunk);
+
+    // Событие 'end' – ответ полностью получен
+    res.on('end', () => {
+        // Выводим статус и парсим JSON-ответ от сервера
+        console.log(res.statusCode, JSON.parse(data));
+    });
+});
+
+// ---------- ОТПРАВКА ТЕЛА ЗАПРОСА ----------
+// Записываем данные в тело запроса
+req.write(postData);
+// Завершаем отправку (сигнализируем, что больше данных не будет)
+req.end();
+
+// ---------- ОБРАБОТКА ОШИБОК ----------
+// Если при отправке произошла ошибка (например, сервер недоступен)
+req.on('error', (err) => {
+    console.error('Request error:', err.message);
+});

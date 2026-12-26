@@ -1,0 +1,84 @@
+Задание 45. Node.JS: http-сервер, Sequelize-запросы к SQL-СУБД.
+
+get
+http://localhost:5000/api/faculties
+Post
+Body
+raw → JSON
+{
+  "faculty": "EXAM",
+  "faculty_name": "Exam Faculty"
+}
+put
+{
+  "faculty": "EXAM",
+  "faculty_name": "Updated Name"
+}
+delete
+http://localhost:5000/api/faculties/EXAM
+=== БД ===
+
+Та же Docker-БД, что в задании 38: exam/38.../docker → docker compose up -d
+
+SQL-схема таблицы FACULTY — exam/38.../docker/init.sql (CREATE TABLE).
+Sequelize-модель (маппинг JS ↔ SQL) — model.js (как lab18_2/18-02m.js).
+
+=== ЗАПУСК ===
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+GET:
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties
+  CMD:        curl http://localhost:5000/api/faculties
+  Bash:       curl http://localhost:5000/api/faculties
+
+POST:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Exam Faculty\"}"
+  CMD:        curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Exam Faculty\"}"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"faculty":"EXAM","faculty_name":"Exam Faculty"}'
+
+PUT:
+  PowerShell: curl.exe --% -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Updated Name\"}"
+  CMD:        curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Updated Name\"}"
+  Bash:       curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"faculty":"EXAM","faculty_name":"Updated Name"}'
+
+
+curl.exe -X DELETE http://localhost:5000/api/faculties/EXAM111
+Поля модели в camelCase (faculty, faculty_name), в таблице — FACULTY, FACULTY_NAME (field: 'FACULTY').
+
+400 Bad Request — битый JSON (POST/PUT):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{broken"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{broken'
+
+405 Method Not Allowed — GET на /api/faculties/EXAM (только DELETE):
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties/EXAM
+  Bash:       curl http://localhost:5000/api/faculties/EXAM
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Sequelize — ORM: модель вместо сырого SQL.
+
+new Sequelize(db, user, pass, { dialect: 'mssql' }) → authenticate().
+
+model.js: Faculty.init(...) — маппинг полей JS ↔ колонки SQL (field: 'FACULTY', tableName: 'FACULTY').
+index.js подключает модель: require('./model').ORM(sequelize).
+
+GET: Faculty.findAll()
+POST: Faculty.create(body)
+PUT: Faculty.update(..., { where }) + findByPk
+
+Отличие от 38–41: не пишем INSERT/UPDATE строками, работаем через модель.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab18_2/18-01.js — Sequelize + HTTP CRUD
+- lab18_2/18-02m.js — Faculty.init, field/tableName
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 45.

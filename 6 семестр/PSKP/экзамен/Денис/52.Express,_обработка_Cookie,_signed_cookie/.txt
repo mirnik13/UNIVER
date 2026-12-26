@@ -1,0 +1,60 @@
+Задание 52. Node.JS: Express — Cookie и signed cookie.
+
+=== ЗАПУСК ===
+npm install
+node index.js
+postman
+get
+http://localhost:5000/set-cookies
+get
+http://localhost:5000/read-cookies
+get
+http://localhost:5000/clear-cookies
+(в Postman: вкладка Cookies — сохраняются автоматически)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl.
+
+1. Установить cookie:
+  PowerShell: curl.exe --% http://localhost:5000/set-cookies
+  CMD:        curl http://localhost:5000/set-cookies
+  Bash:       curl http://localhost:5000/set-cookies
+
+2. Прочитать (curl сохраняет cookie в файл -c/-b):
+  PowerShell: curl.exe --% -c cookies.txt http://localhost:5000/set-cookies
+  CMD:        curl -c cookies.txt http://localhost:5000/set-cookies
+  Bash:       curl -c cookies.txt http://localhost:5000/set-cookies
+
+  PowerShell: curl.exe --% -b cookies.txt http://localhost:5000/read-cookies
+  CMD:        curl -b cookies.txt http://localhost:5000/read-cookies
+  Bash:       curl -b cookies.txt http://localhost:5000/read-cookies
+
+Ответ read-cookies:
+{"cookies":{"user":"test"},"signedCookies":{"role":"guest"}}
+
+3. Удалить:
+  PowerShell: curl.exe --% -b cookies.txt http://localhost:5000/clear-cookies
+  CMD:        curl -b cookies.txt http://localhost:5000/clear-cookies
+  Bash:       curl -b cookies.txt http://localhost:5000/clear-cookies
+
+405 Method Not Allowed — POST вместо GET:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/set-cookies
+  Bash:       curl -X POST http://localhost:5000/set-cookies
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Cookie — данные сервера в браузере: Set-Cookie в ответе, Cookie в запросе.
+
+cookie-parser — middleware: парсит заголовок Cookie → req.cookies.
+
+Signed cookie: res.cookie('role', value, { signed: true }) — подпись секретом (cookieParser('1111')).
+Читается из req.signedCookies; подделка без секрета не пройдёт проверку.
+
+Обычное cookie — req.cookies; подписанное — req.signedCookies.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab21_5/21-03.js — session + cookie (forms auth)
+- методичка, вопрос 40 — cookie-parser, signed cookie
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 52.

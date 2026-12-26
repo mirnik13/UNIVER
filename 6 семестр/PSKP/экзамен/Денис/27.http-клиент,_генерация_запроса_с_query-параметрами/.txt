@@ -1,0 +1,31 @@
+Задание 27. Node.JS: http-клиент, генерация запроса с query-параметрами.
+
+=== ЗАПУСК ===
+
+1. Сервер: exam/19.HTTP-сервер, обработка query-параметров → node index.js
+2. Клиент: node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Вывод: 200 Result: 15
+
+path: '/calc?op=add&a=10&b=5' — query-параметры после «?».
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Query-параметры клиент передаёт в options.path после «?».
+Формат: key=value&key2=value2 (как x-www-form-urlencoded в URL).
+
+Альтернатива — querystring.stringify + url.format:
+  querystring.stringify({ op: 'add', a: 10, b: 5 }) → op=add&a=10&b=5
+
+http.request → callback на res → res.on('data'/'end').
+
+Симметрия с заданием 19: сервер url.parse(req.url, true).query.
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/19... — сервер /calc?op=&a=&b=
+- lab8/08-00.js — GET /parameter?x=&y= (серверная сторона)
+- lab3/task2/03-02.js — /fact?k= (query на сервере)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 14; билет 27.

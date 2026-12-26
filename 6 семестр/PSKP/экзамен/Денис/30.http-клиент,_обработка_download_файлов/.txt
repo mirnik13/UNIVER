@@ -1,0 +1,34 @@
+Задание 30. Node.JS: http-клиент, обработка download файлов.
+
+=== ЗАПУСК ===
+
+1. Сервер: exam/22.HTTP-сервер, download файлов → node index.js
+2. Клиент: node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Файл downloaded_sample.txt появится в папке клиента.
+Содержимое совпадает с exam/22.../static/sample.txt.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Download на клиенте — GET-запрос, тело ответа сохраняем в файл.
+
+res — поток (IncomingMessage). res.pipe(fs.createWriteStream(...)) —
+потоковая запись на диск, файл не держим целиком в памяти.
+
+fs.createWriteStream — запись в файл.
+file.on('finish') — запись завершена.
+
+Симметрия с заданием 22: сервер createReadStream → pipe(res), клиент res → pipe(file).
+
+Альтернатива — собрать res.on('data') и fs.writeFile (для маленьких файлов).
+
+http.get(url, callback) — сокращение для GET, но http.request универсальнее.
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/22... — сервер GET /files/filename
+- lab8/08-00.js — серверная отдача файла, pipe(res)
+- lab11/11-01.js — pipe между потоками (WebSocket, аналогия)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 19; билет 30.

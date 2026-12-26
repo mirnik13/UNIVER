@@ -1,0 +1,144 @@
+openapi: 3.0.3
+info:
+  title: Celebrities API (GO11_01)
+  description: REST CRUD для коллекции Celebrities 
+  version: "1.0"
+servers:
+  - url: http://localhost:3000
+    description: Локальный сервер
+paths:
+  /Celebrities/All:
+    get:
+      operationId: getAllCelebrities
+      summary: Получить всю коллекцию
+      tags: [Celebrities]
+      responses:
+        "200":
+          description: Список знаменитостей
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Celebrity"
+        "500":
+          description: Внутренняя ошибка сервера
+  /Celebrities/{id}:
+    get:
+      operationId: getCelebrityById
+      summary: Получить элемент по Id
+      tags: [Celebrities]
+      parameters:
+        - $ref: "#/components/parameters/CelebrityId"
+      responses:
+        "200":
+          description: Элемент найден
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Celebrity"
+        "404":
+          description: Элемент не найден
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: Element not found
+    put:
+      operationId: updateCelebrity
+      summary: Изменить элемент
+      tags: [Celebrities]
+      parameters:
+        - $ref: "#/components/parameters/CelebrityId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CelebrityUpdate"
+      responses:
+        "200":
+          description: Элемент обновлён
+          content:
+            text/plain:
+              schema:
+                type: string
+        "400":
+          description: Некорректный запрос
+        "404":
+          description: Элемент не найден
+    delete:
+      operationId: deleteCelebrity
+      summary: Удалить элемент
+      tags: [Celebrities]
+      parameters:
+        - $ref: "#/components/parameters/CelebrityId"
+      responses:
+        "200":
+          description: Элемент удалён
+          content:
+            text/plain:
+              schema:
+                type: string
+        "404":
+          description: Элемент не найден
+  /Celebrities:
+    post:
+      operationId: createCelebrity
+      summary: Добавить элемент
+      tags: [Celebrities]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Celebrity"
+      responses:
+        "201":
+          description: Элемент создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Celebrity"
+        "400":
+          description: Некорректный запрос
+        "409":
+          description: Дубликат Id
+          content:
+            text/plain:
+              schema:
+                type: string
+                example: "Conflict: Duplicate Id"
+components:
+  parameters:
+    CelebrityId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int32
+  schemas:
+    Celebrity:
+      type: object
+      required: [id, fullName, nationality, reqPhotoPath]
+      properties:
+        id:
+          type: integer
+          format: int32
+        fullName:
+          type: string
+        nationality:
+          type: string
+        reqPhotoPath:
+          type: string
+    CelebrityUpdate:
+      type: object
+      required: [fullName, nationality, reqPhotoPath]
+      properties:
+        fullName:
+          type: string
+        nationality:
+          type: string
+        reqPhotoPath:
+          type: string

@@ -1,0 +1,74 @@
+16.	Node.JS:  структура простейшего HTTP-сервера. Генерация ответа с кодом 404. (first)
+
+17.	Node.JS:  HTTP-сервер, маршрутизация. Обработка GET, POST, PUT и DELETE-запросов. Генерация ответа с кодом 405.
+(second)
+
+18.	Node.JS:  HTTP-сервер, обработка route(uri)-параметров.  (third)
+26.	Node.JS: http-клиент: генерация запроса с route-параметрами. (third)
+
+19.	Node.JS:  HTTP-сервер, обработка query-параметров.  (fourth)
+27.	Node.JS: http-клиент: генерация запроса с query-параметрами. (fourth)
+
+20.	Node.JS:  HTTP-сервер, обработка body-параметров.  (fifth)
+28.	Node.JS: http-клиент: генерация запроса с body-параметрами. (fifth)
+
+21.	Node.JS:  HTTP-сервер, обработка json-сообщения (в запросе и ответе).  (sixth)
+29.	Node.JS: http-клиент: генерация POST-запроса c json-сообщением.  (sixth)
+
+22.	Node.JS:  HTTP-сервер, download фалов.  (seventh)
+30.	Node.JS: http-клиент:  обработка download–файлов. (seventh)
+
+23.	Node.JS:  HTTP-сервер, upload фалов.  (eighth)
+31.	Node.JS: http-клиент:  отправка upload–файлов. (eighth)
+
+24.	Node.JS:  обработка POST-запроса с content-type: x-www-form-urlencoded. (ningth)
+
+25.	Node.JS:  обработка POST-запроса с content-type: multipart/form-data. (tenth)
+
+32.	Node.JS: http-сервер:  применение стандартного ввода и стандартного вывода.  (eleventh)
+
+33.	Node.JS: WebSocket: разработка простейшего приложения: web-browser и WebSocket-сервер.    (twelve)
+
+34.	Node.JS: WebSocket: разработка простейшего приложения: WebSocket-client и WebSocket-сервер. Процедура ping/pong.  (thirteen)
+
+35.	Node.JS: WebSocket: разработка простейшего приложения: WebSocket-client и широковещательный WebSocket-сервер. (fourteen)
+
+36.	Node.JS: WebSocket: разработка клиента и сервера с пересылкой json-сообщений. (fifteen)
+
+37.	Node.JS: WebSocket: разработка RPC-сервера. (sixteen)
+
+38.	Node.JS: http-сервер: разработка сервера, выполняющего GET/SELECT-запросы к SQL-базе данных. (seventeen)
+
+39.	Node.JS: http-сервер: разработка сервера, выполняющего POST/INSERT-запросы к SQL-базе данных. (eighteen)
+
+40.	Node.JS: http-сервер: разработка сервера, выполняющего PUT/UPDATE-запросы к SQL-базе данных. (ninteen)
+
+41.	Node.JS: http-сервер: разработка сервера, выполняющего DELETE/DELETE-запросы к SQL-базе данных. (twenty)
+
+42.	Node.JS: http-сервер: разработка сервера, выполняющего –запросы (читать, писать, изменять) к NoSQL-базе данных (Mongo DB). (twentyone)
+
+43.	Node.JS: http-сервер: разработка сервера, обрабатывающего GraphQL-запросы (query и mutation). (twentytwo)
+
+44.	Node.JS: http-сервер: разработка сервера выполняющего запросы (читать, писать, изменять) к СУБД Redis. (twentythree) (запуск сервера)
+
+45.	Node.JS: http-сервер: разработка сервера выполняющего Sequelize-запросы (читать, писать, изменять) к SQL-СУБД. (twentyfour)
+
+46.	Node.JS: Express: применение middleware, маршрутизация, шаблоны маршрутов. (twentyfifth)
+
+47.	Node.JS: Express: обработка route (uri)-параметров. (twentyseven)
+
+48.	Node.JS: Express: http-сервер: обработка query-параметров. (twentyeight)
+
+49.	Node.JS: Express: http-сервер: обработка body-параметров (content-type: x-www-form-urlencoded.) POST-запроса. (twentyninht)
+
+50.	Node.JS: Express: http-сервер: обработка json-сообщений (content-type: application/json). (30)
+
+51.	Node.JS: Express: http-сервер: download статических файлов. (31)
+
+52.	Node.JS: Express: http-сервер:  обработка Cookie, signed cookie.  (32)
+
+53.	Node.JS: Express: http-сервер:  переадресация (status: 301,307). (33)
+
+54.	Node.JS: Nest.JS: http-сервер: модуль, контроллер, сервис, фильтр. (snestjs)
+
+55.	Node.JS: Nest.JS: http-сервер: модуль, контроллер, сервис (с применением TypeORM). (nestjstype)

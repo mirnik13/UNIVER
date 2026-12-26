@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <title>Lab10 — Объёмы криптотекстов</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .chart-box { position: relative; height: 360px; margin-bottom: 2rem; }
+        .metric-card { border: 1px solid #dee2e6; border-radius: 0.5rem; padding: 1rem; height: 100%; }
+        .metric-value { font-size: 1.5rem; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="container py-4">
+    <ul class="nav justify-content-center mb-4">
+        <li class="nav-item"><a class="nav-link" href="/rsa">RSA</a></li>
+        <li class="nav-item"><a class="nav-link" href="/el-gamal">Эль-Гамаля</a></li>
+        <li class="nav-item"><a class="nav-link active" href="/compare">Объёмы и графики</a></li>
+    </ul>
+
+    <h2 class="text-center mb-3">Относительное изменение объёмов криптотекстов</h2>
+    <p class="text-center text-muted">
+        Сравнение для одного открытого текста: RSA (2048 бит), Эль-Гамаль (p=<%= p %>, g=<%= g %>, x=<%= x %>).
+        Объём в байтах; относительное изменение: (C − P) / P × 100%.
+    </p>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+        <div class="alert alert-danger"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/compare" class="mb-4">
+        <div class="mb-3">
+            <label for="message" class="form-label">Сообщение для анализа</label>
+            <textarea id="message" name="message" class="form-control" rows="2" required><%= message %></textarea>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label for="p" class="form-label">p</label>
+                <input id="p" name="p" type="number" class="form-control" value="<%= p %>" required>
+            </div>
+            <div class="col-md-4">
+                <label for="g" class="form-label">g</label>
+                <input id="g" name="g" type="number" class="form-control" value="<%= g %>" required>
+            </div>
+            <div class="col-md-4">
+                <label for="x" class="form-label">x</label>
+                <input id="x" name="x" type="number" class="form-control" value="<%= x %>" required>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Построить графики</button>
+    </form>
+
+    <% const main = samples[samples.length - 1]; %>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="metric-card">
+                <h5>RSA</h5>
+                <p class="mb-1">Открытый текст: <span class="metric-value"><%= main.rsa.plaintextBytes %></span> байт</p>
+                <p class="mb-1">Криптотекст: <span class="metric-value"><%= main.rsa.ciphertextBytes %></span> байт</p>
+                <p class="mb-0 text-primary">Относительное изменение: <strong><%= main.rsa.relativeChangePercent.toFixed(2) %>%</strong>
+                    (коэфф. <%= main.rsa.expansionRatio.toFixed(2) %>)</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="metric-card">
+                <h5>Эль-Гамаль</h5>
+                <p class="mb-1">Открытый текст: <span class="metric-value"><%= main.elGamal.plaintextBytes %></span> байт</p>
+                <p class="mb-1">Криптотекст: <span class="metric-value"><%= main.elGamal.ciphertextBytes %></span> байт</p>
+                <p class="mb-0 text-success">Относительное изменение: <strong><%= main.elGamal.relativeChangePercent.toFixed(2) %>%</strong>
+                    (коэфф. <%= main.elGamal.expansionRatio.toFixed(2) %>)</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="volumeBarChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <canvas id="relativeChangeChart"></canvas>
+    </div>
+    <div class="chart-box">
+        <canvas id="ciphertextGrowthChart"></canvas>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-sm">
+            <thead>
+            <tr>
+                <th>Фрагмент</th>
+                <th>P, байт</th>
+                <th>RSA C, байт</th>
+                <th>RSA Δ%,</th>
+                <th>El-Gamal C, байт</th>
+                <th>El-Gamal Δ%</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% samples.forEach(function(s) { %>
+                <tr>
+                    <td><%= s.label %> — «<%= s.message %>»</td>
+                    <td><%= s.rsa.plaintextBytes %></td>
+                    <td><%= s.rsa.ciphertextBytes %></td>
+                    <td><%= s.rsa.relativeChangePercent.toFixed(2) %></td>
+                    <td><%= s.elGamal.ciphertextBytes %></td>
+                    <td><%= s.elGamal.relativeChangePercent.toFixed(2) %></td>
+                </tr>
+            <% }); %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+    const samples = <%- JSON.stringify(samples) %>;
+    const main = samples[samples.length - 1];
+
+    const labels = samples.map(s => s.label);
+
+    new Chart(document.getElementById('volumeBarChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Открытый текст', 'RSA', 'Эль-Гамаль'],
+            datasets: [{
+                label: 'Объём, байт (полное сообщение)',
+                data: [
+                    main.rsa.plaintextBytes,
+                    main.rsa.ciphertextBytes,
+                    main.elGamal.ciphertextBytes
+                ],
+                backgroundColor: ['#6c757d', '#0d6efd', '#198754']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: { display: true, text: 'Объёмы открытого и закрытого текстов' }
+            },
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'байт' } } }
+        }
+    });
+
+    new Chart(document.getElementById('relativeChangeChart'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'RSA — относительное изменение, %',
+                    data: samples.map(s => s.rsa.relativeChangePercent),
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    tension: 0.2
+                },
+                {
+                    label: 'Эль-Гамаль — относительное изменение, %',
+                    data: samples.map(s => s.elGamal.relativeChangePercent),
+                    borderColor: '#198754',
+                    backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                    tension: 0.2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: { display: true, text: 'Относительное изменение объёма криптотекста' }
+            },
+            scales: { y: { title: { display: true, text: '(C − P) / P × 100%' } } }
+        }
+    });
+
+    new Chart(document.getElementById('ciphertextGrowthChart'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'RSA — криптотекст, байт',
+                    data: samples.map(s => s.rsa.ciphertextBytes),
+                    borderColor: '#0d6efd',
+                    tension: 0.2
+                },
+                {
+                    label: 'Эль-Гамаль — криптотекст, байт',
+                    data: samples.map(s => s.elGamal.ciphertextBytes),
+                    borderColor: '#198754',
+                    tension: 0.2
+                },
+                {
+                    label: 'Открытый текст, байт',
+                    data: samples.map(s => s.rsa.plaintextBytes),
+                    borderColor: '#6c757d',
+                    borderDash: [6, 4],
+                    tension: 0.2
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: { display: true, text: 'Рост объёма криптотекста при увеличении сообщения' }
+            },
+            scales: { y: { beginAtZero: true, title: { display: true, text: 'байт' } } }
+        }
+    });
+</script>
+</body>
+</html>

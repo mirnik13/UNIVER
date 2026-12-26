@@ -1,0 +1,17 @@
+{
+  "name": "lab18",
+  "version": "1.0.0",
+  "main": "18-01.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "fs": "^0.0.1-security",
+    "sequelize": "^6.37.5",
+    "tedious": "^18.6.1"
+  }
+}

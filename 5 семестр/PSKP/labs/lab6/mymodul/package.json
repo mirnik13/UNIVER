@@ -1,0 +1,17 @@
+{
+  "name": "miron-lab6",
+  "version": "1.0.1",
+  "description": "Мой модуль для лабораторной",
+  "main": "m0603-Miron.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "pskp"
+  ],
+  "author": "Никита Мирон",
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^7.0.11"
+  }
+}

@@ -1,0 +1,51 @@
+// Подключаем Express
+const express = require('express');
+const app = express();
+
+// ---------- МАРШРУТЫ С РЕДИРЕКТАМИ ----------
+
+// 1. Постоянное перенаправление (301 Moved Permanently)
+//    При GET /permanent сервер возвращает статус 301 и заголовок Location: /target1.
+//    Браузер запоминает этот редирект и в следующий раз сразу идёт на /target1.
+app.get('/permanent', (req, res) => {
+    res.redirect(301, '/target1');
+});
+
+// 2. Временное перенаправление (307 Temporary Redirect)
+//    При GET /temporary сервер возвращает статус 307 и заголовок Location: /target2.
+//    Браузер НЕ кеширует этот редирект и каждый раз сначала запрашивает /temporary.
+app.get('/temporary', (req, res) => {
+    res.redirect(307, '/target2');
+});
+
+// ---------- ЦЕЛЕВЫЕ СТРАНИЦЫ (конечные точки) ----------
+
+// Страница, на которую ведёт постоянный редирект
+app.get('/target1', (req, res) => {
+    res.send('Target page1');
+});
+
+// Страница, на которую ведёт временный редирект
+app.get('/target2', (req, res) => {
+    res.send('Target page2');
+});
+
+// ---------- ОБРАБОТКА 405 И 404 ----------
+
+// Список существующих путей (для различения 405 и 404)
+const redirectRoutes = ['/permanent', '/temporary', '/target1', '/target2'];
+
+// Этот middleware срабатывает, если ни один из маршрутов выше не обработал запрос.
+// Он проверяет, есть ли запрошенный путь в списке существующих.
+app.use((req, res) => {
+    // Если путь существует, но метод не поддерживается (например, POST /permanent) – 405
+    if (redirectRoutes.includes(req.path)) {
+        res.status(405).send('405 Method Not Allowed');
+    } else {
+        // Если пути нет вообще – 404 Not Found
+        res.status(404).send('404 Not Found');
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+app.listen(5000, () => console.log('http://localhost:5000/permanent'));

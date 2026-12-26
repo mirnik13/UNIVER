@@ -1,0 +1,51 @@
+# Примеры запросов для GraphiQL (http://localhost:3000/graphql)
+
+# Вся коллекция
+query All {
+  celebrities {
+    id
+    fullName
+    nationality
+    reqPhotoPath
+  }
+}
+
+# Один элемент
+query One {
+  celebrity(id: 1) {
+    id
+    fullName
+    nationality
+    reqPhotoPath
+  }
+}
+
+# Добавить
+mutation Create {
+  createCelebrity(input: {
+    id: 10
+    fullName: "test1"
+    nationality: "RU"
+    reqPhotoPath: "/photos/test.jpg"
+  }) {
+    id
+    fullName
+  }
+}
+
+# Изменить
+mutation Update {
+  updateCelebrity(
+    id: 10
+    input: {
+      fullName: "test1"
+      nationality: "US"
+      reqPhotoPath: "/photos/test.jpg"
+    }
+  )
+}
+
+# Удалить
+mutation Delete {
+  deleteCelebrity(id: 10)
+}

@@ -1,0 +1,75 @@
+Задание 21. Node.JS: HTTP-сервер, обработка json-сообщения (в запросе и ответе).
+
+=== ЗАПУСК ===
+
+node index.js
+В Postman: POST, URL /calc, Body → raw → JSON:
+{"op":"add","a":10,"b":5}
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+POST /calc (ответ: {"op":"add","a":10,"b":5,"result":15}):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10,\"b\":5}"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10,\"b\":5}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"add","a":10,"b":5}'
+
+400 Bad Request — пустое body:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json"
+
+400 Bad Request — не все поля:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"add","a":10}'
+
+400 Bad Request — a или b не число:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":\"ten\",\"b\":5}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"add","a":"ten","b":5}'
+
+400 Bad Request — битый JSON:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{broken"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{broken"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{broken'
+
+404 Not Found — неизвестная операция:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"pow\",\"a\":2,\"b\":3}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"pow","a":2,"b":3}'
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/calc
+  Bash:       curl http://localhost:5000/calc
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+В Postman: POST, URL /calc, Body → raw → JSON:
+{"op":"add","a":10,"b":5}
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+JSON — текстовый формат обмена данными (JavaScript Object Notation).
+Content-Type: application/json — клиент и сервер договорились, что тело в JSON.
+
+Отличие от задания 20 (body-параметры):
+- x-www-form-urlencoded: op=add&a=10&b=5 → querystring.parse(body)
+- JSON: {"op":"add","a":10,"b":5} → JSON.parse(body)
+
+Node.js JSON сам не парсит — как и form-body, собираем поток:
+- req.on('data') — фрагменты тела;
+- req.on('end') — тело собрано, вызываем JSON.parse(body).
+
+Ответ тоже JSON: JSON.stringify({...}) + заголовок Content-Type: application/json.
+
+createServer(callback) = подписка на событие request (EventEmitter).
+
+Если спросят про Content-Type — без заголовка клиент может отправить данные, но сервер/клиент могут неверно интерпретировать формат.
+Если спросят про безопасность — try/catch при JSON.parse, ограничение размера body (DoS).
+Если спросят про Express — там express.json() middleware делает то же автоматически.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — POST /json, JSON.parse(body), JSON.stringify в ответе
+- lab9/server.js — POST /task4/calc, JSON в теле запроса и ответе
+- lab3/task2/03-02.js — JSON-ответ (writeHead + JSON.stringify)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 11.

@@ -1,0 +1,7 @@
+curl http://localhost:3000/items
+
+curl http://localhost:3000/items/1
+
+curl -X POST http://localhost:3000/items -H "Content-Type: application/json" -d "{\"name\":\"New Item\"}"
+
+curl http://localhost:3000/items/999

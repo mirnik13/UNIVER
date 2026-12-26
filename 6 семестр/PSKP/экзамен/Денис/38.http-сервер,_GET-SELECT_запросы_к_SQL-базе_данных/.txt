@@ -1,0 +1,62 @@
+Задание 38. Node.JS: http-сервер, GET/SELECT к SQL-базе данных.
+http://localhost:5000/api/faculties и постман и браузер
+=== БД (Docker, взять на экзамен) ===
+
+Нужен Docker Desktop. Только папка docker/ — там compose и init.sql (не index.js).
+
+Set-Location "...\38.http-сервер, GET-SELECT...\docker"
+docker compose up -d
+
+Подождать ~30–60 сек (первый старт дольше). init.sql накатывается автоматически.
+
+Проверка (из docker/):
+docker compose logs init
+docker compose exec mssql /opt/mssql-tools18/bin/sqlcmd -S localhost -U EXAM_PSKP -P 1111 -d EXAM_PSKP -Q "SELECT * FROM FACULTY" -C
+
+Остановка: docker compose down
+Сброс БД: docker compose down -v
+
+=== ЗАПУСК приложения ===
+
+index.js — в родительской папке задания (на уровень выше docker/):
+
+Set-Location "...\38.http-сервер, GET-SELECT запросы к SQL-базе данных"
+
+Один раз: npm install
+
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+http://localhost:5000/api/faculties
+
+Ответ: JSON-массив строк из SELECT * FROM FACULTY
+
+405 Method Not Allowed — POST вместо GET:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties
+  Bash:       curl -X POST http://localhost:5000/api/faculties
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+REST: GET — чтение данных. SQL: SELECT.
+
+mssql.ConnectionPool — пул соединений с SQL Server.
+pool.request().query('SELECT ...', callback) — выполнение запроса.
+result.recordset — массив строк результата.
+
+Ответ: JSON.stringify(recordset), Content-Type: application/json.
+
+Сервер слушает порт только после успешного подключения к БД.
+
+На экзамене: «БД в Docker, docker compose up, init.sql создаёт EXAM_PSKP и FACULTY».
+
+=== ЛАБЫ (на что сослаться) ===
+- lab14/14-01.js — GET /api/faculties, SELECT * FROM FACULTY
+- lab14/10.sql — схема таблицы FACULTY
+- lab5/05-01.js — in-memory DB (упрощённый аналог SELECT)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 38.

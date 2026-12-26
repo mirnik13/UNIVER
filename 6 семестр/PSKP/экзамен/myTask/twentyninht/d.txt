@@ -1,0 +1,103 @@
+// Подключаем Express для создания веб-сервера
+const express = require('express');
+// Подключаем встроенный модуль path для работы с путями к файлам
+const path = require('path');
+// Создаём экземпляр приложения Express
+const app = express();
+
+// ---------- НАСТРОЙКА MIDDLEWARE ДЛЯ ПАРСИНГА ФОРМ ----------
+// express.urlencoded() – встроенный middleware, который извлекает данные из тела POST-запроса
+// с Content-Type: application/x-www-form-urlencoded и помещает их в req.body
+// { extended: true } позволяет парсить вложенные объекты (использует библиотеку qs)
+app.use(express.urlencoded({ extended: true }));
+
+// ---------- МАРШРУТ: ОТОБРАЖЕНИЕ HTML-ФОРМЫ ----------
+// GET /submit – отдаёт статический HTML-файл с формой для ввода данных
+// res.sendFile() отправляет файл с указанным абсолютным путём
+// path.join(__dirname, 'index.html') – формирует путь к файлу index.html в папке проекта
+app.get('/submit', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// ---------- МАРШРУТ: ОБРАБОТКА ДАННЫХ ФОРМЫ ----------
+// POST /submit – принимает данные, отправленные формой (x-www-form-urlencoded)
+app.post('/submit', (req, res) => {
+    // Выводим заголовок Content-Type в консоль для отладки (обычно application/x-www-form-urlencoded)
+    console.log('Content-Type:', req.headers['content-type']);
+    // Извлекаем поля name, age, email из req.body (заполняется middleware выше)
+    const { name, age, email } = req.body;
+
+    // Проверяем, что все три поля присутствуют (не пустые)
+    if (!name || !age || !email) {
+        // Если какое-то поле отсутствует – возвращаем 400 Bad Request с JSON-ошибкой
+        return res.status(400).json({ error: 'Missing required fields: name, age, email' });
+    }
+
+    // Если все поля заполнены – отправляем успешный ответ 200 с JSON, содержащим полученные данные
+    res.status(200).json({
+        message: 'Data received',
+        data: { name, age, email }
+    });
+});
+
+// ---------- ОБРАБОТКА 404 ДЛЯ ВСЕХ ОСТАЛЬНЫХ МАРШРУТОВ ----------
+// Этот middleware срабатывает, если ни один из предыдущих маршрутов не обработал запрос
+app.use((req, res) => {
+    res.status(404).json({ error: 'Not Found' });
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+const PORT = 5000;
+app.listen(PORT, () => console.log(`Сервер запущен на http://localhost:5000/submit`));
+
+
+==============================================================
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отправка данных</title>
+    <!--
+        Эта HTML-страница является клиентской частью для демонстрации отправки данных
+        в формате application/x-www-form-urlencoded на сервер Express.
+        Она содержит форму, которая отправляет POST-запрос на /submit.
+    -->
+</head>
+<body>
+    <h2>Отправить данные (x-www-form-urlencoded)</h2>
+
+    <!--
+        Форма:
+          - method="POST" – данные отправляются методом POST.
+          - action="/submit" – данные отправляются на маршрут /submit сервера.
+          - enctype="application/x-www-form-urlencoded" – явно указывает,
+            что данные будут отправлены в формате URL-кодированной формы
+            (это значение по умолчанию для форм, но для ясности указано явно).
+    -->
+    <form method="POST" action="/submit" enctype="application/x-www-form-urlencoded">
+        <!-- Поле для ввода имени: обязательно (required), name="name" -->
+        <label>Имя:</label>
+        <input type="text" name="name" required><br>
+
+        <!-- Поле для ввода возраста: числовое, обязательно, name="age" -->
+        <label>Возраст:</label>
+        <input type="number" name="age" required><br>
+
+        <!-- Поле для ввода email: тип email (валидирует формат), обязательно, name="email" -->
+        <label>Email:</label>
+        <input type="email" name="email" required><br>
+
+        <!-- Кнопка отправки формы -->
+        <button type="submit">Отправить</button>
+    </form>
+
+    <!--
+        При отправке формы браузер сформирует запрос:
+          - Заголовок: Content-Type: application/x-www-form-urlencoded
+          - Тело: name=John&age=30&email=john@example.com
+        Сервер (Express) обработает этот запрос благодаря middleware express.urlencoded(),
+        который поместит данные в req.body. Затем сервер ответит JSON с полученными данными.
+    -->
+</body>
+</html>

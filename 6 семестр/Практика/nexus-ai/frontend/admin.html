@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Админка</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: "#eff6ff",
+              500: "#2563eb",
+              600: "#1d4ed8",
+              700: "#1e40af",
+              900: "#0f172a",
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+  <div class="flex min-h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-brand-900 text-white p-6 flex flex-col gap-6 shrink-0">
+      <div>
+        <p class="text-2xl font-bold tracking-tight">Nexus AI</p>
+        <p class="text-slate-400 text-sm mt-1">Admin Console</p>
+      </div>
+      <nav class="flex flex-col gap-2 text-sm">
+        <a href="#projects" class="rounded-lg bg-white/10 px-3 py-2">Проекты</a>
+        <a href="#monitoring" class="rounded-lg px-3 py-2 hover:bg-white/10">Мониторинг</a>
+        <a href="/widget/index.html" target="_blank" class="rounded-lg px-3 py-2 hover:bg-white/10">Открыть виджет</a>
+        <a href="/docs" target="_blank" class="rounded-lg px-3 py-2 hover:bg-white/10">API Docs</a>
+      </nav>
+      <div class="mt-auto text-xs text-slate-400" id="sidebar-version">v—</div>
+    </aside>
+
+    <!-- Main -->
+    <main class="flex-1 p-6 md:p-8 space-y-8 overflow-x-hidden">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-bold">Проекты</h1>
+          <p class="text-slate-500 text-sm">Управление агентами и базами знаний</p>
+        </div>
+        <button
+          id="btn-open-create"
+          class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2.5 rounded-xl font-medium shadow-sm"
+        >
+          + Создать новый проект
+        </button>
+      </header>
+
+      <!-- Status bar -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <p class="text-xs uppercase tracking-wide text-slate-500">Активные проекты</p>
+          <p id="stat-projects" class="text-3xl font-bold mt-1 text-brand-600">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <p class="text-xs uppercase tracking-wide text-slate-500">ChromaDB</p>
+          <p id="stat-chroma" class="text-lg font-semibold mt-2">—</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+          <p class="text-xs uppercase tracking-wide text-slate-500">API</p>
+          <p id="stat-api" class="text-lg font-semibold mt-2 text-slate-700">http://localhost:8000</p>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <p class="text-slate-500">Загрузка...</p>
+        </div>
+      </section>
+
+      <!-- Monitoring -->
+      <section id="monitoring" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h2 class="text-xl font-bold mb-4">Мониторинг</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <p class="text-xs uppercase text-slate-500">Версия системы</p>
+            <p id="mon-version" class="text-lg font-semibold mt-1">—</p>
+          </div>
+          <div>
+            <p class="text-xs uppercase text-slate-500">Векторная БД</p>
+            <p id="mon-chroma" class="text-lg font-semibold mt-1">—</p>
+          </div>
+          <div>
+            <p class="text-xs uppercase text-slate-500">Статус</p>
+            <p id="mon-status" class="text-lg font-semibold mt-1 text-emerald-600">OK</p>
+          </div>
+        </div>
+        <div class="mt-6">
+          <p class="text-sm font-medium text-slate-700 mb-2">Последние 5 вопросов</p>
+          <ul id="mon-questions" class="space-y-2 text-sm text-slate-600">
+            <li class="text-slate-400">Пока нет запросов к чату</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal create -->
+  <div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl w-full max-w-lg shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold">Новый проект</h3>
+        <button id="btn-close-modal" class="text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      </div>
+      <form id="create-form" class="space-y-3">
+        <label class="block text-sm">
+          <span class="text-slate-600">Имя</span>
+          <input name="name" required class="mt-1 w-full border rounded-xl px-3 py-2" placeholder="Мой сайт" />
+        </label>
+        <label class="block text-sm">
+          <span class="text-slate-600">API ключ (OpenRouter)</span>
+          <input name="api_key" required type="password" class="mt-1 w-full border rounded-xl px-3 py-2" placeholder="sk-or-v1-..." />
+        </label>
+        <label class="block text-sm">
+          <span class="text-slate-600">Модель</span>
+          <select name="model_id" class="mt-1 w-full border rounded-xl px-3 py-2">
+            <option value="meta-llama/llama-3.3-70b-instruct:free">Llama 3.3 70B (free)</option>
+            <option value="openrouter/free">OpenRouter Free Router</option>
+            <option value="google/gemma-3-12b-it:free">Gemma 3 12B (free)</option>
+            <option value="qwen/qwen3-4b:free">Qwen3 4B (free)</option>
+          </select>
+        </label>
+        <label class="block text-sm">
+          <span class="text-slate-600">Системный промпт</span>
+          <textarea name="system_prompt" rows="3" class="mt-1 w-full border rounded-xl px-3 py-2"
+            placeholder="Ты помощник..."></textarea>
+        </label>
+        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white rounded-xl py-2.5 font-medium">
+          Создать
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toasts" class="fixed bottom-4 right-4 z-[60] space-y-2"></div>
+
+  <input type="file" id="file-input" class="hidden" accept=".pdf,.txt,.md,.text" />
+
+  <script src="admin.js"></script>
+</body>
+</html>

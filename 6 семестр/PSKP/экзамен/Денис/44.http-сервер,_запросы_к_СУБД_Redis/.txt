@@ -1,0 +1,86 @@
+Задание 44. Node.JS: http-сервер, чтение/запись/изменение в Redis.
+
+
+
+http://localhost:5000/api/keys
+Body
+raw → JSON
+POST
+{
+    "key": "faculty:EXAM",
+    "value": "Exam Faculty"
+}
+GET
+http://localhost:5000/api/keys/faculty:EXAM
+PUT
+	
+http://localhost:5000/api/keys
+{
+    "key": "faculty:EXAM",
+    "value": "Updated Name"
+}
+DELETE
+http://localhost:5000/api/keys/faculty:EXAM
+=== БД ===
+
+cd docker
+docker compose up -d
+
+Redis: localhost:6379, пароль 1111.
+
+=== ЗАПУСК ===
+
+Из папки задания (не из docker/):
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+POST — запись:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{\"key\":\"faculty:EXAM\",\"value\":\"Exam Faculty\"}"
+  CMD:        curl -X POST http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{\"key\":\"faculty:EXAM\",\"value\":\"Exam Faculty\"}"
+  Bash:       curl -X POST http://localhost:5000/api/keys -H "Content-Type: application/json" -d '{"key":"faculty:EXAM","value":"Exam Faculty"}'
+
+GET — чтение:
+  PowerShell: curl.exe --% http://localhost:5000/api/keys/faculty:EXAM
+  CMD:        curl http://localhost:5000/api/keys/faculty:EXAM
+  Bash:       curl http://localhost:5000/api/keys/faculty:EXAM
+
+PUT — изменение:
+  PowerShell: curl.exe --% -X PUT http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{\"key\":\"faculty:EXAM\",\"value\":\"Updated Name\"}"
+  CMD:        curl -X PUT http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{\"key\":\"faculty:EXAM\",\"value\":\"Updated Name\"}"
+  Bash:       curl -X PUT http://localhost:5000/api/keys -H "Content-Type: application/json" -d '{"key":"faculty:EXAM","value":"Updated Name"}'
+
+DELETE:
+curl.exe --% -X DELETE http://localhost:5000/api/keys/faculty:EXAM
+
+400 Bad Request — битый JSON (POST/PUT):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{broken"
+  Bash:       curl -X POST http://localhost:5000/api/keys -H "Content-Type: application/json" -d '{broken'
+
+405 Method Not Allowed — POST на /api/keys/foo (только GET):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/keys/foo
+  Bash:       curl -X POST http://localhost:5000/api/keys/foo
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Redis — key-value в памяти, не реляционная БД.
+
+redis.createClient({ url, password }) → connect().
+
+GET: client.get(key) — чтение.
+POST/PUT: client.set(key, value) — запись и изменение (SET перезаписывает значение).
+
+Ключ в URI для GET: /api/keys/:key.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab17_1/17-01.js — createClient, connect
+- lab17_1/17-02.js — set, get, del
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 44.

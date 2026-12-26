@@ -1,0 +1,15 @@
+curl -X POST http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{\"key\":\"test\",\"value\":\"Hello Redis\"}"
+
+curl http://localhost:5000/api/keys/test
+
+curl -X PUT http://localhost:5000/api/keys -H "Content-Type: application/json" -d "{\"key\":\"test\",\"value\":\"Updated\"}"
+
+curl -X DELETE http://localhost:5000/api/keys/test
+
+
+http://localhost:5000/api/keys/test
+http://localhost:5000/api/keys
+{
+    "key": "test",
+    "value": "Hello Redis"
+}

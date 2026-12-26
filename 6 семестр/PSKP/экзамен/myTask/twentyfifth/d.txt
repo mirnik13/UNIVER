@@ -1,0 +1,46 @@
+// Подключаем библиотеку Express
+const express = require('express');
+// Создаём экземпляр приложения
+const app = express();
+
+// ---------- 1. MIDDLEWARE (промежуточный обработчик) ----------
+// app.use() регистрирует функцию, которая будет выполняться для каждого запроса
+app.use((req, res, next) => {
+    // Логируем метод и URL запроса в консоль
+    console.log(`${req.method} ${req.url}`);
+    // next() передаёт управление следующему обработчику (иначе запрос зависнет)
+    next();
+});
+
+// ---------- 2. МАРШРУТЫ (обработка GET-запросов) ----------
+
+// Маршрут /api/ping – возвращает JSON { ok: true }
+app.get('/api/ping', (req, res) => res.json({ ok: true }));
+
+// Маршрут /api/hello/:name – шаблон с параметром :name
+// Параметр извлекается через req.params.name
+app.get('/api/hello/:name', (req, res) => res.send(`Hello, ${req.params.name}`));
+
+// ---------- 3. ОБРАБОТКА НЕПОДДЕРЖИВАЕМЫХ МЕТОДОВ (405) ----------
+// Для существующих путей (GET-маршруты) мы добавляем app.all(),
+// который перехватывает все другие методы (POST, PUT, DELETE...)
+// и возвращает 405 Method Not Allowed.
+
+app.all('/api/ping', (req, res) => 
+    res.status(405).json({ error: 'Method Not Allowed' })
+);
+
+// Аналогично для шаблонного маршрута
+app.all('/api/hello/:name', (req, res) => 
+    res.status(405).json({ error: 'Method Not Allowed' })
+);
+
+// ---------- 4. ОБРАБОТКА 404 (несуществующие пути) ----------
+// Этот middleware срабатывает после всех маршрутов, если ни один не ответил
+app.use((req, res) => 
+    res.status(404).json({ error: 'Not Found' })
+);
+
+// ---------- 5. ЗАПУСК СЕРВЕРА ----------
+// Слушаем порт 5000 и выводим сообщение в консоль
+app.listen(5000, () => console.log('http://localhost:5000/api/ping'));

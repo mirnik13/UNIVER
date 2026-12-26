@@ -1,0 +1,80 @@
+Задание 50. Node.JS: Express — обработка JSON (application/json).
+
+=== ЗАПУСК ===
+npm install
+node index.js
+postman
+post
+http://localhost:5000/calc
+Body → raw → JSON: {"op":"add","a":10,"b":5}
+post
+http://localhost:5000/calc
+Body → raw → JSON: {"op":"mul","a":10,"b":5}
+get
+http://localhost:5000/calc
+(ответ 405)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+200 OK — сложение:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10,\"b\":5}"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10,\"b\":5}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"add","a":10,"b":5}'
+  Ответ: {"op":"add","a":10,"b":5,"result":15}
+
+400 Bad Request — пустое body:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/json"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json"
+
+400 Bad Request — не все поля:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"add","a":10}'
+
+400 Bad Request — a или b не число:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":\"ten\",\"b\":5}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"add","a":"ten","b":5}'
+
+400 Bad Request — битый JSON:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{broken"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{broken'
+
+404 Not Found — неизвестная операция:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"pow\",\"a\":2,\"b\":3}"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d '{"op":"pow","a":2,"b":3}'
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/calc
+  CMD:        curl http://localhost:5000/calc
+  Bash:       curl http://localhost:5000/calc
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+В Postman: POST /calc, Body → raw → JSON.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Content-Type: application/json — тело в формате JSON.
+
+Middleware express.json() парсит тело → req.body (объект JavaScript).
+
+Битый JSON → middleware бросает SyntaxError → обработчик ошибок → 400 Invalid JSON.
+
+400 — нет op/a/b или a/b не числа. 404 — неизвестная op. 405 — GET на /calc.
+
+Ответ JSON: res.json({ ... }) — Express сам ставит Content-Type и делает JSON.stringify.
+
+Отличие от urlencoded (задание 49): express.json() вместо express.urlencoded(), req/res в JSON.
+
+Аналог задания 21 (чистый http): req.on('data'/'end') + JSON.parse вручную.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab19_3/19-01.js — app.use(express.json())
+- lab25_9/25-01.js — POST /rpc, req.body
+- exam/21... — JSON на чистом http
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 50.

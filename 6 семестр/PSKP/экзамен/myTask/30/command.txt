@@ -1,0 +1,11 @@
+curl -X POST http://localhost:5000/calc -H "Content-Type: application/json" -d "{\"op\":\"add\",\"a\":10,\"b\":5}"
+
+curl http://localhost:5000/calc
+
+
+http://localhost:5000/calc
+{
+    "op": "add",
+    "a": 10,
+    "b": 5
+}

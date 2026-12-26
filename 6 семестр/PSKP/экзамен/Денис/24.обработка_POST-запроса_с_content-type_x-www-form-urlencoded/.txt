@@ -1,0 +1,72 @@
+Задание 24. Node.JS: обработка POST-запроса с content-type: x-www-form-urlencoded.
+
+=== ЗАПУСК ===
+
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+POST /calc с Content-Type (ответ: Result: 15):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+  CMD:        curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10&b=5"
+
+415 Unsupported Media Type — без заголовка или с JSON:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -d "op=add&a=10&b=5"
+  CMD:        curl -X POST http://localhost:5000/calc -d "op=add&a=10&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -d "op=add&a=10&b=5"
+
+400 Bad Request — пустое body:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded"
+
+400 Bad Request — не все поля:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=10"
+
+400 Bad Request — a или b не число:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=ten&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=add&a=ten&b=5"
+
+404 Not Found — неизвестная операция:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=pow&a=2&b=3"
+  Bash:       curl -X POST http://localhost:5000/calc -H "Content-Type: application/x-www-form-urlencoded" -d "op=pow&a=2&b=3"
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/calc
+  Bash:       curl http://localhost:5000/calc
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+В Postman: POST /calc, Body → x-www-form-urlencoded → op, a, b
+Headers: Content-Type: application/x-www-form-urlencoded (Postman ставит сам)
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Отличие от задания 20: акцент на Content-Type, а не только на сбор body.
+
+Content-Type: application/x-www-form-urlencoded — клиент сообщает формат тела.
+Формат как у query: op=add&a=10&b=5, boundary нет.
+
+Проверяем req.headers['content-type'] — если не urlencoded, ответ 415 Unsupported Media Type.
+415 — сервер не умеет обрабатывать формат тела запроса (серия 4xx).
+
+Дальше как в задании 20:
+req.on('data') / req.on('end') → querystring.parse(body).
+
+createServer(callback) = подписка на событие request.
+
+Если спросят про charset — часто Content-Type: application/x-www-form-urlencoded; charset=UTF-8.
+Если спросят про Express — express.urlencoded() middleware.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — POST /formparameter, querystring.parse(body)
+- lab9/server.js — POST /task3/data, body + querystring.parse
+- задание 20 (.txt) — body-параметры без проверки Content-Type
+- exam/pskp.md, вопрос 25 — enctype x-www-form-urlencoded
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 10; билет 24.

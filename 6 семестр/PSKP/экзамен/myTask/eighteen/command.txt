@@ -1,0 +1,10 @@
+http://localhost:5000/api/celebrities
+{
+  "full_name": "Leonardo DiCaprio",
+  "nationality": "USA",
+  "req_photo_path": "/leo.jpg"
+}
+
+
+
+curl -X POST http://localhost:5000/api/celebrities -H "Content-Type: application/json" -d "{\"full_name\":\"Leonardo DiCaprio\",\"nationality\":\"USA\",\"req_photo_path\":\"/leo.jpg\"}"

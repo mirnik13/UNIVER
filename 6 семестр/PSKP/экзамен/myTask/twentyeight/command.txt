@@ -1,0 +1,12 @@
+# Правильные запросы
+curl "http://localhost:5000/calc?op=add&a=10&b=5"   # Result: 15
+curl "http://localhost:5000/calc?op=sub&a=10&b=5"   # Result: 5
+curl "http://localhost:5000/calc?op=mul&a=10&b=5"   # Result: 50
+curl "http://localhost:5000/calc?op=div&a=10&b=5"   # Result: 2
+
+# Ошибки
+curl "http://localhost:5000/calc?op=add&a=10"       # 400 Bad Request (b отсутствует)
+curl "http://localhost:5000/calc?op=div&a=10&b=0"   # 400 Division by zero
+curl "http://localhost:5000/calc?op=pow&a=2&b=3"    # 404 Unknown operation
+curl -X POST "http://localhost:5000/calc?op=add&a=10&b=5"  # 405 Method Not Allowed
+curl "http://localhost:5000/calc?op=add&a=10&b=xyz" # 400 Bad Request

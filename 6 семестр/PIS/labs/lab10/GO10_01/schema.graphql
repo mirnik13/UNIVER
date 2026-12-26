@@ -1,0 +1,39 @@
+
+type Celebrity {
+  id: Int!
+  fullName: String!
+  nationality: String!
+  reqPhotoPath: String!
+}
+
+input CelebrityInput {
+  id: Int!
+  fullName: String!
+  nationality: String!
+  reqPhotoPath: String!
+}
+
+input CelebrityUpdateInput {
+  fullName: String!
+  nationality: String!
+  reqPhotoPath: String!
+}
+
+type Query {
+  """GET /Celebrities/All"""
+  celebrities: [Celebrity!]!
+
+  """GET /Celebrities/{id}"""
+  celebrity(id: Int!): Celebrity
+}
+
+type Mutation {
+  """POST /Celebrities"""
+  createCelebrity(input: CelebrityInput!): Celebrity
+
+  """PUT /Celebrities/{id}"""
+  updateCelebrity(id: Int!, input: CelebrityUpdateInput!): String
+
+  """DELETE /Celebrities/{id}"""
+  deleteCelebrity(id: Int!): String
+}

@@ -1,0 +1,51 @@
+Задание 22. Node.JS: HTTP-сервер, download файлов.
+
+=== ЗАПУСК ===
+
+node index.js
+
+=== ДЕМОНСТРАЦИЯ (браузер и curl) ===
+
+Postman, браузер или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+http://localhost:5000/files/sample.txt
+→ 200, содержимое файла
+
+http://localhost:5000/files/missing.txt
+→ 404: File Not Found (расширение .txt разрешено, файла нет)
+
+http://localhost:5000/files/secret.exe
+→ 404: File Not Found (расширение не статическое)
+
+POST вместо GET (→ 405: Method Not Allowed):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/files/sample.txt
+  CMD:        curl -X POST http://localhost:5000/files/sample.txt
+  Bash:       curl -X POST http://localhost:5000/files/sample.txt
+
+Скачать файл в текущую папку:
+  PowerShell: curl.exe --% -O http://localhost:5000/files/sample.txt
+  CMD:        curl -O http://localhost:5000/files/sample.txt
+  Bash:       curl -O http://localhost:5000/files/sample.txt
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Download — отдача файла клиенту (GET).
+
+Сначала проверка, что запрос к статическому ресурсу — цепочка isStatic('txt', pathname), isStatic('html', pathname), ... как в lab7/07-01.js.
+
+isStatic(ext, path) — RegExp `^/.*\.ext$`: путь должен заканчиваться на разрешённое расширение.
+
+Порядок ответов:
+- неверный метод (POST на /files/...) → 405 Method Not Allowed (не 404);
+- расширение не из списка → 404: File Not Found;
+- расширение ok, файла нет на диске → 404: File Not Found;
+- ok → sendFile с нужным Content-Type (txt → text/plain, png → image/png, ...).
+
+Отличие 405 и 404: 405 — метод не поддерживается; 404 — файл/расширение не найдены.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab7/07-01.js — isStatic, цепочка if/else, writeHTTP405, writeHTTP404
+- lab7/m07-01.js — isStatic(), sendFile(), writeHTTP404()
+- lab8/08-00.js — GET /files/filename
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 13.

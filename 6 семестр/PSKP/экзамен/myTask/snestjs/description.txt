@@ -1,0 +1,121 @@
+// Импортируем декоратор Injectable и стандартное исключение NotFoundException
+import { Injectable, NotFoundException } from '@nestjs/common';
+
+// Определяем интерфейс Item — структуру объекта с id и name
+export interface Item {
+  id: number;
+  name: string;
+}
+
+// @Injectable() — этот класс можно внедрять в другие классы (например, в контроллер)
+@Injectable()
+export class AppService {
+  // Приватный массив items — это «база данных» в памяти.
+  // Изначально содержит один элемент (id:1, name:'Item 1')
+  private items: Item[] = [{ id: 1, name: 'Item 1' }];
+
+  // Возвращает все элементы (просто отдаём массив)
+  getItems(): Item[] {
+    return this.items;
+  }
+
+  // Возвращает элемент по id.
+  // Если не найден — выбрасываем NotFoundException (404)
+  getItem(id: number): Item {
+    const item = this.items.find(i => i.id === id);
+    if (!item) {
+      throw new NotFoundException(`Item ${id} not found`);
+    }
+    return item;
+  }
+
+  // Создаёт новый элемент.
+  // Новому id присваивается значение: текущая длина массива + 1 (простая имитация автоинкремента)
+  createItem(name: string): Item {
+    const newItem = { id: this.items.length + 1, name };
+    this.items.push(newItem);
+    return newItem;
+  }
+}
+
+---
+
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+
+// @Module() описывает модуль: какие контроллеры и провайдеры в нём зарегистрированы
+@Module({
+  imports: [],                 // здесь подключаются другие модули (например, TypeOrmModule, но в этом примере их нет)
+  controllers: [AppController], // регистрируем контроллер, который обрабатывает HTTP-запросы
+  providers: [AppService],      // регистрируем сервис, который будет внедряться в контроллер
+})
+export class AppModule {}
+
+---
+
+// Импортируем необходимые декораторы и классы из NestJS
+import { Body, Controller, Get, Param, ParseIntPipe, Post, UseFilters } from '@nestjs/common';
+import { AppService } from './app.service';
+import { HttpExceptionFilter } from './http-exception.filter';
+
+// @Controller('items') — базовый путь для всех маршрутов этого контроллера.
+// Все методы будут доступны по адресу /items/...
+@Controller('items')
+// @UseFilters(HttpExceptionFilter) — применяем фильтр ко всем методам контроллера.
+// Это значит, что любые исключения HttpException будут обработаны этим фильтром.
+@UseFilters(HttpExceptionFilter)
+export class AppController {
+  // Внедряем сервис AppService через конструктор
+  constructor(private readonly appService: AppService) {}
+
+  // GET /items — получить все элементы
+  @Get()
+  getItems() {
+    return this.appService.getItems();
+  }
+
+  // GET /items/:id — получить один элемент по id
+  // ParseIntPipe преобразует строковый параметр id в число (если не число — ошибка 400)
+  @Get(':id')
+  getItem(@Param('id', ParseIntPipe) id: number) {
+    return this.appService.getItem(id);
+  }
+
+  // POST /items — создать новый элемент
+  // @Body('name') извлекает из тела запроса поле "name" (строка)
+  @Post()
+  createItem(@Body('name') name: string) {
+    return this.appService.createItem(name);
+  }
+}
+
+---
+
+// Импортируем необходимые классы из NestJS и Express
+import { ArgumentsHost, Catch, ExceptionFilter, HttpException } from '@nestjs/common';
+import { Request, Response } from 'express';
+
+// @Catch(HttpException) — указываем, что этот фильтр перехватывает только исключения типа HttpException
+@Catch(HttpException)
+export class HttpExceptionFilter implements ExceptionFilter {
+  // Метод catch вызывается при возникновении исключения
+  catch(exception: HttpException, host: ArgumentsHost) {
+    // Получаем объекты запроса и ответа из контекста HTTP
+    const ctx = host.switchToHttp();
+    const response = ctx.getResponse<Response>();
+    const request = ctx.getRequest<Request>();
+
+    // Извлекаем HTTP-статус код и сообщение об ошибке
+    const status = exception.getStatus();
+    const message = exception.getResponse();
+
+    // Отправляем ответ в формате JSON с единой структурой
+    response.status(status).json({
+      statusCode: status,               // код ошибки (404, 400, 500 и т.д.)
+      timestamp: new Date().toISOString(), // время возникновения ошибки
+      path: request.url,                // путь, на который пришёл запрос
+      message,                          // сообщение об ошибке
+    });
+  }
+}

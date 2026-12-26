@@ -1,0 +1,17 @@
+http://localhost:5000/graphql
+
+
+
+{
+  "query": "query { celebrities { id full_name nationality req_photo_path } }"
+}
+
+
+{
+  "query": "mutation ($full_name: String!, $nationality: String, $req_photo_path: String) { addCelebrity(full_name: $full_name, nationality: $nationality, req_photo_path: $req_photo_path) { id full_name nationality req_photo_path } }",
+  "variables": {
+    "full_name": "Donald Knuth",
+    "nationality": "USA",
+    "req_photo_path": "/knuth.jpg"
+  }
+}

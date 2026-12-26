@@ -1,0 +1,143 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+// Подключаем драйвер oracledb для работы с Oracle
+const oracledb = require('oracledb');
+// Подключаем graphql: buildSchema для построения схемы и graphql для выполнения запросов
+const { graphql, buildSchema } = require('graphql');
+
+// ---------- КОНФИГУРАЦИЯ ПОДКЛЮЧЕНИЯ К ORACLE ----------
+// Параметры подключения к локальной базе данных Oracle
+const dbConfig = {
+    user: 'KPIZZA',
+    password: '555555',
+    connectString: 'localhost:1521/KIPIZZA_PDB'
+};
+
+// ---------- ОПРЕДЕЛЕНИЕ СХЕМЫ GRAPHQL ----------
+// Схема описывает типы данных, доступные запросы (Query) и мутации (Mutation).
+// Celebrity – тип, соответствующий таблице Celebrities в БД.
+// Query: celebrities (получить всех), celebrity(id) – получить одного по id.
+// Mutation: addCelebrity, updateCelebrity, deleteCelebrity – CRUD-операции.
+const schema = buildSchema(`
+    type Celebrity {
+        id: ID!
+        full_name: String!
+        nationality: String
+        req_photo_path: String
+    }
+
+    type Query {
+        celebrities: [Celebrity]
+        celebrity(id: ID!): Celebrity
+    }
+
+    type Mutation {
+        addCelebrity(full_name: String!, nationality: String, req_photo_path: String): Celebrity
+        updateCelebrity(id: ID!, full_name: String, nationality: String, req_photo_path: String): Celebrity
+        deleteCelebrity(id: ID!): Boolean
+    }
+`);
+
+// ---------- РЕЗОЛВЕРЫ (обработчики GraphQL-полей) ----------
+// Объект root содержит функции-обработчики для каждого поля в схеме.
+// Они выполняют запросы к Oracle и возвращают данные в формате, ожидаемом GraphQL.
+const root = {
+    // ----- Обработка запроса celebrities (получить всех) -----
+    celebrities: async () => {
+        let conn;
+        try {
+            // Подключаемся к Oracle
+            conn = await oracledb.getConnection(dbConfig);
+            // Выполняем SELECT-запрос, возвращаем все записи из Celebrities
+            const result = await conn.execute(`SELECT id, full_name, nationality, req_photo_path FROM Celebrities`);
+            // Преобразуем строки результата в массив объектов, соответствующих типу Celebrity
+            return result.rows.map(row => ({
+                id: row[0],
+                full_name: row[1],
+                nationality: row[2],
+                req_photo_path: row[3]
+            }));
+        } finally {
+            // Всегда закрываем соединение (даже при ошибке)
+            if (conn) await conn.close();
+        }
+    },
+
+    // ----- Обработка мутации addCelebrity (добавить знаменитость) -----
+    addCelebrity: async ({ full_name, nationality, req_photo_path }) => {
+        let conn;
+        try {
+            conn = await oracledb.getConnection(dbConfig);
+            // Выполняем INSERT с возвратом сгенерированного id через RETURNING
+            const result = await conn.execute(
+                `INSERT INTO Celebrities (full_name, nationality, req_photo_path)
+                VALUES (:full_name, :nationality, :req_photo_path)
+                RETURNING id INTO :id`,
+                {
+                    full_name,                      // bind-параметр :full_name
+                    nationality: nationality || null, // если null – подставляем NULL
+                    req_photo_path: req_photo_path || null,
+                    id: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER } // выходной параметр
+                },
+                { autoCommit: true } // автоматически фиксируем транзакцию
+            );
+            const newId = result.outBinds.id[0]; // извлекаем новый id
+            // Возвращаем созданный объект (GraphQL ожидает объект Celebrity)
+            return {
+                id: newId,
+                full_name,
+                nationality,
+                req_photo_path
+            };
+        } finally {
+            if (conn) await conn.close();
+        }
+    }
+    // Примечание: здесь отсутствуют обработчики updateCelebrity и deleteCelebrity,
+    // но в схеме они объявлены. Их можно добавить по аналогии с addCelebrity.
+};
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ДЛЯ ОБСЛУЖИВАНИЯ GRAPHQL ----------
+const server = http.createServer(async (req, res) => {
+    // Обрабатываем только POST-запросы на путь /graphql
+    if (req.method !== 'POST' || req.url !== '/graphql') {
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Not found. Use POST /graphql' }));
+        return;
+    }
+
+    // Читаем тело запроса
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', async () => {
+        try {
+            // Парсим JSON: ожидаем { query, variables }
+            const { query, variables } = JSON.parse(body);
+            if (!query) {
+                throw new Error('Missing "query" field in JSON body');
+            }
+
+            // Выполняем GraphQL-запрос с использованием переданной схемы, корневых резолверов и переменных
+            const result = await graphql({
+                schema,          // наша схема
+                source: query,   // строка GraphQL-запроса
+                rootValue: root, // резолверы
+                variableValues: variables // переменные (если переданы)
+            });
+
+            // Отправляем успешный ответ 200 с JSON-результатом
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify(result));
+        } catch (err) {
+            // Ошибка парсинга JSON или неверный запрос – возвращаем 400
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ errors: [{ message: err.message }] }));
+        }
+    });
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+const PORT = 5000;
+server.listen(PORT, () => {
+    console.log(`GraphQL сервер запущен на http://localhost:${PORT}/graphql`);
+});

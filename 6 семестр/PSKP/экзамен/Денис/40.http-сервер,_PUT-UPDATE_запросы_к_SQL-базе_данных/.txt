@@ -1,0 +1,80 @@
+Задание 40. Node.JS: http-сервер, PUT/UPDATE к SQL-базе данных.
+
+=== БД ===
+    {
+        "FACULTY": "Ex        ",
+        "FACULTY_NAME": "Exam Faculty"
+    },
+    {
+        "FACULTY": "EXAM      ",
+        "FACULTY_NAME": "Exam Faculty"
+    },
+    {
+        "FACULTY": "ИДиП      ",
+        "FACULTY_NAME": "Издателькое дело и полиграфия"
+    },
+    {
+        "FACULTY": "ИТ        ",
+        "FACULTY_NAME": "Информационные технологии"
+    },
+    {
+        "FACULTY": "ИЭФ       ",
+        "FACULTY_NAME": "Инженерно-экономический факультет"
+    },
+    {
+        "FACULTY": "ЛХФ       ",
+        "FACULTY_NAME": "Лесохозяйственный факультет"
+    },
+    {
+        "FACULTY": "ТОВ       ",
+        "FACULTY_NAME": "Технология органических веществ"
+    },
+    {
+        "FACULTY": "ТТЛП      ",
+        "FACULTY_NAME": "Технология и техника лесной промышленности"
+    },
+    {
+        "FACULTY": "ХТиТ      ",
+        "FACULTY_NAME": "Химическая технология и техника"
+    }
+Та же Docker-БД, что в задании 38: exam/38.../docker → docker compose up -d
+
+=== ЗАПУСК ===
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+Сначала POST из задания 39 (запись EXAM), затем PUT (ответ: JSON с обновлённой строкой):
+  PowerShell: curl.exe --% -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"FACULTY\":\"EXAM\",\"FACULTY_NAME\":\"Updated Name\"}"
+  CMD:        curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"FACULTY\":\"EXAM\",\"FACULTY_NAME\":\"Updated Name\"}"
+  Bash:       curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"FACULTY":"EXAM","FACULTY_NAME":"Updated Name"}'
+
+405 Method Not Allowed — GET вместо PUT:
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties
+  Bash:       curl http://localhost:5000/api/faculties
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+REST: PUT — изменение существующего ресурса. SQL: UPDATE.
+
+Тело запроса — JSON с ключом (FACULTY) и новыми значениями.
+
+UPDATE FACULTY SET FACULTY_NAME=@fn WHERE FACULTY=@f
++ SELECT для возврата обновлённой строки.
+
+Параметры через .input() — не конкатенация строк в SQL.
+
+Отличие от задания 39: POST/INSERT создаёт, PUT/UPDATE изменяет.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab14/14-01.js — PUT /api/faculties, UPDATE FACULTY
+- lab5/05-01.js — db.update (in-memory аналог)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 40.

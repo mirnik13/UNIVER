@@ -1,0 +1,8 @@
+
+curl http://localhost:5000/api/ping
+
+curl http://localhost:5000/api/hello/John
+
+curl -X POST http://localhost:5000/api/ping
+
+curl -X POST http://localhost:5000/api/hello/John

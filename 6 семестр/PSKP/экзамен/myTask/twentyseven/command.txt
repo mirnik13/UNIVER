@@ -1,0 +1,11 @@
+# Рабочие запросы
+curl http://localhost:5000/calc/add/10/5      # Result: 15
+curl http://localhost:5000/calc/sub/10/5      # Result: 5
+curl http://localhost:5000/calc/mul/10/5      # Result: 50
+curl http://localhost:5000/calc/div/10/5      # Result: 2
+
+# Ошибки
+curl http://localhost:5000/calc/div/10/0      # Division by zero (400)
+curl http://localhost:5000/calc/pow/2/3       # Unknown operation (404)
+curl http://localhost:5000/calc/add/10/5/6    # Not Found (лишний сегмент)
+curl -X POST http://localhost:5000/calc/add/10/5  # Method Not Allowed (405)

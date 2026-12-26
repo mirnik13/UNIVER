@@ -1,0 +1,55 @@
+Задание 54. Node.JS: Nest.JS — модуль, контроллер, сервис, фильтр.
+
+=== ЗАПУСК ===
+npm install
+node start.js
+postman
+get
+http://localhost:5000/api/ping
+get
+http://localhost:5000/api/error
+post
+http://localhost:5000/api/ping
+(ответ 405)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl.
+
+GET /api/ping (ответ: {"ok":true}):
+  PowerShell: curl.exe --% http://localhost:5000/api/ping
+  CMD:        curl http://localhost:5000/api/ping
+  Bash:       curl http://localhost:5000/api/ping
+
+GET /api/error (ответ через фильтр: {"statusCode":404,"message":"Demo error"}):
+  PowerShell: curl.exe --% http://localhost:5000/api/error
+  CMD:        curl http://localhost:5000/api/error
+  Bash:       curl http://localhost:5000/api/error
+
+=== СТРУКТУРА ===
+src/main.ts — точка входа, NestFactory.create(AppModule)
+src/app.module.ts — @Module: controllers + providers
+src/app.controller.ts — @Controller, маршруты HTTP
+src/app.service.ts — @Injectable, бизнес-логика
+src/http-exception.filter.ts — @Catch(HttpException), обработка ошибок
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Nest.JS — фреймворк поверх Express/Fastify с DI и декораторами.
+
+Module — объединяет controller + service (providers).
+Controller — принимает HTTP-запросы (@Get, @Post).
+Service — логика, инжектится в controller через constructor.
+Filter — перехватывает исключения (@Catch), формирует ответ клиенту.
+
+Отличие от Express (46–53): не app.get(), а декораторы и DI.
+
+
+NestJS проверяет маршруты сверху вниз. @Get совпадает только с GET-запросом.
+Если пришёл POST — @Get не совпадает, идём дальше, попадаем в @All — бросаем 405.
+
+=== ЛАБЫ (на что сослаться) ===
+- официальная документация NestJS (modules, controllers, providers, exception filters)
+- exam/46... — тот же /api/ping на Express для сравнения
+
+Источник: PSKP_exam_questions_2026.md; билет 54.

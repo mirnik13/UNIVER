@@ -1,0 +1,5 @@
+Откройте http://localhost:5000/set-cookies → куки сохранятся.
+
+Откройте http://localhost:5000/read-cookies → увидите JSON с куками.
+
+Откройте http://localhost:5000/clear-cookies → куки удалятся.

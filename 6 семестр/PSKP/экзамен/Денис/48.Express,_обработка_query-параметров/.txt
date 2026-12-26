@@ -1,0 +1,76 @@
+Задание 48. Node.JS: Express — обработка query-параметров.
+
+=== ЗАПУСК ===
+npm install
+node index.js
+postman или браузер
+get
+http://localhost:5000/calc?op=add&a=10&b=5
+get
+http://localhost:5000/calc?op=div&a=10&b=5
+post
+http://localhost:5000/calc
+(ответ 405)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman, браузер или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+200 OK — сложение:
+  PowerShell: curl.exe --% "http://localhost:5000/calc?op=add&a=10&b=5"
+  CMD:        curl "http://localhost:5000/calc?op=add&a=10&b=5"
+  Bash:       curl "http://localhost:5000/calc?op=add&a=10&b=5"
+  Ответ: Result: 15
+
+200 OK — деление:
+  PowerShell: curl.exe --% "http://localhost:5000/calc?op=div&a=10&b=5"
+  CMD:        curl "http://localhost:5000/calc?op=div&a=10&b=5"
+  Bash:       curl "http://localhost:5000/calc?op=div&a=10&b=5"
+  Ответ: Result: 2
+
+400 Bad Request — без параметров:
+  PowerShell: curl.exe --% http://localhost:5000/calc
+  CMD:        curl http://localhost:5000/calc
+  Bash:       curl http://localhost:5000/calc
+
+400 Bad Request — a или b не число:
+  PowerShell: curl.exe --% "http://localhost:5000/calc?op=add&a=ten&b=5"
+  CMD:        curl "http://localhost:5000/calc?op=add&a=ten&b=5"
+  Bash:       curl "http://localhost:5000/calc?op=add&a=ten&b=5"
+
+404 Not Found — неизвестная операция:
+  PowerShell: curl.exe --% "http://localhost:5000/calc?op=pow&a=2&b=3"
+  CMD:        curl "http://localhost:5000/calc?op=pow&a=2&b=3"
+  Bash:       curl "http://localhost:5000/calc?op=pow&a=2&b=3"
+
+405 Method Not Allowed — POST вместо GET:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc
+  CMD:        curl -X POST http://localhost:5000/calc
+  Bash:       curl -X POST http://localhost:5000/calc
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  CMD:        curl http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+Браузер (то же самое):
+
+http://localhost:5000/calc?op=add&a=10&b=5
+http://localhost:5000/calc?op=div&a=10&b=5
+http://localhost:5000/calc
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Query-параметры — после ? в URL: /calc?op=add&a=10&b=5.
+
+Express: req.query — объект с параметрами (Express парсит автоматически).
+
+Отличие от route (задание 47): query — необязательные/фильтрующие данные после ?.
+
+Аналог задания 19 (чистый http): url.parse(req.url, true).query → req.query.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — query через url.parse
+- exam/19... — калькулятор ?op=&a=&b= на чистом http
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 48.

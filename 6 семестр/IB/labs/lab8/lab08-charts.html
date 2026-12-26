@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Лаб. 8 — время шифрования / расшифрования</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 24px; background: #f6f7f9; }
+    h1 { font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1200px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 8px rgba(0,0,0,.08); }
+    canvas { max-height: 360px; }
+    p.note { color: #555; font-size: 0.9rem; max-width: 900px; }
+  </style>
+</head>
+<body>
+  <h1>Время шифрования и расшифрования от длины сообщения (байт)</h1>
+  <p class="note">RC4 — отдельный график (длинные сообщения). RSA-ПСП как потоковая гамма (8×modPow на байт) — отдельный график с меньшими длинами. Расшифрование для обоих потоковых схем — та же операция, кривые могут почти совпадать.</p>
+  <div class="grid">
+    <div class="card"><canvas id="chartRc4"></canvas></div>
+    <div class="card"><canvas id="chartRsa"></canvas></div>
+  </div>
+  <script>
+    const rc4Enc = [{"len":200,"ms":0.09627999999999588},{"len":1000,"ms":0.20557999999999765},{"len":5000,"ms":1.1718199999999996},{"len":10000,"ms":0.9437599999999975},{"len":25000,"ms":0.9078199999999953},{"len":50000,"ms":1.5522800000000045},{"len":100000,"ms":3.853299999999996},{"len":200000,"ms":8.307960000000003}];
+    const rc4Dec = [{"len":200,"ms":0.11482000000000311},{"len":1000,"ms":0.36014000000000124},{"len":5000,"ms":0.7519399999999962},{"len":10000,"ms":0.39188000000000045},{"len":25000,"ms":0.736039999999997},{"len":50000,"ms":1.9121599999999943},{"len":100000,"ms":4.106740000000002},{"len":200000,"ms":8.187999999999999}];
+    const rsaEnc = [{"len":1,"ms":1.2937333333333072},{"len":2,"ms":0.8670666666666685},{"len":5,"ms":1.7929666666666624},{"len":10,"ms":3.725866666666699},{"len":20,"ms":5.4729999999999945},{"len":40,"ms":11.115466666666672},{"len":80,"ms":20.69416666666666},{"len":120,"ms":35.18790000000005}];
+    const rsaDec = [{"len":1,"ms":0.5047666666666828},{"len":2,"ms":0.8358333333333311},{"len":5,"ms":1.619133333333328},{"len":10,"ms":3.078700000000007},{"len":20,"ms":5.279733333333316},{"len":40,"ms":10.65343333333332},{"len":80,"ms":21.020733333333357},{"len":120,"ms":33.10350000000002}];
+
+    const commonOpts = {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        x: { title: { display: true, text: 'Длина сообщения, байт' } },
+        y: { title: { display: true, text: 'Время, мс' } }
+      }
+    };
+
+    new Chart(document.getElementById('chartRc4'), {
+      type: 'line',
+      data: {
+        labels: rc4Enc.map(d => d.len),
+        datasets: [
+          { label: 'RC4 шифрование', data: rc4Enc.map(d => d.ms), borderColor: '#2563eb', tension: 0.15 },
+          { label: 'RC4 расшифрование', data: rc4Dec.map(d => d.ms), borderColor: '#16a34a', tension: 0.15 }
+        ]
+      },
+      options: { ...commonOpts, plugins: { title: { display: true, text: 'RC4' } } }
+    });
+
+    new Chart(document.getElementById('chartRsa'), {
+      type: 'line',
+      data: {
+        labels: rsaEnc.map(d => d.len),
+        datasets: [
+          { label: 'RSA-ПСП (гамма) шифрование', data: rsaEnc.map(d => d.ms), borderColor: '#c026d3', tension: 0.15 },
+          { label: 'RSA-ПСП (гамма) расшифрование', data: rsaDec.map(d => d.ms), borderColor: '#ea580c', tension: 0.15 }
+        ]
+      },
+      options: { ...commonOpts, plugins: { title: { display: true, text: 'Поток на основе RSA-ПСП' } } }
+    });
+  </script>
+</body>
+</html>

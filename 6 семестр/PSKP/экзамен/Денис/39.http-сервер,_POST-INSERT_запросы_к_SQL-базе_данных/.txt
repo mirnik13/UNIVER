@@ -1,0 +1,47 @@
+Задание 39. Node.JS: http-сервер, POST/INSERT к SQL-базе данных.
+
+=== БД ===
+
+Та же Docker-БД, что в задании 38: exam/38.../docker → docker compose up -d
+{
+    "FACULTY": "EXAM",
+    "FACULTY_NAME": "Exam Faculty"
+}
+=== ЗАПУСК ===
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+POST /api/faculties (ответ: JSON с вставленной строкой):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"FACULTY\":\"EXAM\",\"FACULTY_NAME\":\"Exam Faculty\"}"
+  CMD:        curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"FACULTY\":\"EXAM\",\"FACULTY_NAME\":\"Exam Faculty\"}"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"FACULTY":"EXAM","FACULTY_NAME":"Exam Faculty"}'
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties
+  Bash:       curl http://localhost:5000/api/faculties
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+REST: POST — создание ресурса. SQL: INSERT.
+
+Тело POST — JSON (задание 21): req.on('data'/'end') → JSON.parse(body).
+
+Параметризованный запрос (защита от SQL-injection):
+.input('f', sql.VarChar(50), data.FACULTY)
+.query('INSERT INTO ... VALUES(@f, @fn); SELECT * FROM ... WHERE FACULTY=@f')
+
+После INSERT возвращаем вставленную строку через SELECT.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab14/14-01.js — POST /api/faculties, INSERT INTO FACULTY
+- lab5/05-01.js — db.insert (in-memory аналог)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 39.

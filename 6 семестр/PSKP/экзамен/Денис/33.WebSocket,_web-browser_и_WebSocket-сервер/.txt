@@ -1,0 +1,36 @@
+Задание 33. Node.JS: WebSocket, web-browser и WebSocket-сервер.
+
+=== ЗАПУСК ===
+
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+1. http://localhost:5000 — открыть страницу
+2. Кнопка Connect, смотреть консоль браузера (F12) и терминал сервера
+
+Браузер: Hello from browser
+Сервер в терминале: Server: Hello from browser
+Браузер получает: Echo: Hello from browser
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+WebSocket — протокол поверх TCP, full-duplex, после HTTP Upgrade handshake.
+
+Сервер: пакет ws, WebSocket.Server({ port, path: '/ws' }).
+Событие connection → ws.on('message'), ws.send().
+Сервер отдает такое же сообщение (echo), в течении 5 секунд раз в секунду
+
+Браузер: new WebSocket('ws://localhost:4000/ws') — WebSocket API.
+События: onopen, onmessage, onclose, onerror.
+
+HTTP-сервер отдаёт index.html (порт 5000), WS-сервер на порту 4000.
+
+Отличие от HTTP: постоянное соединение, push без polling, низкие накладные расходы.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab10/10-01.js + 10-01.html — HTTP + WS, браузер-клиент
+- lab10/package.json — зависимость ws
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 20; билет 33.

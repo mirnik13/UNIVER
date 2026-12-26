@@ -1,0 +1,15 @@
+# GO10_01 — GraphQL (порт 3000), БД Lab5DB как в lab5/lab6
+
+cd lab10/GO10_01
+go run .
+# или
+go build -o GO10_01.exe .
+./GO10_01.exe
+
+Открыть в браузере: http://localhost:3000/graphql
+
+Примеры запросов — файл examples.graphql
+
+Сборка exe (как в lab5, п.5):
+go build -o GO10_01.exe .
+# перенести GO10_01.exe в отдельную папку и запустить оттуда

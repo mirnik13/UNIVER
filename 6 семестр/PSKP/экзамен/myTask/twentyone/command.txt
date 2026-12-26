@@ -1,0 +1,7 @@
+curl -X POST http://localhost:5000/api/celebrities -H "Content-Type: application/json" -d "{\"full_name\":\"Leonardo DiCaprio\",\"nationality\":\"USA\"}"
+
+curl -X GET http://localhost:5000/api/celebrities
+
+curl -X DELETE http://localhost:5000/api/celebrities/6a2ef3ee088dceac07ab0143
+
+curl -X PUT http://localhost:5000/api/celebrities/6a2ef3ee088dceac07ab0143 -H "Content-Type: application/json" -d "{\"full_name\":\"Leonardo DiCaprio\",\"nationality\":\"US\",\"req_photo_path\":\"/images/leo.jpg\"}"

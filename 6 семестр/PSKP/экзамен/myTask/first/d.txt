@@ -1,0 +1,24 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ----------
+// Создаём сервер с обработчиком запросов (req, res)
+const server = http.createServer((req, res) => {
+    // Проверяем, что запрошенный путь – '/html'
+    if (req.url === '/html') {
+        // Успешный ответ: статус 200, заголовок Content-Type: text/html с кодировкой UTF-8
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        // Отправляем HTML-контент (заголовок и параграф)
+        res.end('<h1>success</h1><p>Welcome to /html</p>');
+    } else {
+        // Для всех остальных путей – 404 Not Found
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end('404 Not Found - the requested URL does not exist');
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+// Слушаем порт 5000 и выводим сообщение в консоль
+server.listen(5000, () => {
+    console.log('Server running at http://localhost:5000/html');
+});

@@ -1,0 +1,44 @@
+Задание 41. Node.JS: http-сервер, DELETE/DELETE к SQL-базе данных.
+в юрл писать название факультета
+=== БД ===
+
+Та же Docker-БД, что в задании 38: exam/38.../docker → docker compose up -d
+
+=== ЗАПУСК ===
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+Сначала POST из задания 39 (запись EXAM), затем DELETE (ответ: JSON с удалённой строкой):
+  PowerShell: curl.exe --% -X DELETE http://localhost:5000/api/faculties/EXAM
+  CMD:        curl -X DELETE http://localhost:5000/api/faculties/EXAM
+  Bash:       curl -X DELETE http://localhost:5000/api/faculties/EXAM
+
+405 Method Not Allowed — GET вместо DELETE:
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties/EXAM
+  Bash:       curl http://localhost:5000/api/faculties/EXAM
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+REST: DELETE — удаление ресурса. SQL: DELETE FROM ... WHERE ...
+
+Ключ берём из URI: /api/faculties/:id → req.url.split('/')[3].
+
+Сначала SELECT (вернуть удаляемую строку), затем DELETE — как в lab14.
+
+Параметры через .input('f', sql.VarChar(50), id).
+
+RTRIM(FACULTY) — ключ в таблице CHAR(10) с пробелами.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab14/14-01.js — DELETE /api/faculties/:id
+- lab5/05-01.js — db.delete (in-memory аналог)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 41.
