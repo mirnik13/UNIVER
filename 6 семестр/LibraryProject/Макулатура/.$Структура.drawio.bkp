@@ -1,0 +1,85 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="j8X5zcEYCXlaKeHaq9BT">
+    <mxGraphModel dx="683" dy="1565" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-5" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&lt;div style=&quot;&quot;&gt;&amp;lt;&amp;lt;Device&amp;gt;&amp;gt;&amp;nbsp;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;Server&lt;/div&gt;" vertex="1">
+          <mxGeometry height="490" width="790" x="110" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-6" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Docker Container&amp;gt;&amp;gt;&lt;div&gt;MySQL&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="170" x="140" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-7" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;Database Storage&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="162.5" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-8" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Docker Container&amp;gt;&amp;gt;&lt;div&gt;Node.js (Express)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="390" width="196" x="407" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-9" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;Application Logic&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="442.5" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-10" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;Prisma ORM&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="442.5" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-11" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;Route Handlers&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="442.5" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-13" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;Socket.io Server&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="442.5" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-14" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Docker Container&amp;gt;&amp;gt;&lt;div&gt;Nginx&lt;br&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="220" width="170" x="670" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-15" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;Reverse Proxy&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="692.5" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-16" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;React Bundle&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="692.5" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-17" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Device&amp;gt;&amp;gt;&lt;div&gt;User PC&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="440" x="1050" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-18" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Execution Environment&amp;gt;&amp;gt;&lt;div&gt;Web Browser&lt;/div&gt;" vertex="1">
+          <mxGeometry height="215" width="259" x="1131" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-19" parent="1" style="verticalAlign=top;align=center;spacingTop=8;spacingLeft=2;spacingRight=12;shape=cube;size=10;direction=south;fontStyle=4;html=1;whiteSpace=wrap;" value="&amp;lt;&amp;lt;Component&amp;gt;&amp;gt;&lt;div&gt;React SPA Application&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="150" x="1185.5" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-20" edge="1" parent="1" source="hnvL-G5j-CbXexqpoD0x-6" style="shape=flexArrow;endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=0;exitY=0;exitDx=80;exitDy=0;exitPerimeter=0;entryX=0;entryY=0;entryDx=200;entryDy=196;entryPerimeter=0;" target="hnvL-G5j-CbXexqpoD0x-8" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="320" y="450" as="sourcePoint" />
+            <mxPoint x="420" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-21" connectable="0" parent="hnvL-G5j-CbXexqpoD0x-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="TCP" vertex="1">
+          <mxGeometry relative="1" x="-0.0778" y="-3" as="geometry">
+            <mxPoint x="5" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-22" edge="1" parent="1" style="shape=flexArrow;endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=0;exitY=0;exitDx=80;exitDy=0;exitPerimeter=0;entryX=0.499;entryY=0.994;entryDx=0;entryDy=0;entryPerimeter=0;" target="hnvL-G5j-CbXexqpoD0x-14" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="603" y="264.6" as="sourcePoint" />
+            <mxPoint x="700" y="264.6" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-23" connectable="0" parent="hnvL-G5j-CbXexqpoD0x-22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="HTTP/WS" vertex="1">
+          <mxGeometry relative="1" x="-0.0778" y="-3" as="geometry">
+            <mxPoint x="5" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-24" edge="1" parent="1" source="hnvL-G5j-CbXexqpoD0x-5" style="shape=flexArrow;endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=0;exitY=0;exitDx=240;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry height="100" relative="1" width="100" as="geometry">
+            <mxPoint x="950" y="284.47" as="sourcePoint" />
+            <mxPoint x="1050" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hnvL-G5j-CbXexqpoD0x-25" connectable="0" parent="hnvL-G5j-CbXexqpoD0x-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="HTTPS/WSS" vertex="1">
+          <mxGeometry relative="1" x="-0.0778" y="-3" as="geometry">
+            <mxPoint x="5" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

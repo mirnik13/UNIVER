@@ -1,0 +1,46 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="qowsFD8JXpZYxRhKNslI">
+    <mxGraphModel dx="364" dy="835" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Администратор" vertex="1">
+          <mxGeometry height="60" width="30" x="140" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Управление привилегиями" vertex="1">
+          <mxGeometry height="50" width="100" x="210" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Управление пользователем" vertex="1">
+          <mxGeometry height="50" width="100" x="220" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Мониторинг систем" vertex="1">
+          <mxGeometry height="50" width="100" x="250" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Управление" vertex="1">
+          <mxGeometry height="50" width="100" x="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Добавление" vertex="1">
+          <mxGeometry height="50" width="100" x="400" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Изменение" vertex="1">
+          <mxGeometry height="50" width="100" x="400" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-9" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Менеджер" vertex="1">
+          <mxGeometry height="60" width="30" x="250" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Добавление заказа" vertex="1">
+          <mxGeometry height="50" width="100" x="420" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Добавление информации о машине" vertex="1">
+          <mxGeometry height="50" width="100" x="370" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-12" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Удаление информации о машине" vertex="1">
+          <mxGeometry height="50" width="100" x="360" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="7pGj2SIeHYAdQfrq8-PE-13" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Изменение информации о машине" vertex="1">
+          <mxGeometry height="50" width="100" x="300" y="660" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

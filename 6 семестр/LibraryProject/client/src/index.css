@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "PT Serif", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --color-primary-600: #8c6d51;
+  --color-primary-700: #705642;
+  --color-accent-50: #fdfaf6;
+  --color-accent-100: #f5f0e6;
+  --color-sepia-bg: #f4ecd8;
+  --color-sepia-text: #5b4636;
+}
+
+@layer base {
+  body {
+    @apply font-sans text-stone-900 bg-[#fbf9f4] antialiased;
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
