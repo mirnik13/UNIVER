@@ -1,0 +1,11 @@
+[
+    {
+        "id": 3,
+        "name": "ALIAKSANDR",
+        "surname": "BYCHKOUSKI",
+        "address": {
+            "street": "Юбилейная 51",
+            "city": "Сморгонь"
+        }
+    }
+]

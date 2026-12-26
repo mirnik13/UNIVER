@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "sequelize": "^6.37.7",
+    "tedious": "^19.2.1"
+  },
+  "name": "lab18",
+  "version": "1.0.0",
+  "description": "",
+  "main": "18-01.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
