@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>TDWA02-01 - Fetch API</title>
+    <link rel="stylesheet" href="TRWP.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Управление JSON</h1>
+        
+        <div class="inputs">
+            <input type="text" id="op" placeholder="Операция (op)">
+            <input type="number" id="x" placeholder="Значение X">
+            <input type="number" id="y" placeholder="Значение Y">
+        </div>
+
+        <div class="buttons">
+            <button onclick="handleGet()" class="btn get">GET</button>
+            <button onclick="handlePost()" class="btn post">POST</button>
+            <button onclick="handlePut()" class="btn put">PUT</button>
+            <button onclick="handleDelete()" class="btn delete">DELETE</button>
+        </div>
+
+        <div id="result-container">
+            <h3>Результат:</h3>
+            <pre id="result">ответ сервера</pre>
+        </div>
+    </div>
+    <script src="TRWP.js"></script>
+</body>
+</html>

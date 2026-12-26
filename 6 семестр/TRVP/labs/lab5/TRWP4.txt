@@ -1,0 +1,27 @@
+ПИ-ТРWП-3 
+Лабораторная работа 4
+
+
+Задание  
+1.	Разработайте сервер TDWA04-01 (на любой платформе), отвечающий на REST-запросы (GET/POST/PUT/DELETE), при запуске сервер принимает параметры Nick и Port командной строки. В ответах на REST-запросы сервер указывает свой Nick.  Маршрутизация описывается следующей таблицей 
+GET	/*:Port/A	Возвращает JSON: {”Nick”: ”Nick”, ”Method”: ”GET” }   
+POST	/*:Port/A	Возвращает JSON: {”Nick”: ”Nick”, ”Method”: ”POST”}   
+PUT	/*:Port/A	Возвращает JSON: {”Nick”: ”Nick”, ”Method”: ”PUT”}   
+DELETE	/*:Port/A	Возвращает JSON: {”Nick”: ”Nick”, ”Method”: ”DELETE”}   
+     
+2.	Запустите три экземпляра сервера TDWA04-01 с Nick: X, Y, Z. Убедитесь в работоспособности серверов. 
+
+3.	С помощью фреймворка Ocelot разработайте узел API-Gateway проксирующий запросы в соответствии со следующей таблицей 
+
+ API-Gateway 	TDWA04-01
+GET   /api	X	GET /*:Port-X/A
+POST  /api	Y	POST/*:Port-Y/A
+PUT   /api	Z	PUT/*:Port-Z/A
+DELETE /api 	Z 	DELETE /*:Port-Z/A
+
+      
+4.	 Напишите CURL-запросы, демонстрирующие работоспособность web-системы.  
+5.	КОНЕЦ  
+
+
+

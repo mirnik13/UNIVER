@@ -1,0 +1,71 @@
+ПИ-3 
+Лабораторная работа 1
+
+Задание 1 
+1.	Установите сервер NGINX.
+2.	Проверьте его работоспособность.
+
+Задание 2
+3.	Разработайте Web API-приложение (на любой платформе: ASP.NET CORE, Node.JS, GO) именем TDWA01-01
+ 
+Method	Request 	Response
+GET	/NGINX-test:40000	404 – если не найден на сервере JSON-запрос;
+200 – если найден вычислить 
+Content-type: application/json
+{
+  "op": sub", // add, mul, div
+  "x": 3,
+  "y": 5,
+ “result”-2 . // 8, 15, 0
+}
+
+POST	/NGINX-test:40000
+Content-type: application/json
+{
+  "op": sub", // add, mul, div
+  "x": 3,
+  "y": 5
+}
+	409 – если найден на сервере JSON-запрос;
+200 – если не найден 
+Content-type: application/json
+{
+  "op": sub", // add, mul, div
+  "x": 3,
+  "y": 5,
+ “result”-2      // 8, 15, 0
+}
+Сохранить JSON-запрос
+PUT 	/NGINX-test:40000
+Content-type: application/json
+{
+  "op": mul",
+  "x": 6,
+  "y": 5
+}
+
+
+
+
+	404 – если не найден на сервере JSON-запрос;
+200 – если найден 
+Content-type: application/json
+{
+  "op": mul", // add, sub, div
+  "x": 6,
+  "y": 5,
+ “result”:30 . // 11, 1, 1
+}
+Изменить JSON-запрос
+DELETE	/NGINX-test:40000	404 – если не найден на сервере JSON-запрос;
+200 если найден 
+Удалить JSON-запрос
+
+4.	Создайте запросы для в POSTMAN тестирующие работоспособность TDWA01-01.
+
+ Задание 3
+5.	 Настройте прокси сервер на NGINX транслирующий запросы /api/Save-JSON:20000 в /NGINX-test:40000.
+6.	Продемонстрируйте совместную работу NGINX и TDWA01-01.   
+7.	Проверьте работоспособность web-системы с помощью POSTMAN 
+ 
+8.	КОНЕЦ 

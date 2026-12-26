@@ -1,0 +1,9 @@
+docker run -e "ACCEPT_EULA=Y" -e "SA_PASSWORD=Nik13042006!" \
+   -p 1435:1433 --name mssql_server \
+   -v C:\sql_data:/var/opt/mssql \
+   -d mcr.microsoft.com/mssql/server:2022-latest
+
+stop mssql_server 
+docker rm mssql_server
+
+docker run --name nginx-proxy -p 1436:1436 -v ${PWD}/nginx.conf:/etc/nginx/nginx.conf:ro -d nginx
