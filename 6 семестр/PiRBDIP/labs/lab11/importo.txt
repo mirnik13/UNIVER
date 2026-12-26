@@ -1,0 +1,2 @@
+courier delivery;350.555;Moscow;Tver
+heavy cargo;1200.888;SPb;Vyborg

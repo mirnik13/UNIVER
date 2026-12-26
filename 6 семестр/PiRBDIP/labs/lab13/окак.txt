@@ -1,0 +1,70 @@
+
+db.services.insertMany([
+  { title: "Авиа", type: "экспресс", pricePerKm: 150, transport: ["самолет", "вертолет"], active: true },
+  { title: "Морская", type: "стандарт", pricePerKm: 40, transport: ["корабль", "баржа"], active: true },
+  { title: "Авто", type: "эконом", pricePerKm: 60, transport: ["фура", "газель"], options: ["холодильник"] },
+  { title: "ЖД", type: "стандарт", pricePerKm: 50, transport: ["поезд"], active: true }
+]);
+
+
+db.orders.insertMany([
+  { customer: "ООО Вектор", weight: 500, city: "Москва", tags: ["хрупкое", "срочно"], status: "выполнен" },
+  { customer: "ИП Петров", weight: 1200, city: "Самара", tags: ["негабарит"], status: "в пути" },
+  { customer: "ТехноПром", weight: 50, city: "Москва", tags: ["срочно"], status: "ожидание", contact: "+7900111" },
+  { customer: "ГлобалТранс", weight: 3000, city: "Владивосток", tags: ["стандарт"], status: "выполнен" }
+]);
+
+
+db.services.updateOne({ title: "Авто" }, { $set: { pricePerKm: 75 } });
+db.orders.updateOne({ customer: "ТехноПром" }, { $set: { status: "в пути" } });
+
+
+
+db.orders.find({ weight: { $gt: 1000 } })
+
+
+db.services.find({ transport: { $all: ["фура"] } })
+
+
+db.orders.find({ contact: { $exists: true } })
+
+
+db.orders.find({ weight: { $type: "number" } })
+
+
+db.orders.find({ city: { $regex: "^М" } })
+
+
+db.orders.find({}, { customer: 1, city: 1, _id: 0 })
+
+
+db.orders.countDocuments({})
+db.orders.countDocuments({ city: "Москва" })
+
+db.orders.find().skip(1).limit(2)
+
+
+db.orders.distinct("city")
+
+db.orders.aggregate([
+  { $group: { _id: "$city", avgWeight: { $avg: "$weight" } } }
+])
+
+db.orders.aggregate([
+  { $match: { weight: { $gt: 10 } } },
+  { $group: { _id: { city: "$city", state: "$status" }, count: { $sum: 1 } } }
+])
+
+db.services.aggregate([
+  { $match: {} },
+  { $group: { _id: "$type", totalPrice: { $sum: "$pricePerKm" } } }
+])
+
+db.orders.aggregate([
+  {
+    $group: {
+      _id: null, 
+      totalWeight: { $sum: "$weight" } 
+    }
+  }
+])
