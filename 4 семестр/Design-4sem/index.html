@@ -1,0 +1,271 @@
+<!-- Солнечная система — SpaceMirror -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceMirror — Солнечная система</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1a1a1a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      line-height: 2; 
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #000;
+      padding: 10px 20px;
+      border-bottom: 1px solid #333;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 18px;
+      color: #ccc;
+    }
+
+    .site-title {
+      font-size: 20px;
+      color: white;
+      text-align: center;
+      flex: 1;
+    }
+
+    .header-button {
+      background-color: #444;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      overflow: hidden;
+    }
+
+    .sidebar, .planet-info {
+      width: 300px;
+      background-color: #1f1f1f;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .planet-info {
+      background-color: #2b2b2b;
+    }
+.planet-info h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+    .sidebar img, .planet-info img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .planet-info img {
+      border-radius: 50%;
+    }
+
+    h1, h2 {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      font-size: 14px;
+      color: #ccc;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .main {
+      flex: 1;
+      background-color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+    }
+
+    .main img {
+      width: 90%;
+      max-width: 600px;
+    }
+
+    ul {
+      padding-left: 20px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+   footer {
+  background-color: #111;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+
+
+    .button {
+      background-color: #ff3c2f;
+      color: white;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      margin: 5px 4px;
+    }
+
+    .button-secondary {
+      background-color: #444;
+      border-radius: 999px;
+    }
+
+    .button-outline {
+      padding: 10px 20px;
+      border: 1.5px solid #ff3c2f;
+      border-radius: 999px;
+      background-color: transparent;
+      color: #ff3c2f;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .button-outline:hover {
+      background-color: #ff3c2f;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .content {
+        flex-direction: column;
+      }
+
+      .sidebar, .planet-info {
+        width: 100%;
+      }
+
+      .main {
+        order: -1;
+        padding: 10px;
+      }
+
+      .main img {
+        width: 100%;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+
+      .site-title {
+        flex: none;
+        text-align: left;
+      }
+    }
+   .label {
+  color: #777;
+  font-weight: 500;
+}
+
+.footer-right {
+  position: absolute;
+  right: 20px;
+}
+.gradient-text {
+  background: linear-gradient(to right, black, white);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SpaceX</div>
+  <div class="site-title gradient-text">SpaceMir</div>
+
+  <button class="header-button">Системы</button>
+</header>
+
+<div class="content">
+  <div class="sidebar">
+    <h2>Характеристики солнечной системы:</h2>
+    <img src="E:/Универ/4 семестр/Design-4sem/lab6/Images/ssSystemLayout1.jpg" alt="Диаграмма Солнечной системы">
+    <p class="description">
+      Количество спутников: 7
+    </p>
+    <p class="description">
+      Солнечная система — это планетная система, состоящая из центральной звезды — Солнца — и всех связанных с ней гравитацией объектов. К ним относятся восемь планет, их спутники, карликовые планеты, астероиды, кометы и метеороиды. 
+    </p>
+    <p class="description">
+      Солнечная система находится в галактике Млечный Путь и располагается в одном из её спиральных рукавов. Общий возраст системы составляет около 4,6 миллиардов лет. Солнце содержит около 99,86% всей массы Солнечной системы.
+    </p>
+   
+  </div>
+
+  <div class="main">
+    <img src="E:/Универ/4 семестр/Design-4sem/lab6/Images/starSystem.png" alt="Орбиты планет">
+  </div>
+
+  <div class="planet-info">
+    <img src="E:/Универ/4 семестр/Design-4sem/lab6/Images/earth.png" alt="Земля">
+    <h1>Земля</h1>
+    <h2>Характеристики Земли:</h2>
+   <ul>
+  <li><span class="label">Тип:</span> Планета земной (твердоболочной) группы</li>
+  <li><span class="label">Орбита:</span> Третья планета от Солнца</li>
+  <li><span class="label">Возраст:</span> около 4,54 миллиарда лет</li>
+  <li><span class="label">Средний радиус:</span> ≈ 6,371 км</li>
+  <li><span class="label">Экваториальный радиус:</span> 6,378.1 км</li>
+  <li><span class="label">Полярный радиус:</span> 6,356.8 км</li>
+  <li><span class="label">Масса:</span> ≈ 5,972 × 10²⁴ кг</li>
+  <li><span class="label">Объём:</span> ≈ 1,083 × 10¹² км³</li>
+  <li><span class="label">Сила тяжести:</span> 9,807 м/с² на экваторе</li>
+  <li><span class="label">Наклон оси вращения:</span> ≈ 23,44°</li>
+</ul>
+
+  </div>
+</div>
+
+<footer>
+  <div>
+    <button class="button-outline">Создать систему</button>
+    <button class="button">Загрузить систему</button>
+  </div>
+  <button class="button button-secondary footer-right">Поменять фон</button>
+</footer>
+
+
+
+</body>
+</html>
