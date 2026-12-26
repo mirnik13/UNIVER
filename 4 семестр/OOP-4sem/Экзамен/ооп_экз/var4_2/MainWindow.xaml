@@ -1,0 +1,20 @@
+﻿<Window x:Class="var4_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:var4_2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <TextBox x:Name="InCBox" HorizontalAlignment="Left" Margin="281,125,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="InFBox" HorizontalAlignment="Left" Margin="281,227,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="OutFBox" HorizontalAlignment="Left" Margin="641,125,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="OutCBox" HorizontalAlignment="Left" Margin="641,227,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Label Content="Введите значения в градусах Цельсия(С):" HorizontalAlignment="Left" Margin="30,121,0,0" VerticalAlignment="Top" Width="246"/>
+        <Label Content="Введите значения в градусах Фаренгейта(F):" HorizontalAlignment="Left" Margin="10,223,0,0" VerticalAlignment="Top"/>
+        <Button Content="Перевести в Фаренгейты(F):" HorizontalAlignment="Left" Margin="426,115,0,0" VerticalAlignment="Top" Height="38" Width="188" Click="InFButton_Click"/>
+        <Button Content="Перевести в Цельсия(С):" HorizontalAlignment="Left" Margin="426,217,0,0" VerticalAlignment="Top" Height="37" Width="188" Click="InCButton_Click"/>
+
+    </Grid>
+</Window>

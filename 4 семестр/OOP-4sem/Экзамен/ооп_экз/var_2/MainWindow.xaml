@@ -1,0 +1,23 @@
+﻿<Window x:Class="var_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:var_2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <ComboBox Name="StyleBox" HorizontalAlignment="Left" Margin="188,326,0,0" VerticalAlignment="Top" Width="212">
+            <ComboBoxItem Content="Arial Black" FontFamily="Arial Black"/>
+            <ComboBoxItem Content="Freestyle Script" FontFamily="Freestyle Script"/>
+            <ComboBoxItem Content="Constantia" FontFamily="Constantia"/>
+            <ComboBoxItem Content="Times New Roman" FontFamily="Times New Roman"/>
+            <ComboBoxItem Content="Cascadia Code" FontFamily="Cascadia Code"/>
+            <ComboBoxItem Content="Harrington" FontFamily="Harrington"/>
+            <ComboBoxItem Content="Dubai" FontFamily="Dubai"/>
+        </ComboBox>
+        <Button Content="Применить стиль" HorizontalAlignment="Left" Margin="461,327,0,0" VerticalAlignment="Top" Width="151" Click="Button_Click"/>
+        <TextBox x:Name="TextBlock" HorizontalAlignment="Center" Margin="0,108,0,0" TextWrapping="Wrap" Text="Введите текст" VerticalAlignment="Top" Width="424" Height="162"/>
+
+    </Grid>
+</Window>

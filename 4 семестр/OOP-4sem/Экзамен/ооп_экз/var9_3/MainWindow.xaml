@@ -1,0 +1,52 @@
+﻿<Window x:Class="var9_3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:var9_3"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,10" VerticalAlignment="Top" Grid.Row="1">
+            <StackPanel Margin="5" Width="160">
+                <TextBlock Text="Название" />
+                <TextBox x:Name="TitleBox" />
+            </StackPanel>
+
+            <StackPanel Margin="5" Width="160">
+                <TextBlock Text="Дата" />
+                <TextBox x:Name="DateBox" />
+            </StackPanel>
+
+            <StackPanel Margin="5" Width="160">
+                <TextBlock Text="Длительность" />
+                <TextBox x:Name="DurationBox" />
+            </StackPanel>
+            <StackPanel Width="187">
+                <Button Content="Добавить" Width="80" Margin="0,0,0,5" Click="Button_Add"/>
+                <Button Content="Удалить выбранное"  Width="120" Click="Button_Delete"/>
+            </StackPanel>
+        </StackPanel>
+
+        <Label Grid.Row="0" Content="История тренировок" Margin="0,10,0,0" VerticalAlignment="Top" FontSize="20" HorizontalAlignment="Center" HorizontalContentAlignment="Center"/>
+        <DataGrid AutoGenerateColumns="False" CanUserAddRows="False"
+                  SelectionMode="Single" Grid.Row="1"  Margin="0,60,0,108" Grid.RowSpan="2" x:Name="TrainingGrid">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="Auto" />
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*" />
+                <DataGridTextColumn Header="Дата" Binding="{Binding Date}" Width="*" />
+                <DataGridTextColumn Header="Длительность" Binding="{Binding Duration}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button Grid.Row="2" Content="Сохранить в файл JSON" HorizontalAlignment="Center" VerticalAlignment="Top" FontSize="20" Height="52" Width="328" Margin="0,239,0,0" Click="Button_Save"/>
+
+    </Grid>
+</Window>

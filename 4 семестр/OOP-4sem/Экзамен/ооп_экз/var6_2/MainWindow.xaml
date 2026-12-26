@@ -1,0 +1,24 @@
+﻿<Window x:Class="var6_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:var6_2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <ComboBox Name="Operations" HorizontalAlignment="Left" Margin="328,140,0,0" VerticalAlignment="Top" Width="120">
+            <ComboBoxItem Content="+"/>
+            <ComboBoxItem Content="-"/>
+            <ComboBoxItem Content="*"/>
+            <ComboBoxItem Content="/"/>
+        </ComboBox>
+        <TextBox x:Name="firstNumber" HorizontalAlignment="Left" Margin="165,142,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="secondNumber" HorizontalAlignment="Left" Margin="493,142,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
+        <Button Content="Подсчитать" HorizontalAlignment="Left" Margin="165,229,0,0" VerticalAlignment="Top" Height="32" Width="104" Click="Button_Click"/>
+        <TextBox x:Name="Result" HorizontalAlignment="Left" Margin="392,229,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="221" Height="32" Text="Результат"/>
+        <Label Content="Первое число:" HorizontalAlignment="Left" Margin="165,111,0,0" VerticalAlignment="Top"/>
+        <Label Content="Второе число:" HorizontalAlignment="Left" Margin="493,111,0,0" VerticalAlignment="Top"/>
+
+    </Grid>
+</Window>

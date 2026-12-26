@@ -1,0 +1,32 @@
+﻿<Window x:Class="var7_2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:var7_2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid x:Name="MainGrid">
+        <Button x:Name="button" Content="Применить стиль" HorizontalAlignment="Center" Margin="0,329,0,0" VerticalAlignment="Top" Height="42" Width="160" Click="Button_Click"/>
+        <ComboBox Name="ColorBox" HorizontalAlignment="Left" Margin="171,146,0,0" VerticalAlignment="Top" Width="158">
+
+            <ComboBoxItem Background="White" Content="Белый"/>
+            <ComboBoxItem Background="#FF4048FF" Content="Синий"/>
+            <ComboBoxItem Background="#FF3CD326" Content="Зеленый"/>
+            <ComboBoxItem Background="#FFF60000" Content="Красный"/>
+            <ComboBoxItem Background="#FFF8FF03" Content="Желтый"/>
+        </ComboBox>
+        <ComboBox Name="StyleBox" HorizontalAlignment="Left" Margin="453,146,0,0" VerticalAlignment="Top" Width="170">
+
+            <ComboBoxItem Content="Arial Black" FontFamily="Arial Black"/>
+            <ComboBoxItem Content="Impact" FontFamily="Impact"/>
+            <ComboBoxItem Content="Bradley Hand ITC" FontFamily="Bradley Hand ITC"/>
+            <ComboBoxItem Content="Gabriola" FontFamily="Gabriola"/>
+            <ComboBoxItem Content="Times New Roman" FontFamily="Times New Roman"/>
+        </ComboBox>
+        <Label Name="Text" Content="Пример текста для изменения шрифта" HorizontalAlignment="Center" Margin="0,68,0,0" VerticalAlignment="Top" FontSize="20"/>
+        <Label Name="StyleText" Content="Выберите шрифт текста" HorizontalAlignment="Left" Margin="453,120,0,0" VerticalAlignment="Top"/>
+        <Label Name="ColorText" Content="Выберите цвет фона" HorizontalAlignment="Left" Margin="171,125,0,0" VerticalAlignment="Top"/>
+
+    </Grid>
+</Window>
