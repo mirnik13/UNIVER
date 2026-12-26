@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Lab10" tests="1" failures="0">
+  <testcase name="Нагрузка: 50 параллельных запросов" classname="Rental.Tests" />
+</testsuite>

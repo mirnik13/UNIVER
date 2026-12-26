@@ -1,0 +1,164 @@
+Kubernetes control plane is running at https://kubernetes.docker.internal:6443
+
+To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
+NAME             STATUS   ROLES           AGE   VERSION
+docker-desktop   Ready    control-plane   27m   v1.32.2
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 507B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#2 DONE 0.4s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 136B done
+#4 DONE 0.0s
+
+#5 [build 1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#5 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#5 DONE 0.0s
+
+#6 [runtime 1/3] FROM mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1
+#6 resolve mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 15.13kB done
+#7 DONE 0.0s
+
+#8 [build 2/8] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/8] COPY Contracts/Contracts.csproj Contracts/
+#9 CACHED
+
+#10 [build 4/8] COPY Server/Server.csproj Server/
+#10 CACHED
+
+#11 [build 5/8] RUN dotnet restore Server/Server.csproj
+#11 CACHED
+
+#12 [build 6/8] COPY Contracts/ Contracts/
+#12 DONE 0.0s
+
+#13 [build 7/8] COPY Server/ Server/
+#13 DONE 0.1s
+
+#14 [build 8/8] RUN dotnet publish Server/Server.csproj -c Release -o /app/publish --no-restore
+#14 2.040   Contracts -> /src/Contracts/bin/Release/net8.0/Contracts.dll
+#14 2.621 /src/Server/Service.cs(288,33): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [/src/Server/Server.csproj]
+#14 2.722   Server -> /src/Server/bin/Release/net8.0/Server.dll
+#14 2.783   Server -> /app/publish/
+#14 DONE 2.9s
+
+#15 [runtime 2/3] WORKDIR /app
+#15 CACHED
+
+#16 [runtime 3/3] COPY --from=build /app/publish/ .
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.4s done
+#17 exporting manifest sha256:bee2ae979ad140addd920d4ba15323b137f6fe90415d24394eb19dc102490a7b 0.0s done
+#17 exporting config sha256:f43964ed8af1f99aa20a23ab33ceb3490d722cf99e61d77a74491b2d22071034 0.0s done
+#17 exporting attestation manifest sha256:285af628f2eac7d9f04141b396d9bf5a0a5a050df4be1e4e37097a74b2cf1198 0.0s done
+#17 exporting manifest list sha256:29d3f2b2febab770dd82eea0df62fba098fcf098782b65fa662836ba38b6c4ba 0.0s done
+#17 naming to docker.io/library/riot-server:lab10-bootstrap done
+#17 unpacking to docker.io/library/riot-server:lab10-bootstrap 0.1s done
+#17 DONE 0.6s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.tests
+#1 transferring dockerfile: 331B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 136B done
+#3 DONE 0.0s
+
+#4 [1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#4 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 32.06kB done
+#5 DONE 0.0s
+
+#6 [2/8] WORKDIR /src
+#6 CACHED
+
+#7 [3/8] COPY Contracts/ Contracts/
+#7 DONE 0.1s
+
+#8 [4/8] COPY Server/ Server/
+#8 DONE 0.1s
+
+#9 [5/8] COPY Client/ Client/
+#9 DONE 0.0s
+
+#10 [6/8] COPY Tests/ Tests/
+#10 DONE 0.0s
+
+#11 [7/8] RUN dotnet publish Tests/Lab01.Tests.csproj -c Release -o /app
+#11 0.857   Determining projects to restore...
+#11 1.938   Restored /src/Client/Client.csproj (in 129 ms).
+#11 1.948   Restored /src/Contracts/Contracts.csproj (in 120 ms).
+#11 6.804   Restored /src/Server/Server.csproj (in 5 sec).
+#11 6.804   Restored /src/Tests/Lab01.Tests.csproj (in 5 sec).
+#11 9.205   Contracts -> /src/Contracts/bin/Release/net8.0/Contracts.dll
+#11 9.801 /src/Server/Service.cs(288,33): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [/src/Server/Server.csproj]
+#11 9.907   Client -> /src/Client/bin/Release/net8.0/Client.dll
+#11 9.965   Server -> /src/Server/bin/Release/net8.0/Server.dll
+#11 10.56   Lab01.Tests -> /src/Tests/bin/Release/net8.0/Lab01.Tests.dll
+#11 10.66   Lab01.Tests -> /app/
+#11 DONE 10.8s
+
+#12 [8/8] WORKDIR /app
+#12 DONE 0.1s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 3.4s done
+#13 exporting manifest sha256:3859a3e27d3d24a8f49f90be5164d7e5244febc5521fb254c86cc047edc0e761 0.0s done
+#13 exporting config sha256:5d96aa768721b61bc92c110bb8fa2c6d781222a73a22f2ce4c924283e7a31d18 0.0s done
+#13 exporting attestation manifest sha256:30bac4375d534ea1e56f0ffb0ab5a0116d60df58538c26c704386ddb00ef9e56 0.0s done
+#13 exporting manifest list sha256:e1c88825180f72887febbf22c8ca6e7bbcb34e2c57a1ab85b5bd7cfcb980f54f 0.0s done
+#13 naming to docker.io/library/riot-tests:lab10-bootstrap done
+#13 unpacking to docker.io/library/riot-tests:lab10-bootstrap
+#13 unpacking to docker.io/library/riot-tests:lab10-bootstrap 1.0s done
+#13 DONE 4.6s
+WARNING: current commit information was not captured by the build: failed to read current commit information with git rev-parse --is-inside-work-tree
+namespace/lab10 created
+secret/rental-db-secret created
+configmap/riot-config created
+service/rental-db created
+statefulset.apps/rental-db created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+deployment.apps/riot-server created
+service/riot-server created
+Waiting for deployment "riot-server" rollout to finish: 0 of 1 updated replicas are available...
+deployment "riot-server" successfully rolled out
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/rental-db-0                   1/1     Running   0          17s
+pod/riot-server-7d5b7d844-k88hl   1/1     Running   0          5s
+
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/riot-server   1/1     1            1           7s
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/rental-db     ClusterIP   None            <none>        1433/TCP   18s
+service/riot-server   ClusterIP   10.103.55.129   <none>        5000/TCP   6s
+
+NAME                                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-rental-db-0   Bound    pvc-f867b861-1a00-4e9f-b9a7-7128a0a73dbd   2Gi        RWO            hostpath       <unset>                 18s

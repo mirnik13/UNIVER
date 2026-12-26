@@ -1,0 +1,82 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="g8VGu4W30p8dbjstR0un">
+    <mxGraphModel dx="1028" dy="619" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Border" parent="1" style="whiteSpace=wrap;html=1;fillColor=none;strokeColor=#000000;strokeWidth=2;" value="" vertex="1">
+          <mxGeometry height="280" width="1000" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Start" parent="1" style="ellipse;fillColor=#000000;strokeColor=none;html=1;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="St1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Передача файла&lt;br&gt;книги на сервер" vertex="1">
+          <mxGeometry height="60" width="140" x="140" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="St2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Ожидание сохранения&lt;br&gt;файла в БД" vertex="1">
+          <mxGeometry height="60" width="140" x="340" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="St3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Проверка формата&lt;br&gt;и целостности" vertex="1">
+          <mxGeometry height="60" width="140" x="540" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="St4_Ok" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Подтверждение&lt;br&gt;загрузки книги" vertex="1">
+          <mxGeometry height="60" width="140" x="810" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="St4_Fail" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Отклонение&lt;br&gt;загрузки файла" vertex="1">
+          <mxGeometry height="60" width="140" x="750" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="End" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="990" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" edge="1" parent="1" source="Start" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="St1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" edge="1" parent="1" source="St1" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="St2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t3" edge="1" parent="1" source="St2" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="St3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" edge="1" parent="1" source="St3" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.25;entryX=0;entryY=0.5;" target="St4_Ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl4" connectable="0" parent="t4" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="[формат поддерживается]" vertex="1">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t5" edge="1" parent="1" source="St3" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.75;rounded=0;curved=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="700" y="130" />
+              <mxPoint x="700" y="220" />
+              <mxPoint x="750" y="220" />
+            </Array>
+            <mxPoint x="750" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl5" connectable="0" parent="t5" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="[ошибка формата]" vertex="1">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
+            <mxPoint x="10" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6" edge="1" parent="1" source="St4_Ok" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="End">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t7" edge="1" parent="1" source="St4_Fail" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=1;rounded=0;curved=0;" target="St1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="290" />
+              <mxPoint x="210" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl7" connectable="0" parent="t7" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Повторная отправка файла" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

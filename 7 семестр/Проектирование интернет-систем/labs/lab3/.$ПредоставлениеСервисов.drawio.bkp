@@ -1,0 +1,55 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="ChrBwTzJRt-7tOT2T2Dy">
+    <mxGraphModel dx="1389" dy="845" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Obj2" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;dashed=1;borderStyle=dashed;" value="Данные книги&lt;br&gt;из БД" vertex="1">
+          <mxGeometry height="40" width="100" x="30" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="W1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="3.1&lt;hr&gt;Открыть страницу&lt;br&gt;(карточку) книги" vertex="1">
+          <mxGeometry height="80" width="120" x="160" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="E_obj_W1" edge="1" parent="1" source="Obj2" style="endArrow=none;dashed=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="W1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="W2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="3.2&lt;hr&gt;Выбрать действие&lt;br&gt;с книгой" vertex="1">
+          <mxGeometry height="80" width="120" x="320" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="EW1_W2" edge="1" parent="1" source="W1" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="W2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;fontSize=16;" value="X" vertex="1">
+          <mxGeometry height="40" width="40" x="480" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="EW2_J2" edge="1" parent="1" source="W2" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="J2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="W3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="3.3&lt;hr&gt;Загрузить файл&lt;br&gt;в web-ридер" vertex="1">
+          <mxGeometry height="80" width="120" x="580" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="EJ2_W3" edge="1" parent="1" source="J2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" target="W3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="W4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="3.4&lt;hr&gt;Отобразить текст&lt;br&gt;в браузере" vertex="1">
+          <mxGeometry height="80" width="120" x="760" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="EW3_W4" edge="1" parent="1" source="W3" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="W4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="W5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="3.5&lt;hr&gt;Сформировать&lt;br&gt;запрос к LLM" vertex="1">
+          <mxGeometry height="80" width="120" x="580" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="EJ2_W5" edge="1" parent="1" source="J2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="W5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="W6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="3.6&lt;hr&gt;Вывести сгенер.&lt;br&gt;аннотацию" vertex="1">
+          <mxGeometry height="80" width="120" x="760" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="EW5_W6" edge="1" parent="1" source="W5" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="W6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

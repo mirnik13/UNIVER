@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: riot-server
+  namespace: lab10
+spec:
+  type: ClusterIP
+  selector:
+    app: riot-server
+  ports:
+    - name: tcp
+      port: 5000
+      targetPort: tcp
+      protocol: TCP
+

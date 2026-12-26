@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+    options {
+        skipDefaultCheckout(true)
+        disableConcurrentBuilds()
+        timeout(time: 25, unit: 'MINUTES')
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+    stages {
+        stage('Checkout') {
+            steps {
+                deleteDir()
+                checkout scm
+                powershell '& ./ci/pipeline.ps1 -Stage Checkout'
+            }
+        }
+        stage('Restore') { steps { powershell '& ./ci/pipeline.ps1 -Stage Restore' } }
+        stage('Build') { steps { powershell '& ./ci/pipeline.ps1 -Stage Build' } }
+        stage('Test') { steps { powershell '& ./ci/pipeline.ps1 -Stage Test' } }
+        stage('Package') { steps { powershell '& ./ci/pipeline.ps1 -Stage Package' } }
+        stage('Deploy') { steps { powershell '& ./ci/pipeline.ps1 -Stage Deploy' } }
+    }
+    post {
+        always {
+            junit testResults: 'artifacts/*-tests.xml', allowEmptyResults: true
+            archiveArtifacts artifacts: 'artifacts/**', allowEmptyArchive: true, fingerprint: true
+        }
+    }
+}

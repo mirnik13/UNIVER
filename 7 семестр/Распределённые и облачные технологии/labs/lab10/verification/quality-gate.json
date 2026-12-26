@@ -1,0 +1,13 @@
+{
+  "imageBefore": "riot-server:lab10-b2-00b07334",
+  "unitPassed": 11,
+  "result": "PASS",
+  "generationAfter": 2,
+  "packageSkipped": true,
+  "imageAfter": "riot-server:lab10-b2-00b07334",
+  "unitFailed": 1,
+  "generationBefore": 2,
+  "failedImageExists": false,
+  "failedBuild": 3,
+  "deploySkipped": true
+}

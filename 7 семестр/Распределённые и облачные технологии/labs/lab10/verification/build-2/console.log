@@ -1,0 +1,230 @@
+Started by user lab10
+Obtained Jenkinsfile from git git://127.0.0.1:19418/rental-ci.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 25 минут
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] deleteDir
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository git://127.0.0.1:19418/rental-ci.git
+ > git.exe init E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD # timeout=10
+Fetching upstream changes from git://127.0.0.1:19418/rental-ci.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.55.0.windows.5'
+ > git.exe fetch --tags --force --progress -- git://127.0.0.1:19418/rental-ci.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe config remote.origin.url git://127.0.0.1:19418/rental-ci.git # timeout=10
+ > git.exe config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision 00b0733469a18651c7e87fe2de2110b5f1db01e9 (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 00b0733469a18651c7e87fe2de2110b5f1db01e9 # timeout=10
+Commit message: "Read Docker revision metadata as JSON on Windows"
+ > git.exe rev-list --no-walk da3c4c162ae300a9f6b74186c25754beb92b33fb # timeout=10
+[Pipeline] powershell
+00b0733469a18651c7e87fe2de2110b5f1db01e9 Read Docker revision metadata as JSON on Windows
+9.0.305
+Engine=28.3.2
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+riot-server   1/1     1            1           3m26s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Restore)
+[Pipeline] powershell
+  Определение проектов для восстановления...
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Semaphore\ServerSemaphore.csproj (за 135 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Contracts\Contracts.csproj (за 132 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Client\Client.csproj (за 135 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Server.csproj (за 279 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\Lab01.Tests.csproj (за 279 мс).
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] powershell
+  Contracts -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Contracts\bin\Release\net8.0\Contracts.dll
+E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Service.cs(288,33): warning CS1998: В данном асинхронном методе отсутствуют операторы await, поэтому метод будет выполняться синхронно. Воспользуйтесь оператором await для ожидания неблокирующих вызовов API или оператором await Task.Run(...) для выполнения связанных с ЦП заданий в фоновом потоке. [E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Server.csproj]
+  ServerSemaphore -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Semaphore\bin\Release\net8.0\ServerSemaphore.dll
+  Server -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\bin\Release\net8.0\Server.dll
+  Client -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Client\bin\Release\net8.0\Client.dll
+  Lab01.Tests -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\bin\Release\net8.0\Lab01.Tests.dll
+
+Сборка успешно завершена.
+
+E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Service.cs(288,33): warning CS1998: В данном асинхронном методе отсутствуют операторы await, поэтому метод будет выполняться синхронно. Воспользуйтесь оператором await для ожидания неблокирующих вызовов API или оператором await Task.Run(...) для выполнения связанных с ЦП заданий в фоновом потоке. [E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Server.csproj]
+    Предупреждений: 1
+    Ошибок: 0
+
+Прошло времени 00:00:01.64
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] powershell
+[PASS] CI quality gate
+[PASS] Конфигурация по умолчанию
+[PASS] Конфигурация Kubernetes
+[PASS] Пустой режим
+[PASS] Невалидные порты
+[20:56:28.467] Node 1 → AVAILABLE
+[20:56:28.475] Node 2 → AVAILABLE
+[20:56:28.475] Node 3 → AVAILABLE
+[20:56:28.475] Node 4 → AVAILABLE
+[20:56:28.475] Node 5 → AVAILABLE
+[20:56:28.476] Election started
+[20:56:28.476] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+[PASS] Информация о версии сервера
+[PASS] Корректный запрос времени
+[PASS] Неизвестная операция
+[PASS] Пустая модель
+[PASS] Некорректный период аренды
+[PASS] Некорректный номер аренды
+[PASS] Недоступный сервер
+Результат: успешно 12, ошибок 0
+{"Version":"lab10-v1","Instance":"ci-test-server","Mode":"ci-test"}
+[PASS] Версия развернутого сервера
+Результат: успешно 1, ошибок 0
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+Результат: успешно 5, ошибок 0
+50 запросов: 180 мс
+[PASS] Нагрузка: 50 параллельных запросов
+Результат: успешно 1, ошибок 0
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+[Pipeline] powershell
+powershell.exe : #0 building with "desktop-linux" instance using docker driver
+E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD@tmp\durable-6fec8fac\powershellWrapper.ps1:3 знак:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 507B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#2 ...
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:8.0
+#3 DONE 0.6s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/runtime:8.0
+#2 DONE 0.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 136B done
+#4 DONE 0.0s
+
+#5 [runtime 1/3] FROM mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1
+#5 resolve mcr.microsoft.com/dotnet/runtime:8.0@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1 0.0s done
+#5 DONE 0.0s
+
+#6 [build 1/8] FROM mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+#6 resolve mcr.microsoft.com/dotnet/sdk:8.0@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 62.67kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 3/8] COPY Contracts/Contracts.csproj Contracts/
+#8 CACHED
+
+#9 [build 8/8] RUN dotnet publish Server/Server.csproj -c Release -o /app/publish --no-restore
+#9 CACHED
+
+#10 [build 5/8] RUN dotnet restore Server/Server.csproj
+#10 CACHED
+
+#11 [build 7/8] COPY Server/ Server/
+#11 CACHED
+
+#12 [build 6/8] COPY Contracts/ Contracts/
+#12 CACHED
+
+#13 [runtime 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [build 2/8] WORKDIR /src
+#14 CACHED
+
+#15 [build 4/8] COPY Server/Server.csproj Server/
+#15 CACHED
+
+#16 [runtime 3/3] COPY --from=build /app/publish/ .
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:378d6b401ee0d624319ce08e40883e831d67a31e14af7d1862520b08bd20979d 0.0s done
+#17 exporting config sha256:88b9c24bf8929558957846c4170788e63ff13f1f8dac9540ac70f6aac966d8d9 0.0s done
+#17 exporting attestation manifest sha256:5b3651c08270ed5e4baf70514988bc3e00ee257f4592452b732b409ec08d3b3e 0.0s done
+#17 exporting manifest list sha256:9b45501b7b40f9e29a1f54407c48792b1bdf41c1e8b46589c30ecb6815ac6147 0.0s done
+#17 naming to docker.io/library/riot-server:lab10-b2-00b07334 done
+#17 unpacking to docker.io/library/riot-server:lab10-b2-00b07334
+#17 unpacking to docker.io/library/riot-server:lab10-b2-00b07334 0.0s done
+#17 DONE 0.1s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] powershell
+deployment.apps/riot-server image updated
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "riot-server" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "riot-server" rollout to finish: 1 old replicas are pending termination...
+deployment "riot-server" successfully rolled out
+{"Version":"lab10-v1","Instance":"riot-server-bf9f479c8-vbbps","Mode":"kubernetes"}
+[PASS] Версия развернутого сервера
+Результат: успешно 1, ошибок 0
+[PASS] Поиск, аренда, возврат и проверка доступности
+[PASS] Невалидный запрос по сети
+[PASS] Отсутствующий автомобиль
+[PASS] Аренда и отмена
+[PASS] Откат транзакции
+Результат: успешно 5, ошибок 0
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Сохраняю отпечатки (fingerprints)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS
+

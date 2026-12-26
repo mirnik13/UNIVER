@@ -1,0 +1,10 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0
+WORKDIR /src
+COPY Contracts/ Contracts/
+COPY Server/ Server/
+COPY Client/ Client/
+COPY Tests/ Tests/
+RUN dotnet publish Tests/Lab01.Tests.csproj -c Release -o /app
+WORKDIR /app
+ENTRYPOINT ["dotnet", "Lab01.Tests.dll"]
+CMD ["integration"]

@@ -1,0 +1,68 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="ChrBwTzJRt-7tOT2T2Dy">
+    <mxGraphModel dx="1042" dy="634" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start_arrow" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;" target="uow1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="300" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uow1" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:12px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;height:70%;border-bottom:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;Получение запроса на&lt;br&gt;взаимодействие с книгой&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;padding-left:5px;vertical-align:middle;&quot;&gt;A3.1&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="100" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="uow2" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:12px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;height:70%;border-bottom:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;Анализ типа&lt;br&gt;пользовательского запроса&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;padding-left:5px;vertical-align:middle;&quot;&gt;A3.2&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="340" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_1_2" edge="1" parent="1" source="uow1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uow2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="j1" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:14px;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;J1&lt;/td&gt;&lt;td style=&quot;text-align:center;vertical-align:middle;&quot;&gt;X&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="40" width="60" x="580" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2_j1" edge="1" parent="1" source="uow2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="j1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uow3" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:12px;&quot;&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;height:70%;border-bottom:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;Открытие файла книги&lt;br&gt;в web-вкладке&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;padding-left:5px;vertical-align:middle;&quot;&gt;A3.3&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="840" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="e_j1_3" edge="1" parent="1" source="j1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uow3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_j1_3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=11;" value="Запрос на чтение" vertex="1">
+          <mxGeometry height="30" width="120" x="680" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="uow4" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:12px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;height:70%;border-bottom:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;Генерация&lt;br&gt;LLM-аннотации&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;padding-left:5px;vertical-align:middle;&quot;&gt;A3.4&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="840" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="e_j1_4" edge="1" parent="1" source="j1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uow4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_j1_4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Arial;fontSize=11;" value="Запрос на пересказ" vertex="1">
+          <mxGeometry height="30" width="120" x="680" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="j2" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:14px;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;J2&lt;/td&gt;&lt;td style=&quot;text-align:center;vertical-align:middle;&quot;&gt;X&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="40" width="60" x="1060" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3_j2" edge="1" parent="1" source="uow3" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="j2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_4_j2" edge="1" parent="1" source="uow4" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="j2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uow5" parent="1" style="whiteSpace=wrap;html=1;strokeColor=#000000;fillColor=#ffffff;" value="&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; style=&quot;width:100%;height:100%;border-collapse:collapse;font-family:Arial;font-size:12px;&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;2&quot; style=&quot;height:70%;border-bottom:1px solid #000;text-align:center;vertical-align:middle;&quot;&gt;Завершение обработки&lt;br&gt;запроса&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td style=&quot;width:50%;border-right:1px solid #000;padding-left:5px;vertical-align:middle;&quot;&gt;A3.5&lt;/td&gt;&lt;td&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="1180" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e_j2_5" edge="1" parent="1" source="j2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="uow5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end_arrow" edge="1" parent="1" source="uow5" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;exitX=1;exitY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1380" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

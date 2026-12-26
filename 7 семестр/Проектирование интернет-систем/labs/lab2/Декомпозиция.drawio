@@ -1,0 +1,189 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="5epzM6M8fACqzc_LwWxc">
+    <mxGraphModel dx="1226" dy="746" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="A1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Регистрация и&lt;br&gt;управление доступом&lt;br&gt;A1" vertex="1">
+          <mxGeometry height="80" width="160" x="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="A2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Формирование и&lt;br&gt;управление каталогом&lt;br&gt;A2" vertex="1">
+          <mxGeometry height="80" width="160" x="400" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="A3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Предоставление сервисов&lt;br&gt;A3" vertex="1">
+          <mxGeometry height="80" width="160" x="600" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="A4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Обработка&lt;br&gt;обратной связи&lt;br&gt;A4" vertex="1">
+          <mxGeometry height="80" width="160" x="800" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="in_user" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="40" y="160" as="sourcePoint" />
+            <mxPoint x="200" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_in_user" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Данные пользователей" vertex="1">
+          <mxGeometry height="30" width="140" x="50" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="in_files" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="250" y="320" as="sourcePoint" />
+            <mxPoint x="400" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_in_files" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Файлы книг, обложки" vertex="1">
+          <mxGeometry height="30" width="140" x="260" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="in_llm" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="450" y="480" as="sourcePoint" />
+            <mxPoint x="600" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_in_llm" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Запросы к LLM" vertex="1">
+          <mxGeometry height="30" width="140" x="465" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="link1" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="A2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="100" />
+            </Array>
+            <mxPoint x="280" y="100" as="sourcePoint" />
+            <mxPoint x="440" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link2" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="380" y="180" />
+              <mxPoint x="380" y="620" />
+            </Array>
+            <mxPoint x="360" y="180" as="sourcePoint" />
+            <mxPoint x="800" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_link2" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Профиль" vertex="1">
+          <mxGeometry height="30" width="80" x="390" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="link3" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="580" y="320" />
+              <mxPoint x="580" y="460" />
+            </Array>
+            <mxPoint x="560" y="320" as="sourcePoint" />
+            <mxPoint x="600" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_link3" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Список книг,&lt;br&gt;данные БД" vertex="1">
+          <mxGeometry height="40" width="100" x="585" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="out_cat" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="560" y="340" as="sourcePoint" />
+            <mxPoint x="690" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_out_cat" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Каталог и фильтры" vertex="1">
+          <mxGeometry height="30" width="150" x="590" y="305" as="geometry" />
+        </mxCell>
+        <mxCell id="out_books" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="760" y="480" as="sourcePoint" />
+            <mxPoint x="880" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_out_books" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Книги, LLM-пересказы" vertex="1">
+          <mxGeometry height="30" width="150" x="770" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="out_fb" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="960" y="640" as="sourcePoint" />
+            <mxPoint x="1080" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_out_fb" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Опубликованные&lt;br&gt;отзывы" vertex="1">
+          <mxGeometry height="40" width="110" x="970" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_access" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="280" y="40" as="sourcePoint" />
+            <mxPoint x="280" y="120" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_ctrl_access" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" value="Права доступа&lt;br&gt;и роли" vertex="1">
+          <mxGeometry height="40" width="100" x="290" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_rules" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="880" y="510" as="sourcePoint" />
+            <mxPoint x="880" y="600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_ctrl_rules" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" value="Правила платформы,&lt;br&gt;модерации" vertex="1">
+          <mxGeometry height="40" width="140" x="890" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="mech_sys_bus" edge="1" parent="1" style="endArrow=none;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="140" y="760" as="sourcePoint" />
+            <mxPoint x="920" y="760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_mech_sys" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Веб-приложение (Система, БД)" vertex="1">
+          <mxGeometry height="30" width="200" x="150" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="mech_sys_1" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="320" y="760" as="sourcePoint" />
+            <mxPoint x="320" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mech_sys_2" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="520" y="760" as="sourcePoint" />
+            <mxPoint x="520" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mech_sys_3" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="720" y="760" as="sourcePoint" />
+            <mxPoint x="720" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mech_sys_4" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="760" as="sourcePoint" />
+            <mxPoint x="920" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mech_client" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="240" y="280" as="sourcePoint" />
+            <mxPoint x="240" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_mech_client" parent="1" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;" value="Клиенты&lt;br&gt;(Админ, Читатель)" vertex="1">
+          <mxGeometry height="40" width="120" x="110" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="mech_llm" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="640" y="730" as="sourcePoint" />
+            <mxPoint x="640" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_mech_llm" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" value="Внешний&lt;br&gt;LLM-сервис" vertex="1">
+          <mxGeometry height="40" width="100" x="570" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="att6S8XfV9jmesiB_3Cu-1" edge="1" parent="1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="A4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="640" as="sourcePoint" />
+            <mxPoint x="800" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="txt_in_fb" parent="1" style="text;html=1;align=left;verticalAlign=bottom;whiteSpace=wrap;rounded=0;" value="Тексты отзывов, оценки" vertex="1">
+          <mxGeometry height="30" width="150" x="605" y="630" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

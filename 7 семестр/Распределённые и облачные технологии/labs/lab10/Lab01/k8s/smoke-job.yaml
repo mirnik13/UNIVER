@@ -1,0 +1,22 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: riot-smoke
+  namespace: lab10
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 180
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: tests
+          image: riot-tests:lab10-bootstrap
+          imagePullPolicy: IfNotPresent
+          args: [integration]
+          env:
+            - name: SERVER_HOST
+              value: riot-server
+            - name: SERVER_PORT
+              value: "5000"
+

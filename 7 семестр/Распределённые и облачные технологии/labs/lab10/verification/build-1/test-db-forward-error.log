@@ -1,0 +1,2 @@
+E1130 20:55:06.588642   28652 portforward.go:404] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:60970->127.0.0.1:60987: read tcp4 127.0.0.1:60970->127.0.0.1:60987: wsarecv: An existing connection was forcibly closed by the remote host."
+E1130 20:55:06.595487   28652 portforward.go:404] "Unhandled Error" err="error copying from local connection to remote stream: writeto tcp4 127.0.0.1:60970->127.0.0.1:60989: read tcp4 127.0.0.1:60970->127.0.0.1:60989: wsarecv: An existing connection was forcibly closed by the remote host."

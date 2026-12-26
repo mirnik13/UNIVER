@@ -1,0 +1,142 @@
+ЛР10 Ручная проверка
+
+Jenkins http://127.0.0.1:18080/, Job RIOT-CICD. Данные входа: lab10/.local/jenkins-login.json (вне Git). В namespace lab10 работает lab10-v2. Новые Pipeline и ручные аренды выполняйте по очереди.
+
+9 Ручная проверка Jenkins
+
+Запуск подготовленной среды
+
+Откройте PowerShell из lab10/Lab01. Docker Desktop и Kubernetes должны работать. На текущем компьютере инструменты и Git уже подготовлены, поэтому повторная установка не требуется. После перезапуска компьютера выполните:
+
+./scripts/start-jenkins.ps1
+
+Откройте http://127.0.0.1:18080/. Логин lab10; пароль находится в lab10/.local/jenkins-login.json. Скопируйте его локально для входа и не добавляйте файл в Git. Подождите завершения запуска Jenkins, если страница еще недоступна.
+
+Проверка задания
+
+Откройте RIOT-CICD → Configure. В Pipeline должны быть Pipeline script from SCM, SCM Git, URL git://127.0.0.1:19418/rental-ci.git, ветка */main, Script Path Jenkinsfile. Вернитесь к заданию и выберите Build Now. В истории появится следующий номер сборки.
+
+Проверьте Stage View: Checkout, Restore, Build, Test, Package, Deploy. Откройте Console Output и найдите Git SHA, команды .NET, итоги тестов, тег образа, rollout и ответ версии. В Test Result ожидаются 25 успешных проверок, в Artifacts — build.json, image.json, deployment.json и шесть JUnit-файлов.
+
+Проверка через подготовленный API helper
+
+./scripts/jenkins-api.ps1 -Action Build
+
+./scripts/jenkins-api.ps1 -Action Status
+
+./scripts/jenkins-api.ps1 -Action Collect -BuildNumber <номер>
+
+Build запускает тот же Jenkins Job, а не локальную имитацию Pipeline. Status показывает фактические состояния этапов. Collect после завершения сохраняет Console Output, JUnit-результаты и артефакты в verification/build-N. Пароль читается helper в память и не выводится.
+
+Проверка нового commit
+
+Измените Server/BuildInfo.cs, например с lab10-v2 на lab10-v3. Создайте commit, выполните git push origin main и Build Now. Ожидается новый SHA в Checkout, новый уникальный тег и новая версия в GetServerInfo после Deploy. Сам push не запускает Job автоматически: выбран разрешенный заданием ручной запуск, Poll SCM и webhook не настроены.
+
+
+
+10 Ручная проверка приложения и ошибки теста
+
+Доступ к приложению
+
+В одном терминале оставьте работающей команду:
+
+kubectl --context docker-desktop -n lab10 port-forward service/riot-server 16000:5000
+
+В другом терминале из lab10/Lab01:
+
+$env:SERVER_HOST='127.0.0.1'
+
+$env:SERVER_PORT='16000'
+
+dotnet run --project Client
+
+Меню 15 должно показать lab10-v2 и имя Pod, соответствующее текущему выпуску. Меню 1: Toyota Corolla → IsAvailable=true. Меню 2: Toyota Corolla, Ivan Petrov, 01.01.2027–05.01.2027 → успешная аренда; сохраните фактический RentalId. Повторный поиск показывает занятость. Меню 5 с этим ID возвращает автомобиль; поиск снова показывает доступность.
+
+Создайте аренду Ford Focus и отмените ее через меню 6; повторная отмена дает RENTAL_NOT_FOUND. Пустая модель дает INVALID_DATA, отсутствующая модель — CAR_NOT_FOUND. Меню 3 со свободной Honda Civic моделирует ошибку: после нее автомобиль остается свободным. Не запускайте ручные аренды одновременно с Pipeline.
+
+Повторение негативного эксперимента
+
+Сохраните текущий image Deployment. В Tests/CiExperiment.cs временно установите ForceFailure => true, создайте commit, push и Build Now. Ожидается FAILURE этапа Test, одна ошибка в JUnit, сообщения о пропуске Package и Deploy. Убедитесь, что образ и поколение Deployment остались прежними.
+
+kubectl --context docker-desktop -n lab10 get deployment riot-server -o yaml
+
+git add Tests/CiExperiment.cs
+
+git commit -m 'Experiment with failing unit test'
+
+git push origin main
+
+После демонстрации восстановите false, создайте исправляющий commit, push и повторите Pipeline. Итог должен быть SUCCESS. В сданной работе переключатель уже восстановлен в false, а исправляющий выпуск фактически выполнен.
+
+
+
+11 Диагностика и воспроизводимость
+
+Симптом | Проверка и исправление
+
+Jenkins не запускается | Использовать переносимую Java 21, проверить .local/jenkins-error.log, порт 18080 и PID. Java 8 из PATH не подходит.
+
+Git checkout не проходит | Проверить git daemon, порт 19418, remote, ветку main, путь Jenkinsfile и push. Для доверенной папки с другим владельцем Windows указать точный safe.directory без глобального wildcard.
+
+Команда доступна только вручную | Проверить PATH и учетную запись Jenkins; после изменения окружения перезапустить процесс Jenkins.
+
+Ошибка Restore или Build | Проверить доступ NuGet, .NET SDK и Console Output. SDK 9 нужен для решения slnx, проекты остаются net8.0.
+
+Test FAILURE | Открыть Test Result и XML. Для учебного сбоя восстановить ForceFailure=false и выполнить commit/push.
+
+Package не видит Docker | Проверить docker info из Jenkins и права текущей учетной записи. JSON image inspect исключает проблему вложенных кавычек.
+
+Pod Pending | Проверить describe, события, PVC и requests. Ресурсы lab9 и lab10 одновременно используют один узел.
+
+ImagePullBackOff | Сверить тег Package и Deployment, доступность образа в общем Docker Engine, imagePullPolicy.
+
+Deploy завершился, запросы не работают | Проверить SQL, Ready, Service selector, endpoints, port-forward и фактическую версию GetServerInfo.
+
+Как читать результат
+
+Успешные Docker build и kubectl set image сами по себе недостаточны. В работе проверены полный проход Jenkins, SHA и метка образа, rollout, фактический image API, ответ версии и предметные операции. На ошибочном тесте отдельно подтверждены отсутствие образа и неизменность поколения Deployment.
+
+Файлы доказательств
+
+bootstrap.log содержит первичное развертывание. jenkins-plugins.log — установку плагинов. build-1…build-4 содержат результаты реальных Jenkins-запусков. quality-gate-before.json и quality-gate.json фиксируют негативный эксперимент. final.json и client-menu.log подтверждают итоговую среду и доступ клиента. Файлы credentials и kubeconfig в доказательства не копируются.
+
+
+
+12 Сравнение и выводы для защиты
+
+Действие | Ручной запуск lab9 | Автоматизация lab10
+
+Получение кода | Рабочая папка пользователя | Jenkins получает Jenkinsfile и commit из Git remote
+
+Сборка и проверки | Команды запускаются вручную | Restore, Build и Test обязательны и последовательны
+
+Версия образа | Тег lab9 | Номер Jenkins build, SHA8 и метка полного SHA
+
+Ошибка теста | Нужен ручной контроль продолжения | Pipeline прекращает доставку и публикует JUnit
+
+Обновление | apply/set image вручную | Package и Deploy после успешного Test
+
+Контроль результата | Просмотр Pod и операции клиента | rollout, проверка image, версии и 5 предметных сценариев
+
+Доказательства | Локальные журналы | История Jenkins, Test Result, Artifacts и экспорт verification
+
+CI Delivery и Deployment
+
+Continuous Integration объединяет получение изменений, сборку и автоматические проверки. Continuous Delivery подготавливает проверенный выпуск к развертыванию, которое может требовать отдельного решения. Continuous Deployment автоматически развертывает прошедший проверки выпуск. В этой работе запуск Job ручной, но после запуска переход от тестов к развертыванию автоматический, без дополнительного подтверждения Deploy.
+
+Преимущества и границы
+
+Pipeline воспроизводимо связывает commit, тесты, образ и работающую версию и блокирует доставку при неуспешном обязательном этапе. Конфигурация находится в Git и проверена повторным изменением кода. Доступность старой версии во время негативного теста подтверждена отдельно.
+
+Ограничения: один локальный компьютер, один Jenkins executor, локальный Git remote и Docker Engine, одна реплика сервера lab10, широкие права текущего пользователя. CI-базы оставлены для анализа и при длительном использовании требуют политики очистки. Внедрение registry, отдельного агента, разграничения прав и полноценной репликации выходит за учебную конфигурацию.
+
+Источники
+
+Задание: lab10/ЛР_10_РиОТ.docx. Основа приложения: lab9/Lab01. Подтвержденные результаты получены из локального Jenkins API, Docker и Kubernetes.
+
+Jenkins WAR и Java
+https://www.jenkins.io/doc/book/installing/war-file/
+https://www.jenkins.io/doc/administration/requirements/java/
+
+Jenkins Pipeline и синтаксис
+https://www.jenkins.io/doc/book/pipeline/syntax/

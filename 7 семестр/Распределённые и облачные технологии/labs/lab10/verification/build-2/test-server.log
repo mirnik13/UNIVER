@@ -1,0 +1,314 @@
+[VERSION] lab10-v1
+[CONFIG] Application mode: ci-test; Instance: ci-test-server; Port: 61277
+[DB] Начинаем инициализацию кластера баз данных...
+[DB MSSQL] База данных Lab10CiB2_Primary инициализирована тестовыми данными.
+[DB MSSQL] База данных Lab10CiB2_Replica инициализирована тестовыми данными.
+[DB] Схемы Primary и Replica готовы. Существующие данные сохранены.
+[20:56:33.685] Node 1  AVAILABLE
+[20:56:33.693] Node 2  AVAILABLE
+[20:56:33.694] Node 3  AVAILABLE
+[20:56:33.694] Node 4  AVAILABLE
+[20:56:33.695] Node 5  AVAILABLE
+[20:56:33.696] Election started
+[20:56:33.698] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+Сервер запущен на порту 61277
+Client 1 подключился
+Client 1 отключился
+Client 2 подключился
+[Instance: ci-test-server] [20:56:34.162] Client 2  START (Op: GetServerInfo, TaskId: 2, ThreadId: 10)
+[Instance: ci-test-server] [20:56:34.166] Client 2  END (Op: GetServerInfo, TaskId: 2, ThreadId: 10)
+Client 2 отключился
+Client 3 подключился
+[Instance: ci-test-server] [20:56:34.294] Client 3  START (Op: SearchCar, TaskId: 3, ThreadId: 10)
+[Instance: ci-test-server] [20:56:34.353] Client 3  END (Op: SearchCar, TaskId: 3, ThreadId: 10)
+[Instance: ci-test-server] [20:56:34.362] Client 3  START (Op: CreateRental, TaskId: 3, ThreadId: 10)
+[Instance: ci-test-server] [20:56:34.380] Client 3  LOCK WAIT (Op: CreateRental, TaskId: 4, ThreadId: 5)
+[Instance: ci-test-server] [20:56:34.380] Client 3  LOCK ENTERED (Op: CreateRental, TaskId: 4, ThreadId: 5)
+[Instance: ci-test-server] [20:56:34.380] Client 3  Текущая БД: PRIMARY (Op: Cluster, TaskId: 4, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.426] Client 3  COMMIT SUCCESS (Op: CreateRental, TaskId: 4, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.440] Client 3  Данные скопированы в REPLICA (Op: Replication, TaskId: 4, ThreadId: 5)
+[PUBLISHER] Публикация события RentalCreated...
+[Instance: ci-test-server] [20:56:37.441] Client 3  UNLOCK (Op: CreateRental, TaskId: 4, ThreadId: 5)
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:1 Time:17:56:37.441
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[Instance: ci-test-server] [20:56:37.444] Client 3  END (Op: CreateRental, TaskId: 3, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.445] Client 3  START (Op: SearchCar, TaskId: 3, ThreadId: 5)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: ci-test-server] [20:56:37.447] Client 3  END (Op: SearchCar, TaskId: 3, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.452] Client 3  START (Op: ReturnCar, TaskId: 3, ThreadId: 5)
+[PUBLISHER] Публикация события CarReturned...
+[BROKER 'MainBroker'] Получено событие: [CarReturned] ID:1 Time:17:56:37.478
+[Instance: ci-test-server] [20:56:37.479] System  COMMIT SUCCESS (Op: CarReturned, TaskId: N/A, ThreadId: 5)
+[BROKER 'MainBroker'] Отправка CarReturned подписчику LoggerService (Попытка 1)...
+[Instance: ci-test-server] [20:56:37.479] Client 3  END (Op: ReturnCar, TaskId: 3, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.479] Client 3  START (Op: SearchCar, TaskId: 3, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.482] Client 3  END (Op: SearchCar, TaskId: 3, ThreadId: 5)
+Client 3 отключился
+Client 4 подключился
+[Instance: ci-test-server] [20:56:37.486] Client 4  START (Op: SearchCar, TaskId: 5, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.486] Client 4  END (Op: SearchCar, TaskId: 5, ThreadId: 5)
+Client 4 отключился
+Client 5 подключился
+[Instance: ci-test-server] [20:56:37.488] Client 5  START (Op: SearchCar, TaskId: 6, ThreadId: 10)
+[Instance: ci-test-server] [20:56:37.492] Client 5  END (Op: SearchCar, TaskId: 6, ThreadId: 10)
+Client 5 отключился
+Client 6 подключился
+[Instance: ci-test-server] [20:56:37.494] Client 6  START (Op: CreateRental, TaskId: 7, ThreadId: 5)
+[Instance: ci-test-server] [20:56:37.499] Client 6  LOCK WAIT (Op: CreateRental, TaskId: 8, ThreadId: 10)
+[Instance: ci-test-server] [20:56:37.499] Client 6  LOCK ENTERED (Op: CreateRental, TaskId: 8, ThreadId: 10)
+[Instance: ci-test-server] [20:56:37.499] Client 6  Текущая БД: PRIMARY (Op: Cluster, TaskId: 8, ThreadId: 10)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 1
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: CarReturned для ID 1
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал CarReturned.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 1
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: ci-test-server] [20:56:40.524] Client 6  COMMIT SUCCESS (Op: CreateRental, TaskId: 8, ThreadId: 10)
+[Instance: ci-test-server] [20:56:40.536] Client 6  Данные скопированы в REPLICA (Op: Replication, TaskId: 8, ThreadId: 10)
+[PUBLISHER] Публикация события RentalCreated...
+[BROKER 'MainBroker'] Получено событие: [RentalCreated] ID:2 Time:17:56:40.536
+[Instance: ci-test-server] [20:56:40.536] Client 6  UNLOCK (Op: CreateRental, TaskId: 8, ThreadId: 10)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику LoggerService (Попытка 1)...
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику NotificationService (Попытка 1)...
+[Instance: ci-test-server] [20:56:40.537] Client 6  END (Op: CreateRental, TaskId: 7, ThreadId: 10)
+[BROKER 'MainBroker'] Отправка RentalCreated подписчику AnalyticsService (Попытка 1)...
+[Instance: ci-test-server] [20:56:40.537] Client 6  START (Op: CancelRental, TaskId: 7, ThreadId: 5)
+[PUBLISHER] Публикация события RentalCancelled...
+[BROKER 'MainBroker'] Получено событие: [RentalCancelled] ID:2 Time:17:56:40.554
+[Instance: ci-test-server] [20:56:40.554] System  COMMIT SUCCESS (Op: RentalCancelled, TaskId: N/A, ThreadId: 5)
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику LoggerService (Попытка 1)...
+[Instance: ci-test-server] [20:56:40.555] Client 6  END (Op: CancelRental, TaskId: 7, ThreadId: 5)
+[BROKER 'MainBroker'] Отправка RentalCancelled подписчику NotificationService (Попытка 1)...
+[Instance: ci-test-server] [20:56:40.555] Client 6  START (Op: CancelRental, TaskId: 7, ThreadId: 10)
+[Instance: ci-test-server] [20:56:40.565] Client 6  END (Op: CancelRental, TaskId: 7, ThreadId: 10)
+Client 6 отключился
+Client 7 подключился
+[Instance: ci-test-server] [20:56:40.569] Client 7  START (Op: CreateRental, TaskId: 9, ThreadId: 10)
+[Instance: ci-test-server] [20:56:40.577] Client 7  LOCK WAIT (Op: CreateRental, TaskId: 10, ThreadId: 5)
+[Instance: ci-test-server] [20:56:40.578] Client 7  LOCK ENTERED (Op: CreateRental, TaskId: 10, ThreadId: 5)
+[Instance: ci-test-server] [20:56:40.578] Client 7  Текущая БД: PRIMARY (Op: Cluster, TaskId: 10, ThreadId: 5)
+   -> [LoggerService] Записано в лог: RentalCreated для ID 2
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCreated.
+   -> [LoggerService] Записано в лог: RentalCancelled для ID 2
+[BROKER 'MainBroker'] LoggerService УСПЕШНО обработал RentalCancelled.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 2
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCreated.
+   -> [NotificationService] СМС отправлено клиенту по поводу авто ID 2
+[BROKER 'MainBroker'] NotificationService УСПЕШНО обработал RentalCancelled.
+   -> [AnalyticsService] Обновлен дашборд аналитики. Событие: RentalCreated
+[BROKER 'MainBroker'] AnalyticsService УСПЕШНО обработал RentalCreated.
+[Instance: ci-test-server] [20:56:43.606] Client 7  ROLLBACK: Искусственный сбой БД! (Op: CreateRental, TaskId: 10, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.607] Client 7  UNLOCK (Op: CreateRental, TaskId: 10, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.607] Client 7  END (Op: CreateRental, TaskId: 9, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.607] Client 7  START (Op: SearchCar, TaskId: 9, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.610] Client 7  END (Op: SearchCar, TaskId: 9, ThreadId: 5)
+Client 7 отключился
+Client 8 подключился
+Client 9 подключился
+Client 10 подключился
+Client 11 подключился
+Client 12 подключился
+Client 13 подключился
+Client 14 подключился
+Client 15 подключился
+Client 16 подключился
+Client 17 подключился
+Client 18 подключился
+Client 19 подключился
+Client 20 подключился
+Client 21 подключился
+Client 22 подключился
+Client 23 подключился
+Client 24 подключился
+Client 25 подключился
+Client 26 подключился
+Client 27 подключился
+Client 28 подключился
+Client 29 подключился
+Client 30 подключился
+Client 31 подключился
+Client 32 подключился
+Client 33 подключился
+Client 34 подключился
+Client 35 подключился
+Client 36 подключился
+Client 37 подключился
+Client 38 подключился
+Client 39 подключился
+Client 40 подключился
+Client 41 подключился
+Client 42 подключился
+Client 43 подключился
+Client 44 подключился
+Client 45 подключился
+Client 46 подключился
+Client 47 подключился
+Client 48 подключился
+Client 49 подключился
+Client 50 подключился
+Client 51 подключился
+Client 52 подключился
+Client 53 подключился
+Client 54 подключился
+Client 55 подключился
+Client 56 подключился
+Client 57 подключился
+[Instance: ci-test-server] [20:56:43.724] Client 20  START (Op: SearchCar, TaskId: 23, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.724] Client 19  START (Op: SearchCar, TaskId: 22, ThreadId: 11)
+[Instance: ci-test-server] [20:56:43.724] Client 12  START (Op: SearchCar, TaskId: 15, ThreadId: 7)
+[Instance: ci-test-server] [20:56:43.725] Client 16  START (Op: SearchCar, TaskId: 19, ThreadId: 10)
+[Instance: ci-test-server] [20:56:43.725] Client 14  START (Op: SearchCar, TaskId: 17, ThreadId: 12)
+[Instance: ci-test-server] [20:56:43.725] Client 17  START (Op: SearchCar, TaskId: 20, ThreadId: 13)
+[Instance: ci-test-server] [20:56:43.725] Client 15  START (Op: SearchCar, TaskId: 18, ThreadId: 14)
+[Instance: ci-test-server] [20:56:43.725] Client 21  START (Op: SearchCar, TaskId: 24, ThreadId: 15)
+[Instance: ci-test-server] [20:56:43.725] Client 8  START (Op: SearchCar, TaskId: 11, ThreadId: 16)
+[Instance: ci-test-server] [20:56:43.726] Client 22  START (Op: SearchCar, TaskId: 25, ThreadId: 18)
+[Instance: ci-test-server] [20:56:43.726] Client 18  START (Op: SearchCar, TaskId: 21, ThreadId: 19)
+[Instance: ci-test-server] [20:56:43.726] Client 9  START (Op: SearchCar, TaskId: 12, ThreadId: 17)
+[Instance: ci-test-server] [20:56:43.726] Client 23  START (Op: SearchCar, TaskId: 26, ThreadId: 21)
+[Instance: ci-test-server] [20:56:43.727] Client 11  START (Op: SearchCar, TaskId: 14, ThreadId: 22)
+[Instance: ci-test-server] [20:56:43.726] Client 10  START (Op: SearchCar, TaskId: 13, ThreadId: 20)
+[Instance: ci-test-server] [20:56:43.727] Client 13  START (Op: SearchCar, TaskId: 16, ThreadId: 23)
+[Instance: ci-test-server] [20:56:43.727] Client 26  START (Op: SearchCar, TaskId: 29, ThreadId: 24)
+[Instance: ci-test-server] [20:56:43.728] Client 20  END (Op: SearchCar, TaskId: 23, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.729] Client 24  START (Op: SearchCar, TaskId: 27, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.738] Client 12  END (Op: SearchCar, TaskId: 15, ThreadId: 7)
+[Instance: ci-test-server] [20:56:43.739] Client 27  START (Op: SearchCar, TaskId: 30, ThreadId: 7)
+[Instance: ci-test-server] [20:56:43.741] Client 16  END (Op: SearchCar, TaskId: 19, ThreadId: 10)
+[Instance: ci-test-server] [20:56:43.741] Client 25  START (Op: SearchCar, TaskId: 28, ThreadId: 10)
+[Instance: ci-test-server] [20:56:43.742] Client 14  END (Op: SearchCar, TaskId: 17, ThreadId: 12)
+[Instance: ci-test-server] [20:56:43.743] Client 28  START (Op: SearchCar, TaskId: 31, ThreadId: 12)
+[Instance: ci-test-server] [20:56:43.745] Client 17  END (Op: SearchCar, TaskId: 20, ThreadId: 13)
+[Instance: ci-test-server] [20:56:43.745] Client 30  START (Op: SearchCar, TaskId: 33, ThreadId: 13)
+[Instance: ci-test-server] [20:56:43.750] Client 15  END (Op: SearchCar, TaskId: 18, ThreadId: 14)
+[Instance: ci-test-server] [20:56:43.750] Client 32  START (Op: SearchCar, TaskId: 35, ThreadId: 14)
+[Instance: ci-test-server] [20:56:43.752] Client 21  END (Op: SearchCar, TaskId: 24, ThreadId: 15)
+[Instance: ci-test-server] [20:56:43.752] Client 29  START (Op: SearchCar, TaskId: 32, ThreadId: 15)
+[Instance: ci-test-server] [20:56:43.753] Client 8  END (Op: SearchCar, TaskId: 11, ThreadId: 16)
+[Instance: ci-test-server] [20:56:43.753] Client 31  START (Op: SearchCar, TaskId: 34, ThreadId: 16)
+[Instance: ci-test-server] [20:56:43.755] Client 22  END (Op: SearchCar, TaskId: 25, ThreadId: 18)
+[Instance: ci-test-server] [20:56:43.755] Client 33  START (Op: SearchCar, TaskId: 36, ThreadId: 18)
+[Instance: ci-test-server] [20:56:43.756] Client 18  END (Op: SearchCar, TaskId: 21, ThreadId: 19)
+[Instance: ci-test-server] [20:56:43.756] Client 35  START (Op: SearchCar, TaskId: 38, ThreadId: 19)
+[Instance: ci-test-server] [20:56:43.758] Client 9  END (Op: SearchCar, TaskId: 12, ThreadId: 17)
+[Instance: ci-test-server] [20:56:43.758] Client 38  START (Op: SearchCar, TaskId: 41, ThreadId: 17)
+[Instance: ci-test-server] [20:56:43.759] Client 23  END (Op: SearchCar, TaskId: 26, ThreadId: 21)
+[Instance: ci-test-server] [20:56:43.760] Client 37  START (Op: SearchCar, TaskId: 40, ThreadId: 21)
+[Instance: ci-test-server] [20:56:43.761] Client 11  END (Op: SearchCar, TaskId: 14, ThreadId: 22)
+[Instance: ci-test-server] [20:56:43.762] Client 36  START (Op: SearchCar, TaskId: 39, ThreadId: 22)
+[Instance: ci-test-server] [20:56:43.763] Client 10  END (Op: SearchCar, TaskId: 13, ThreadId: 20)
+[Instance: ci-test-server] [20:56:43.763] Client 43  START (Op: SearchCar, TaskId: 46, ThreadId: 20)
+[Instance: ci-test-server] [20:56:43.765] Client 13  END (Op: SearchCar, TaskId: 16, ThreadId: 23)
+[Instance: ci-test-server] [20:56:43.765] Client 42  START (Op: SearchCar, TaskId: 45, ThreadId: 23)
+[Instance: ci-test-server] [20:56:43.766] Client 26  END (Op: SearchCar, TaskId: 29, ThreadId: 24)
+[Instance: ci-test-server] [20:56:43.767] Client 44  START (Op: SearchCar, TaskId: 47, ThreadId: 24)
+[Instance: ci-test-server] [20:56:43.769] Client 24  END (Op: SearchCar, TaskId: 27, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.769] Client 47  START (Op: SearchCar, TaskId: 50, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.770] Client 27  END (Op: SearchCar, TaskId: 30, ThreadId: 7)
+[Instance: ci-test-server] [20:56:43.771] Client 34  START (Op: SearchCar, TaskId: 37, ThreadId: 7)
+[Instance: ci-test-server] [20:56:43.772] Client 25  END (Op: SearchCar, TaskId: 28, ThreadId: 10)
+[Instance: ci-test-server] [20:56:43.772] Client 45  START (Op: SearchCar, TaskId: 48, ThreadId: 10)
+[Instance: ci-test-server] [20:56:43.775] Client 28  END (Op: SearchCar, TaskId: 31, ThreadId: 12)
+[Instance: ci-test-server] [20:56:43.775] Client 51  START (Op: SearchCar, TaskId: 54, ThreadId: 12)
+[Instance: ci-test-server] [20:56:43.776] Client 30  END (Op: SearchCar, TaskId: 33, ThreadId: 13)
+[Instance: ci-test-server] [20:56:43.777] Client 48  START (Op: SearchCar, TaskId: 51, ThreadId: 13)
+[Instance: ci-test-server] [20:56:43.778] Client 32  END (Op: SearchCar, TaskId: 35, ThreadId: 14)
+[Instance: ci-test-server] [20:56:43.779] Client 50  START (Op: SearchCar, TaskId: 53, ThreadId: 14)
+[Instance: ci-test-server] [20:56:43.780] Client 29  END (Op: SearchCar, TaskId: 32, ThreadId: 15)
+[Instance: ci-test-server] [20:56:43.781] Client 40  START (Op: SearchCar, TaskId: 43, ThreadId: 15)
+[Instance: ci-test-server] [20:56:43.782] Client 31  END (Op: SearchCar, TaskId: 34, ThreadId: 16)
+[Instance: ci-test-server] [20:56:43.782] Client 39  START (Op: SearchCar, TaskId: 42, ThreadId: 16)
+[Instance: ci-test-server] [20:56:43.783] Client 33  END (Op: SearchCar, TaskId: 36, ThreadId: 18)
+[Instance: ci-test-server] [20:56:43.784] Client 46  START (Op: SearchCar, TaskId: 49, ThreadId: 18)
+[Instance: ci-test-server] [20:56:43.803] Client 35  END (Op: SearchCar, TaskId: 38, ThreadId: 19)
+[Instance: ci-test-server] [20:56:43.803] Client 52  START (Op: SearchCar, TaskId: 55, ThreadId: 19)
+[Instance: ci-test-server] [20:56:43.805] Client 38  END (Op: SearchCar, TaskId: 41, ThreadId: 17)
+[Instance: ci-test-server] [20:56:43.805] Client 57  START (Op: SearchCar, TaskId: 60, ThreadId: 17)
+[Instance: ci-test-server] [20:56:43.809] Client 37  END (Op: SearchCar, TaskId: 40, ThreadId: 21)
+[Instance: ci-test-server] [20:56:43.809] Client 55  START (Op: SearchCar, TaskId: 58, ThreadId: 21)
+[Instance: ci-test-server] [20:56:43.812] Client 36  END (Op: SearchCar, TaskId: 39, ThreadId: 22)
+[Instance: ci-test-server] [20:56:43.812] Client 49  START (Op: SearchCar, TaskId: 52, ThreadId: 22)
+[Instance: ci-test-server] [20:56:43.814] Client 43  END (Op: SearchCar, TaskId: 46, ThreadId: 20)
+[Instance: ci-test-server] [20:56:43.814] Client 41  START (Op: SearchCar, TaskId: 44, ThreadId: 20)
+[Instance: ci-test-server] [20:56:43.815] Client 42  END (Op: SearchCar, TaskId: 45, ThreadId: 23)
+[Instance: ci-test-server] [20:56:43.815] Client 56  START (Op: SearchCar, TaskId: 59, ThreadId: 23)
+[Instance: ci-test-server] [20:56:43.817] Client 44  END (Op: SearchCar, TaskId: 47, ThreadId: 24)
+[Instance: ci-test-server] [20:56:43.817] Client 53  START (Op: SearchCar, TaskId: 56, ThreadId: 24)
+[Instance: ci-test-server] [20:56:43.818] Client 47  END (Op: SearchCar, TaskId: 50, ThreadId: 5)
+[Instance: ci-test-server] [20:56:43.820] Client 34  END (Op: SearchCar, TaskId: 37, ThreadId: 7)
+[Instance: ci-test-server] [20:56:43.820] Client 54  START (Op: SearchCar, TaskId: 57, ThreadId: 5)
+Client 20 отключился
+[Instance: ci-test-server] [20:56:43.821] Client 45  END (Op: SearchCar, TaskId: 48, ThreadId: 10)
+Client 12 отключился
+Client 16 отключился
+Client 14 отключился
+Client 17 отключился
+Client 15 отключился
+Client 21 отключился
+Client 8 отключился
+Client 22 отключился
+Client 18 отключился
+Client 9 отключился
+Client 23 отключился
+Client 11 отключился
+[Instance: ci-test-server] [20:56:43.823] Client 51  END (Op: SearchCar, TaskId: 54, ThreadId: 12)
+Client 10 отключился
+Client 26 отключился
+Client 13 отключился
+Client 24 отключился
+Client 27 отключился
+Client 25 отключился
+Client 28 отключился
+Client 30 отключился
+Client 32 отключился
+Client 29 отключился
+Client 31 отключился
+[Instance: ci-test-server] [20:56:43.825] Client 48  END (Op: SearchCar, TaskId: 51, ThreadId: 13)
+Client 33 отключился
+Client 35 отключился
+Client 38 отключился
+Client 37 отключился
+Client 36 отключился
+Client 43 отключился
+Client 42 отключился
+Client 44 отключился
+Client 47 отключился
+Client 34 отключился
+[Instance: ci-test-server] [20:56:43.827] Client 50  END (Op: SearchCar, TaskId: 53, ThreadId: 14)
+Client 45 отключился
+Client 51 отключился
+Client 48 отключился
+Client 50 отключился
+[Instance: ci-test-server] [20:56:43.829] Client 40  END (Op: SearchCar, TaskId: 43, ThreadId: 15)
+Client 40 отключился
+[Instance: ci-test-server] [20:56:43.830] Client 19  END (Op: SearchCar, TaskId: 22, ThreadId: 11)
+Client 19 отключился
+[Instance: ci-test-server] [20:56:43.832] Client 52  END (Op: SearchCar, TaskId: 55, ThreadId: 19)
+[Instance: ci-test-server] [20:56:43.832] Client 46  END (Op: SearchCar, TaskId: 49, ThreadId: 18)
+Client 52 отключился
+Client 46 отключился
+[Instance: ci-test-server] [20:56:43.834] Client 55  END (Op: SearchCar, TaskId: 58, ThreadId: 21)
+[Instance: ci-test-server] [20:56:43.834] Client 57  END (Op: SearchCar, TaskId: 60, ThreadId: 17)
+Client 55 отключился
+Client 57 отключился
+[Instance: ci-test-server] [20:56:43.837] Client 49  END (Op: SearchCar, TaskId: 52, ThreadId: 22)
+[Instance: ci-test-server] [20:56:43.838] Client 41  END (Op: SearchCar, TaskId: 44, ThreadId: 20)
+Client 49 отключился
+Client 41 отключился
+[Instance: ci-test-server] [20:56:43.839] Client 56  END (Op: SearchCar, TaskId: 59, ThreadId: 23)
+[Instance: ci-test-server] [20:56:43.839] Client 53  END (Op: SearchCar, TaskId: 56, ThreadId: 24)
+Client 56 отключился
+Client 53 отключился
+[Instance: ci-test-server] [20:56:43.841] Client 54  END (Op: SearchCar, TaskId: 57, ThreadId: 5)
+Client 54 отключился
+[Instance: ci-test-server] [20:56:43.856] Client 39  END (Op: SearchCar, TaskId: 42, ThreadId: 16)
+Client 39 отключился

@@ -1,0 +1,49 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="1zMkGrPjk37q5j3gZYc9">
+    <mxGraphModel dx="1042" dy="634" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Obj1" parent="1" style="text;html=1;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;dashed=1;borderStyle=dashed;" value="Введенные данные&lt;br&gt;(Email, Пароль)" vertex="1">
+          <mxGeometry height="40" width="120" x="30" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="U1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="1.1&lt;hr&gt;Заполнить форму&lt;br&gt;регистрации" vertex="1">
+          <mxGeometry height="80" width="120" x="180" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="E_obj_1" edge="1" parent="1" source="Obj1" style="endArrow=none;dashed=1;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="U1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="1.2&lt;hr&gt;Проверить&lt;br&gt;корректность данных" vertex="1">
+          <mxGeometry height="80" width="120" x="360" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="E1_2" edge="1" parent="1" source="U1" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="U2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="J1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;fontSize=16;" value="X" vertex="1">
+          <mxGeometry height="40" width="40" x="540" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="E2_J" edge="1" parent="1" source="U2" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="J1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="1.3&lt;hr&gt;Вывести сообщение&lt;br&gt;об ошибке" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="EJ_3" edge="1" parent="1" source="J1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" target="U3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="1.4&lt;hr&gt;Сохранить данные&lt;br&gt;профиля в БД" vertex="1">
+          <mxGeometry height="80" width="120" x="640" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="EJ_4" edge="1" parent="1" source="J1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="U4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="U5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="1.5&lt;hr&gt;Сгенерировать&lt;br&gt;JWT-токен доступа" vertex="1">
+          <mxGeometry height="80" width="120" x="820" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="E4_5" edge="1" parent="1" source="U4" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="U5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

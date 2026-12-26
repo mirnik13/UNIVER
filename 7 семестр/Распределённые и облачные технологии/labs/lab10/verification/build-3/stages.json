@@ -1,0 +1,133 @@
+{
+  "_links": {
+    "self": {
+      "href": "/job/RIOT-CICD/3/wfapi/describe"
+    },
+    "changesets": {
+      "href": "/job/RIOT-CICD/3/wfapi/changesets"
+    },
+    "artifacts": {
+      "href": "/job/RIOT-CICD/3/wfapi/artifacts"
+    }
+  },
+  "id": "3",
+  "name": "#3",
+  "status": "FAILED",
+  "startTimeMillis": 1796061514774,
+  "endTimeMillis": 1796061527401,
+  "durationMillis": 12627,
+  "queueDurationMillis": 2,
+  "pauseDurationMillis": 0,
+  "stages": [
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/8/wfapi/describe"
+        }
+      },
+      "id": "8",
+      "name": "Checkout",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061515597,
+      "durationMillis": 2527,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/15/wfapi/describe"
+        }
+      },
+      "id": "15",
+      "name": "Restore",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061518138,
+      "durationMillis": 1987,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/20/wfapi/describe"
+        }
+      },
+      "id": "20",
+      "name": "Build",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061520147,
+      "durationMillis": 2574,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/25/wfapi/describe"
+        }
+      },
+      "id": "25",
+      "name": "Test",
+      "execNode": "",
+      "status": "FAILED",
+      "error": {
+        "message": "script returned exit code 1",
+        "type": "hudson.AbortException"
+      },
+      "startTimeMillis": 1796061522743,
+      "durationMillis": 4384,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/30/wfapi/describe"
+        }
+      },
+      "id": "30",
+      "name": "Package",
+      "execNode": "",
+      "status": "FAILED",
+      "error": {
+        "message": "script returned exit code 1",
+        "type": "hudson.AbortException"
+      },
+      "startTimeMillis": 1796061527142,
+      "durationMillis": 37,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/35/wfapi/describe"
+        }
+      },
+      "id": "35",
+      "name": "Deploy",
+      "execNode": "",
+      "status": "FAILED",
+      "error": {
+        "message": "script returned exit code 1",
+        "type": "hudson.AbortException"
+      },
+      "startTimeMillis": 1796061527190,
+      "durationMillis": 45,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/3/execution/node/40/wfapi/describe"
+        }
+      },
+      "id": "40",
+      "name": "Declarative: Post Actions",
+      "execNode": "",
+      "status": "UNSTABLE",
+      "startTimeMillis": 1796061527249,
+      "durationMillis": 72,
+      "pauseDurationMillis": 0
+    }
+  ]
+}

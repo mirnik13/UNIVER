@@ -1,0 +1,121 @@
+{
+  "_links": {
+    "self": {
+      "href": "/job/RIOT-CICD/4/wfapi/describe"
+    },
+    "changesets": {
+      "href": "/job/RIOT-CICD/4/wfapi/changesets"
+    },
+    "artifacts": {
+      "href": "/job/RIOT-CICD/4/wfapi/artifacts"
+    }
+  },
+  "id": "4",
+  "name": "#4",
+  "status": "SUCCESS",
+  "startTimeMillis": 1796061604910,
+  "endTimeMillis": 1796061661181,
+  "durationMillis": 56271,
+  "queueDurationMillis": 3,
+  "pauseDurationMillis": 0,
+  "stages": [
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/8/wfapi/describe"
+        }
+      },
+      "id": "8",
+      "name": "Checkout",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061605455,
+      "durationMillis": 2504,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/15/wfapi/describe"
+        }
+      },
+      "id": "15",
+      "name": "Restore",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061607972,
+      "durationMillis": 1955,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/20/wfapi/describe"
+        }
+      },
+      "id": "20",
+      "name": "Build",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061609934,
+      "durationMillis": 2804,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/25/wfapi/describe"
+        }
+      },
+      "id": "25",
+      "name": "Test",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061612758,
+      "durationMillis": 16720,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/30/wfapi/describe"
+        }
+      },
+      "id": "30",
+      "name": "Package",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061629491,
+      "durationMillis": 11451,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/35/wfapi/describe"
+        }
+      },
+      "id": "35",
+      "name": "Deploy",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061640971,
+      "durationMillis": 19822,
+      "pauseDurationMillis": 0
+    },
+    {
+      "_links": {
+        "self": {
+          "href": "/job/RIOT-CICD/4/execution/node/40/wfapi/describe"
+        }
+      },
+      "id": "40",
+      "name": "Declarative: Post Actions",
+      "execNode": "",
+      "status": "SUCCESS",
+      "startTimeMillis": 1796061660816,
+      "durationMillis": 222,
+      "pauseDurationMillis": 0
+    }
+  ]
+}

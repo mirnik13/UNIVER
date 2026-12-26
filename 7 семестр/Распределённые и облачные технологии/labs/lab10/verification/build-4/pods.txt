@@ -1,0 +1,3 @@
+NAME                           READY   STATUS        RESTARTS   AGE    IP          NODE             NOMINATED NODE   READINESS GATES
+riot-server-7f68f96bc5-2zg5j   1/1     Running       0          7s     10.1.0.39   docker-desktop   <none>           <none>
+riot-server-bf9f479c8-vbbps    1/1     Terminating   0          4m2s   10.1.0.38   docker-desktop   <none>           <none>

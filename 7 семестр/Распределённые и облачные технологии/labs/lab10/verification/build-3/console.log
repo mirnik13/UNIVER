@@ -1,0 +1,145 @@
+Started by user lab10
+Obtained Jenkinsfile from git git://127.0.0.1:19418/rental-ci.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 25 минут
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] deleteDir
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository git://127.0.0.1:19418/rental-ci.git
+ > git.exe init E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD # timeout=10
+Fetching upstream changes from git://127.0.0.1:19418/rental-ci.git
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.55.0.windows.5'
+ > git.exe fetch --tags --force --progress -- git://127.0.0.1:19418/rental-ci.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe config remote.origin.url git://127.0.0.1:19418/rental-ci.git # timeout=10
+ > git.exe config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+Checking out Revision b071f66b54a7ba368307f72c8dea82636fc14dfd (refs/remotes/origin/main)
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f b071f66b54a7ba368307f72c8dea82636fc14dfd # timeout=10
+Commit message: "Experiment: make a unit test fail to block delivery"
+ > git.exe rev-list --no-walk 00b0733469a18651c7e87fe2de2110b5f1db01e9 # timeout=10
+[Pipeline] powershell
+b071f66b54a7ba368307f72c8dea82636fc14dfd Experiment: make a unit test fail to block delivery
+9.0.305
+Engine=28.3.2
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+riot-server   1/1     1            1           5m41s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Restore)
+[Pipeline] powershell
+  Определение проектов для восстановления...
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Contracts\Contracts.csproj (за 74 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Client\Client.csproj (за 78 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Semaphore\ServerSemaphore.csproj (за 78 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Server.csproj (за 220 мс).
+  Восстановлен E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\Lab01.Tests.csproj (за 220 мс).
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+[Pipeline] powershell
+  Contracts -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Contracts\bin\Release\net8.0\Contracts.dll
+E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Service.cs(288,33): warning CS1998: В данном асинхронном методе отсутствуют операторы await, поэтому метод будет выполняться синхронно. Воспользуйтесь оператором await для ожидания неблокирующих вызовов API или оператором await Task.Run(...) для выполнения связанных с ЦП заданий в фоновом потоке. [E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Server.csproj]
+  ServerSemaphore -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Semaphore\bin\Release\net8.0\ServerSemaphore.dll
+  Server -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\bin\Release\net8.0\Server.dll
+  Client -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Client\bin\Release\net8.0\Client.dll
+  Lab01.Tests -> E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\bin\Release\net8.0\Lab01.Tests.dll
+
+Сборка успешно завершена.
+
+E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Service.cs(288,33): warning CS1998: В данном асинхронном методе отсутствуют операторы await, поэтому метод будет выполняться синхронно. Воспользуйтесь оператором await для ожидания неблокирующих вызовов API или оператором await Task.Run(...) для выполнения связанных с ЦП заданий в фоновом потоке. [E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Server\Server.csproj]
+    Предупреждений: 1
+    Ошибок: 0
+
+Прошло времени 00:00:01.60
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Test)
+[Pipeline] powershell
+[FAIL] CI quality gate: Намеренно неуспешный тест ЛР10
+[PASS] Конфигурация по умолчанию
+[PASS] Конфигурация Kubernetes
+[PASS] Пустой режим
+[PASS] Невалидные порты
+[20:58:43.637] Node 1 → AVAILABLE
+[20:58:43.646] Node 2 → AVAILABLE
+[20:58:43.646] Node 3 → AVAILABLE
+[20:58:43.646] Node 4 → AVAILABLE
+[20:58:43.646] Node 5 → AVAILABLE
+[20:58:43.647] Election started
+[20:58:43.647] Node 5 elected as LEADER
+[BROKER 'MainBroker'] LoggerService подписался на RentalCreated
+[BROKER 'MainBroker'] LoggerService подписался на RentalCancelled
+[BROKER 'MainBroker'] LoggerService подписался на CarReturned
+[BROKER 'MainBroker'] NotificationService подписался на RentalCreated
+[BROKER 'MainBroker'] NotificationService подписался на RentalCancelled
+[BROKER 'MainBroker'] AnalyticsService подписался на RentalCreated
+[PASS] Информация о версии сервера
+[PASS] Корректный запрос времени
+[PASS] Неизвестная операция
+[PASS] Пустая модель
+[PASS] Некорректный период аренды
+[PASS] Некорректный номер аренды
+[PASS] Недоступный сервер
+Результат: успешно 11, ошибок 1
+powershell.exe : dotnet failed with exit code 1
+E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD@tmp\durable-bd1e9f8b\powershellWrapper.ps1:3 знак:1
++ & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Comm ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (dotnet failed with exit code 1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+At E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\ci\pipeline.p
+s1:9 char:32
++ ... EXITCODE -ne 0) { throw "$File failed with exit code $LASTEXITCODE" }
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (dotnet failed with exit code 1:String) [], RuntimeException
+    + FullyQualifiedErrorId : dotnet failed with exit code 1
+ 
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Package)
+Stage "Package" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+Stage "Deploy" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+Recording test results
+[Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+Archiving artifacts
+Сохраняю отпечатки (fingerprints)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
+

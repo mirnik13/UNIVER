@@ -1,0 +1,151 @@
+{
+  "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+  "actions": [
+    {
+      "_class": "hudson.model.CauseAction",
+      "causes": [
+        {
+          "_class": "hudson.model.Cause$UserIdCause",
+          "shortDescription": "Started by user lab10",
+          "userId": "lab10",
+          "userName": "lab10"
+        }
+      ]
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.libs.LibrariesAction"
+    },
+    {},
+    {
+      "_class": "hudson.plugins.git.util.BuildData",
+      "buildsByBranchName": {
+        "refs/remotes/origin/main": {
+          "_class": "hudson.plugins.git.util.Build",
+          "buildNumber": 1,
+          "buildResult": null,
+          "marked": {
+            "SHA1": "da3c4c162ae300a9f6b74186c25754beb92b33fb",
+            "branch": [
+              {
+                "SHA1": "da3c4c162ae300a9f6b74186c25754beb92b33fb",
+                "name": "refs/remotes/origin/main"
+              }
+            ]
+          },
+          "revision": {
+            "SHA1": "da3c4c162ae300a9f6b74186c25754beb92b33fb",
+            "branch": [
+              {
+                "SHA1": "da3c4c162ae300a9f6b74186c25754beb92b33fb",
+                "name": "refs/remotes/origin/main"
+              }
+            ]
+          }
+        }
+      },
+      "lastBuiltRevision": {
+        "SHA1": "da3c4c162ae300a9f6b74186c25754beb92b33fb",
+        "branch": [
+          {
+            "SHA1": "da3c4c162ae300a9f6b74186c25754beb92b33fb",
+            "name": "refs/remotes/origin/main"
+          }
+        ]
+      },
+      "remoteUrls": [
+        "git://127.0.0.1:19418/rental-ci.git"
+      ],
+      "scmName": ""
+    },
+    {},
+    {
+      "_class": "hudson.tasks.junit.TestResultAction",
+      "failCount": 0,
+      "skipCount": 0,
+      "totalCount": 19,
+      "urlName": "testReport"
+    },
+    {},
+    {},
+    {},
+    {},
+    {
+      "_class": "org.jenkinsci.plugins.displayurlapi.actions.RunDisplayAction"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.pipeline.modeldefinition.actions.RestartDeclarativePipelineAction"
+    },
+    {},
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.views.FlowGraphAction"
+    },
+    {},
+    {}
+  ],
+  "artifacts": [
+    {
+      "displayPath": "build.json",
+      "fileName": "build.json",
+      "relativePath": "artifacts/build.json"
+    },
+    {
+      "displayPath": "integration-tests.xml",
+      "fileName": "integration-tests.xml",
+      "relativePath": "artifacts/integration-tests.xml"
+    },
+    {
+      "displayPath": "load-tests.xml",
+      "fileName": "load-tests.xml",
+      "relativePath": "artifacts/load-tests.xml"
+    },
+    {
+      "displayPath": "test-db-forward-error.log",
+      "fileName": "test-db-forward-error.log",
+      "relativePath": "artifacts/test-db-forward-error.log"
+    },
+    {
+      "displayPath": "test-db-forward.log",
+      "fileName": "test-db-forward.log",
+      "relativePath": "artifacts/test-db-forward.log"
+    },
+    {
+      "displayPath": "test-server-error.log",
+      "fileName": "test-server-error.log",
+      "relativePath": "artifacts/test-server-error.log"
+    },
+    {
+      "displayPath": "test-server.log",
+      "fileName": "test-server.log",
+      "relativePath": "artifacts/test-server.log"
+    },
+    {
+      "displayPath": "test-version-tests.xml",
+      "fileName": "test-version-tests.xml",
+      "relativePath": "artifacts/test-version-tests.xml"
+    },
+    {
+      "displayPath": "unit-tests.xml",
+      "fileName": "unit-tests.xml",
+      "relativePath": "artifacts/unit-tests.xml"
+    }
+  ],
+  "building": false,
+  "description": null,
+  "displayName": "#1",
+  "duration": 43212,
+  "estimatedDuration": 43212,
+  "executor": null,
+  "fullDisplayName": "RIOT-CICD #1",
+  "id": "1",
+  "keepLog": false,
+  "number": 1,
+  "queueId": 1,
+  "result": "FAILURE",
+  "timestamp": 1796061274367,
+  "url": "http://127.0.0.1:18080/job/RIOT-CICD/1/",
+  "changeSets": [],
+  "culprits": [],
+  "inProgress": false,
+  "nextBuild": null,
+  "previousBuild": null
+}

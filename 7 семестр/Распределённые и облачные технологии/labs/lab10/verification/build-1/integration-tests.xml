@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Lab10" tests="5" failures="0">
+  <testcase name="Поиск, аренда, возврат и проверка доступности" classname="Rental.Tests" />
+  <testcase name="Невалидный запрос по сети" classname="Rental.Tests" />
+  <testcase name="Отсутствующий автомобиль" classname="Rental.Tests" />
+  <testcase name="Аренда и отмена" classname="Rental.Tests" />
+  <testcase name="Откат транзакции" classname="Rental.Tests" />
+</testsuite>

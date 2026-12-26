@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Lab10" tests="12" failures="1">
+  <testcase name="CI quality gate" classname="Rental.Tests">
+    <failure message="Намеренно неуспешный тест ЛР10">System.Exception: Намеренно неуспешный тест ЛР10
+   at Lab01.Tests.Program.Assert(Boolean value, String message) in E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\Program.cs:line 69
+   at Lab01.Tests.Program.&lt;&gt;c.&lt;Unit&gt;b__10_0() in E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\Program.cs:line 73
+   at Lab01.Tests.Program.Check(String name, Func`1 action) in E:\Универ\7 семестр\Распределённые и облачные технологии\labs\lab10\.local\jenkins\workspace\RIOT-CICD\Tests\Program.cs:line 53</failure>
+  </testcase>
+  <testcase name="Конфигурация по умолчанию" classname="Rental.Tests" />
+  <testcase name="Конфигурация Kubernetes" classname="Rental.Tests" />
+  <testcase name="Пустой режим" classname="Rental.Tests" />
+  <testcase name="Невалидные порты" classname="Rental.Tests" />
+  <testcase name="Информация о версии сервера" classname="Rental.Tests" />
+  <testcase name="Корректный запрос времени" classname="Rental.Tests" />
+  <testcase name="Неизвестная операция" classname="Rental.Tests" />
+  <testcase name="Пустая модель" classname="Rental.Tests" />
+  <testcase name="Некорректный период аренды" classname="Rental.Tests" />
+  <testcase name="Некорректный номер аренды" classname="Rental.Tests" />
+  <testcase name="Недоступный сервер" classname="Rental.Tests" />
+</testsuite>

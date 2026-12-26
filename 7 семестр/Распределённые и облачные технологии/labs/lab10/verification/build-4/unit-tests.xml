@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="Lab10" tests="12" failures="0">
+  <testcase name="CI quality gate" classname="Rental.Tests" />
+  <testcase name="Конфигурация по умолчанию" classname="Rental.Tests" />
+  <testcase name="Конфигурация Kubernetes" classname="Rental.Tests" />
+  <testcase name="Пустой режим" classname="Rental.Tests" />
+  <testcase name="Невалидные порты" classname="Rental.Tests" />
+  <testcase name="Информация о версии сервера" classname="Rental.Tests" />
+  <testcase name="Корректный запрос времени" classname="Rental.Tests" />
+  <testcase name="Неизвестная операция" classname="Rental.Tests" />
+  <testcase name="Пустая модель" classname="Rental.Tests" />
+  <testcase name="Некорректный период аренды" classname="Rental.Tests" />
+  <testcase name="Некорректный номер аренды" classname="Rental.Tests" />
+  <testcase name="Недоступный сервер" classname="Rental.Tests" />
+</testsuite>

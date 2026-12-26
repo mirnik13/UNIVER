@@ -1,0 +1,229 @@
+{
+  "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+  "actions": [
+    {
+      "_class": "hudson.model.CauseAction",
+      "causes": [
+        {
+          "_class": "hudson.model.Cause$UserIdCause",
+          "shortDescription": "Started by user lab10",
+          "userId": "lab10",
+          "userName": "lab10"
+        }
+      ]
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.libs.LibrariesAction"
+    },
+    {},
+    {
+      "_class": "hudson.plugins.git.util.BuildData",
+      "buildsByBranchName": {
+        "refs/remotes/origin/main": {
+          "_class": "hudson.plugins.git.util.Build",
+          "buildNumber": 2,
+          "buildResult": null,
+          "marked": {
+            "SHA1": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+            "branch": [
+              {
+                "SHA1": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+                "name": "refs/remotes/origin/main"
+              }
+            ]
+          },
+          "revision": {
+            "SHA1": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+            "branch": [
+              {
+                "SHA1": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+                "name": "refs/remotes/origin/main"
+              }
+            ]
+          }
+        }
+      },
+      "lastBuiltRevision": {
+        "SHA1": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+        "branch": [
+          {
+            "SHA1": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+            "name": "refs/remotes/origin/main"
+          }
+        ]
+      },
+      "remoteUrls": [
+        "git://127.0.0.1:19418/rental-ci.git"
+      ],
+      "scmName": ""
+    },
+    {},
+    {
+      "_class": "hudson.tasks.junit.TestResultAction",
+      "failCount": 0,
+      "skipCount": 0,
+      "totalCount": 25,
+      "urlName": "testReport"
+    },
+    {},
+    {},
+    {},
+    {},
+    {
+      "_class": "org.jenkinsci.plugins.displayurlapi.actions.RunDisplayAction"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.pipeline.modeldefinition.actions.RestartDeclarativePipelineAction"
+    },
+    {},
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.views.FlowGraphAction"
+    },
+    {},
+    {}
+  ],
+  "artifacts": [
+    {
+      "displayPath": "build.json",
+      "fileName": "build.json",
+      "relativePath": "artifacts/build.json"
+    },
+    {
+      "displayPath": "deploy-integration-tests.xml",
+      "fileName": "deploy-integration-tests.xml",
+      "relativePath": "artifacts/deploy-integration-tests.xml"
+    },
+    {
+      "displayPath": "deploy-version-tests.xml",
+      "fileName": "deploy-version-tests.xml",
+      "relativePath": "artifacts/deploy-version-tests.xml"
+    },
+    {
+      "displayPath": "deployment.json",
+      "fileName": "deployment.json",
+      "relativePath": "artifacts/deployment.json"
+    },
+    {
+      "displayPath": "image.json",
+      "fileName": "image.json",
+      "relativePath": "artifacts/image.json"
+    },
+    {
+      "displayPath": "integration-tests.xml",
+      "fileName": "integration-tests.xml",
+      "relativePath": "artifacts/integration-tests.xml"
+    },
+    {
+      "displayPath": "load-tests.xml",
+      "fileName": "load-tests.xml",
+      "relativePath": "artifacts/load-tests.xml"
+    },
+    {
+      "displayPath": "pods.txt",
+      "fileName": "pods.txt",
+      "relativePath": "artifacts/pods.txt"
+    },
+    {
+      "displayPath": "service-forward-error.log",
+      "fileName": "service-forward-error.log",
+      "relativePath": "artifacts/service-forward-error.log"
+    },
+    {
+      "displayPath": "service-forward.log",
+      "fileName": "service-forward.log",
+      "relativePath": "artifacts/service-forward.log"
+    },
+    {
+      "displayPath": "test-db-forward-error.log",
+      "fileName": "test-db-forward-error.log",
+      "relativePath": "artifacts/test-db-forward-error.log"
+    },
+    {
+      "displayPath": "test-db-forward.log",
+      "fileName": "test-db-forward.log",
+      "relativePath": "artifacts/test-db-forward.log"
+    },
+    {
+      "displayPath": "test-server-error.log",
+      "fileName": "test-server-error.log",
+      "relativePath": "artifacts/test-server-error.log"
+    },
+    {
+      "displayPath": "test-server.log",
+      "fileName": "test-server.log",
+      "relativePath": "artifacts/test-server.log"
+    },
+    {
+      "displayPath": "test-version-tests.xml",
+      "fileName": "test-version-tests.xml",
+      "relativePath": "artifacts/test-version-tests.xml"
+    },
+    {
+      "displayPath": "unit-tests.xml",
+      "fileName": "unit-tests.xml",
+      "relativePath": "artifacts/unit-tests.xml"
+    }
+  ],
+  "building": false,
+  "description": null,
+  "displayName": "#2",
+  "duration": 44993,
+  "estimatedDuration": 44103,
+  "executor": null,
+  "fullDisplayName": "RIOT-CICD #2",
+  "id": "2",
+  "keepLog": false,
+  "number": 2,
+  "queueId": 3,
+  "result": "SUCCESS",
+  "timestamp": 1796061379527,
+  "url": "http://127.0.0.1:18080/job/RIOT-CICD/2/",
+  "changeSets": [
+    {
+      "_class": "hudson.plugins.git.GitChangeSetList",
+      "items": [
+        {
+          "_class": "hudson.plugins.git.GitChangeSet",
+          "affectedPaths": [
+            "ci/pipeline.ps1",
+            "scripts/bootstrap.ps1"
+          ],
+          "commitId": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+          "timestamp": 1796061369000,
+          "author": {
+            "absoluteUrl": "http://127.0.0.1:18080/user/lab10",
+            "fullName": "lab10"
+          },
+          "authorEmail": "lab10@localhost",
+          "comment": "Read Docker revision metadata as JSON on Windows\n",
+          "date": "2026-11-30 20:56:09 +0300",
+          "id": "00b0733469a18651c7e87fe2de2110b5f1db01e9",
+          "msg": "Read Docker revision metadata as JSON on Windows",
+          "paths": [
+            {
+              "editType": "edit",
+              "file": "ci/pipeline.ps1"
+            },
+            {
+              "editType": "edit",
+              "file": "scripts/bootstrap.ps1"
+            }
+          ]
+        }
+      ],
+      "kind": "git"
+    }
+  ],
+  "culprits": [
+    {
+      "absoluteUrl": "http://127.0.0.1:18080/user/lab10",
+      "fullName": "lab10"
+    }
+  ],
+  "inProgress": false,
+  "nextBuild": null,
+  "previousBuild": {
+    "number": 1,
+    "url": "http://127.0.0.1:18080/job/RIOT-CICD/1/"
+  }
+}

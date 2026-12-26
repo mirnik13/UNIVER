@@ -1,0 +1,154 @@
+{
+  "_class": "org.jenkinsci.plugins.workflow.job.WorkflowRun",
+  "actions": [
+    {
+      "_class": "hudson.model.CauseAction",
+      "causes": [
+        {
+          "_class": "hudson.model.Cause$UserIdCause",
+          "shortDescription": "Started by user lab10",
+          "userId": "lab10",
+          "userName": "lab10"
+        }
+      ]
+    },
+    {
+      "_class": "org.jenkinsci.plugins.workflow.libs.LibrariesAction"
+    },
+    {},
+    {
+      "_class": "hudson.plugins.git.util.BuildData",
+      "buildsByBranchName": {
+        "refs/remotes/origin/main": {
+          "_class": "hudson.plugins.git.util.Build",
+          "buildNumber": 3,
+          "buildResult": null,
+          "marked": {
+            "SHA1": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+            "branch": [
+              {
+                "SHA1": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+                "name": "refs/remotes/origin/main"
+              }
+            ]
+          },
+          "revision": {
+            "SHA1": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+            "branch": [
+              {
+                "SHA1": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+                "name": "refs/remotes/origin/main"
+              }
+            ]
+          }
+        }
+      },
+      "lastBuiltRevision": {
+        "SHA1": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+        "branch": [
+          {
+            "SHA1": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+            "name": "refs/remotes/origin/main"
+          }
+        ]
+      },
+      "remoteUrls": [
+        "git://127.0.0.1:19418/rental-ci.git"
+      ],
+      "scmName": ""
+    },
+    {},
+    {
+      "_class": "hudson.tasks.junit.TestResultAction",
+      "failCount": 1,
+      "skipCount": 0,
+      "totalCount": 12,
+      "urlName": "testReport"
+    },
+    {},
+    {},
+    {},
+    {},
+    {
+      "_class": "org.jenkinsci.plugins.displayurlapi.actions.RunDisplayAction"
+    },
+    {
+      "_class": "org.jenkinsci.plugins.pipeline.modeldefinition.actions.RestartDeclarativePipelineAction"
+    },
+    {},
+    {
+      "_class": "org.jenkinsci.plugins.workflow.job.views.FlowGraphAction"
+    },
+    {},
+    {}
+  ],
+  "artifacts": [
+    {
+      "displayPath": "build.json",
+      "fileName": "build.json",
+      "relativePath": "artifacts/build.json"
+    },
+    {
+      "displayPath": "unit-tests.xml",
+      "fileName": "unit-tests.xml",
+      "relativePath": "artifacts/unit-tests.xml"
+    }
+  ],
+  "building": false,
+  "description": null,
+  "displayName": "#3",
+  "duration": 12627,
+  "estimatedDuration": 33611,
+  "executor": null,
+  "fullDisplayName": "RIOT-CICD #3",
+  "id": "3",
+  "keepLog": false,
+  "number": 3,
+  "queueId": 5,
+  "result": "FAILURE",
+  "timestamp": 1796061514772,
+  "url": "http://127.0.0.1:18080/job/RIOT-CICD/3/",
+  "changeSets": [
+    {
+      "_class": "hudson.plugins.git.GitChangeSetList",
+      "items": [
+        {
+          "_class": "hudson.plugins.git.GitChangeSet",
+          "affectedPaths": [
+            "Tests/CiExperiment.cs"
+          ],
+          "commitId": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+          "timestamp": 1796061508000,
+          "author": {
+            "absoluteUrl": "http://127.0.0.1:18080/user/lab10",
+            "fullName": "lab10"
+          },
+          "authorEmail": "lab10@localhost",
+          "comment": "Experiment: make a unit test fail to block delivery\n",
+          "date": "2026-11-30 20:58:28 +0300",
+          "id": "b071f66b54a7ba368307f72c8dea82636fc14dfd",
+          "msg": "Experiment: make a unit test fail to block delivery",
+          "paths": [
+            {
+              "editType": "edit",
+              "file": "Tests/CiExperiment.cs"
+            }
+          ]
+        }
+      ],
+      "kind": "git"
+    }
+  ],
+  "culprits": [
+    {
+      "absoluteUrl": "http://127.0.0.1:18080/user/lab10",
+      "fullName": "lab10"
+    }
+  ],
+  "inProgress": false,
+  "nextBuild": null,
+  "previousBuild": {
+    "number": 2,
+    "url": "http://127.0.0.1:18080/job/RIOT-CICD/2/"
+  }
+}

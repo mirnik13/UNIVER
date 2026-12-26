@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.git/
+.env
+artifacts/
+.local/
+.vs/
+**/*.docx
+**/*.log
+**/__pycache__/

@@ -1,0 +1,114 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="u8A8qQLnpQnipuRR9S_p">
+    <mxGraphModel dx="455" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="LaneUser" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=40;" value="Пользователь" vertex="1">
+          <mxGeometry height="200" width="1000" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Start" parent="LaneUser" style="ellipse;fillColor=#000000;strokeColor=none;html=1;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="40" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="Act1" parent="LaneUser" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Написание текста&lt;br&gt;отзыва о книге" vertex="1">
+          <mxGeometry height="60" width="140" x="120" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Dec1" parent="LaneUser" style="rhombus;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="320" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Act2" parent="LaneUser" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Отправка отзыва&lt;br&gt;на публикацию" vertex="1">
+          <mxGeometry height="60" width="140" x="420" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="Obj1" parent="LaneUser" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;" value="Уведомление" vertex="1">
+          <mxGeometry height="50" width="100" x="720" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="Act3" parent="LaneUser" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Отображение отзыва&lt;br&gt;в карточке книги" vertex="1">
+          <mxGeometry height="60" width="140" x="850" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="End" parent="LaneUser" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="1030" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="LaneUser" source="Start" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="Act1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="LaneUser" source="Act1" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="Dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="LaneUser" source="Dec1" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="Act1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="340" y="40" />
+              <mxPoint x="190" y="40" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl1" connectable="0" parent="e3" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="[текст пуст]" vertex="1">
+          <mxGeometry relative="1" x="-0.1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="LaneUser" source="Dec1" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="Act2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="LaneUser" source="Obj1" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="Act3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="LaneUser" source="Act3" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="End">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="LaneAdmin" parent="1" style="swimlane;horizontal=0;whiteSpace=wrap;html=1;startSize=40;" value="Администратор" vertex="1">
+          <mxGeometry height="240" width="1000" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Obj2" parent="LaneAdmin" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;" value="Данные отзыва" vertex="1">
+          <mxGeometry height="50" width="100" x="440" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Act4" parent="LaneAdmin" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Модерация текста&lt;br&gt;на нарушения" vertex="1">
+          <mxGeometry height="60" width="140" x="420" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="Dec2" parent="LaneAdmin" style="rhombus;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="600" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="Act5" parent="LaneAdmin" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Одобрение&lt;br&gt;публикации" vertex="1">
+          <mxGeometry height="60" width="140" x="700" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Act6" parent="LaneAdmin" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;" value="Удаление отзыва&lt;br&gt;за нарушения" vertex="1">
+          <mxGeometry height="60" width="140" x="700" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="End2" parent="LaneAdmin" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="890" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="LaneAdmin" source="Obj2" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Act4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="LaneAdmin" source="Act4" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="Dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="LaneAdmin" source="Dec2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" target="Act5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl2" connectable="0" parent="e8" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="[без нарушений]" vertex="1">
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="LaneAdmin" source="Dec2" style="endArrow=classic;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0;entryY=0.5;" target="Act6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl3" connectable="0" parent="e9" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="[есть нарушения]" vertex="1">
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="LaneAdmin" source="Act6" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="End2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Act2" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Obj2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="Act5" style="endArrow=classic;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Obj1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
