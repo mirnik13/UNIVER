@@ -1,0 +1,7 @@
+{
+  "Celebrities": {
+    "PhotosRequestPath": "/api/Photos",
+    "PhotosFolder": "E:\\Универ\\4 семестр\\TPVI-4sem\\labs\\all\\ASPA\\ASPA007_1\\Photos\\",
+    "ConnectionString": "Data Source=localhost;Initial Catalog=CelebrityDB;Integrated Security=True;TrustServerCertificate=True;"
+  }
+}
