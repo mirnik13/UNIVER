@@ -1,0 +1,30 @@
+Задание 31. Node.JS: http-клиент, отправка upload файлов.
+
+=== ЗАПУСК ===
+
+1. Сервер: exam/23.HTTP-сервер, upload файлов → npm install, node index.js
+2. Клиент: npm install, node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Вывод: 200 File "upload.txt" uploaded
+Файл появится в exam/23.../static/upload.txt
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Upload с клиента — POST multipart/form-data с файлом в теле.
+
+Пакет form-data:
+- form.append('file', fs.createReadStream('upload.txt')) — поле и поток файла;
+- form.getHeaders() — Content-Type с boundary;
+- form.pipe(req) — тело запроса в http.request.
+
+Симметрия с заданием 23: сервер multiparty.parse(req), клиент form-data.
+
+Отличие от задания 28/29: не строка/json в req.write, а multipart-поток.
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/23... — сервер POST /upload, multiparty
+- PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 18 — upload-клиент
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 18; билет 31.

@@ -1,0 +1,129 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+// Подключаем Sequelize (ORM) и типы данных
+const { Sequelize, DataTypes } = require('sequelize');
+// Подключаем драйвер oracledb для работы с Oracle
+const oracledb = require('oracledb');
+
+// ---------- НАСТРОЙКА ПОДКЛЮЧЕНИЯ К ORACLE ЧЕРЕЗ SEQUELIZE ----------
+const sequelize = new Sequelize({
+    dialect: 'oracle',                  // используемая СУБД
+    username: 'KPIZZA',                 // имя пользователя БД
+    password: '555555',                 // пароль
+    dialectModule: oracledb,            // модуль драйвера
+    dialectOptions: {
+        connectString: 'localhost:1521/KIPIZZA_PDB' // строка подключения
+    },
+    logging: false                      // отключаем вывод SQL-запросов в консоль
+});
+
+// ---------- ОПРЕДЕЛЕНИЕ МОДЕЛИ CELEBRITY ----------
+// Модель соответствует таблице CELEBRITIES в Oracle
+const Celebrity = sequelize.define('Celebrity', {
+    id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+        field: 'ID'               // имя колонки в БД (заглавными)
+    },
+    full_name: {
+        type: DataTypes.STRING(200),
+        allowNull: false,         // NOT NULL
+        field: 'FULL_NAME'
+    },
+    nationality: {
+        type: DataTypes.STRING(100),
+        field: 'NATIONALITY'
+    },
+    req_photo_path: {
+        type: DataTypes.STRING(500),
+        field: 'REQ_PHOTO_PATH'
+    }
+}, {
+    tableName: 'CELEBRITIES',     // имя таблицы в БД
+    timestamps: false             // отключаем автоматические поля createdAt/updatedAt
+});
+
+// ---------- ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ДЛЯ ЧТЕНИЯ ТЕЛА ЗАПРОСА ----------
+const getBody = req => new Promise(resolve => {
+    let body = '';
+    req.on('data', chunk => body += chunk); // собираем фрагменты данных
+    req.on('end', () => resolve(body));     // когда всё получено – разрешаем промис
+});
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ----------
+const server = http.createServer(async (req, res) => {
+    const { method, url } = req;
+    // Регулярное выражение для извлечения id из пути /api/celebrities/123
+    const matchId = url.match(/^\/api\/celebrities\/(\d+)$/);
+    res.setHeader('Content-Type', 'application/json');
+
+    try {
+        // ----- GET /api/celebrities – получить всех -----
+        if (method === 'GET' && url === '/api/celebrities') {
+            const celebrities = await Celebrity.findAll();
+            res.end(JSON.stringify(celebrities));
+        } 
+        // ----- GET /api/celebrities/:id – получить одного по id -----
+        else if (method === 'GET' && matchId) {
+            const c = await Celebrity.findByPk(matchId[1]); // ищем по первичному ключу
+            if (!c) {
+                res.writeHead(404);
+                res.end('{"error":"Not found"}');
+            } else {
+                res.end(JSON.stringify(c));
+            }
+        } 
+        // ----- POST /api/celebrities – создать нового -----
+        else if (method === 'POST' && url === '/api/celebrities') {
+            const data = JSON.parse(await getBody(req)); // парсим JSON из тела
+            if (!data.full_name) {
+                res.writeHead(400);
+                res.end('{"error":"full_name required"}');
+            } else {
+                const c = await Celebrity.create(data); // вставляем в БД
+                res.writeHead(201);
+                res.end(JSON.stringify(c));
+            }
+        } 
+        // ----- PUT /api/celebrities/:id – обновить по id -----
+        else if (method === 'PUT' && matchId) {
+            const c = await Celebrity.findByPk(matchId[1]);
+            if (!c) {
+                res.writeHead(404);
+                res.end('{"error":"Not found"}');
+            } else {
+                const upd = JSON.parse(await getBody(req));
+                Object.assign(c, upd);     // обновляем поля объекта
+                await c.save();            // сохраняем изменения в БД
+                res.end(JSON.stringify(c));
+            }
+        } 
+        // ----- DELETE /api/celebrities/:id – удалить по id -----
+        else if (method === 'DELETE' && matchId) {
+            const del = await Celebrity.destroy({ where: { id: matchId[1] } });
+            if (!del) {
+                res.writeHead(404);
+                res.end('{"error":"Not found"}');
+            } else {
+                res.writeHead(204); // No Content (успешно удалено, тело пустое)
+                res.end();
+            }
+        } 
+        // ----- Если ни один маршрут не подошёл -----
+        else {
+            res.writeHead(404);
+            res.end('{"error":"Not found"}');
+        }
+    } catch (err) {
+        // Любая ошибка (невалидный JSON, проблемы с БД) – 500
+        res.writeHead(500);
+        res.end(JSON.stringify({ error: err.message }));
+    }
+});
+
+// ---------- СИНХРОНИЗАЦИЯ МОДЕЛИ С БД И ЗАПУСК СЕРВЕРА ----------
+// sequelize.sync() создаёт таблицу, если её нет, но не изменяет существующую
+sequelize.sync().then(() => {
+    server.listen(5000, () => console.log('http://localhost:5000'));
+});

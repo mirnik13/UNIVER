@@ -1,0 +1,63 @@
+// Подключаем Express и cookie-parser
+const express = require('express');
+const cookieParser = require('cookie-parser');
+
+const app = express();
+
+// ---------- НАСТРОЙКА COOKIE-PARSER ----------
+// app.use(cookieParser('1111')) – подключаем middleware для работы с куками.
+// Параметр '1111' – секрет для подписи signed cookies.
+// Без секрета подписанные куки не будут распознаны.
+app.use(cookieParser('1111'));
+
+// ---------- МАРШРУТ: УСТАНОВКА КУК ----------
+// GET /set-cookies – устанавливает две куки: обычную и подписанную.
+app.get('/set-cookies', (req, res) => {
+    // Обычная кука (не подписанная) – доступна через req.cookies
+    res.cookie('user', 'test');
+    // Подписанная кука – доступна через req.signedCookies
+    // { signed: true } указывает, что куку нужно подписать секретом '1111'
+    // Клиент не сможет изменить значение, не зная секрета.
+    res.cookie('role', 'guest', { signed: true });
+    res.send('Cookies set');
+});
+
+// ---------- МАРШРУТ: ЧТЕНИЕ КУК ----------
+// GET /read-cookies – возвращает все обычные и подписанные куки в JSON.
+app.get('/read-cookies', (req, res) => {
+    res.json({
+        // req.cookies – объект с обычными куками (не подписанными)
+        cookies: req.cookies,
+        // req.signedCookies – объект с подписанными куками (значения проверены на подлинность)
+        signedCookies: req.signedCookies
+    });
+});
+
+// ---------- МАРШРУТ: ОЧИСТКА КУК ----------
+// GET /clear-cookies – удаляет обе куки (обычную и подписанную).
+// res.clearCookie('имя') отправляет клиенту заголовок, который удаляет куку.
+// Подписанную куку удаляем по тому же имени (не нужно указывать signed: true,
+// потому что имя куки не зависит от подписи).
+app.get('/clear-cookies', (req, res) => {
+    res.clearCookie('user');
+    res.clearCookie('role');
+    res.send('Cookies cleared');
+});
+
+// ---------- ОБРАБОТКА 405 И 404 ----------
+// Список существующих путей (для различения 405 и 404)
+const cookieRoutes = ['/set-cookies', '/read-cookies', '/clear-cookies'];
+
+// Финальный middleware – срабатывает, если ни один маршрут не обработал запрос.
+// Если путь есть в списке, но метод не поддерживается (например, POST) – возвращаем 405.
+// Если пути нет вообще – возвращаем 404.
+app.use((req, res) => {
+    if (cookieRoutes.includes(req.path)) {
+        res.status(405).json({ error: 'Method Not Allowed' });
+    } else {
+        res.status(404).json({ error: 'Not Found' });
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+app.listen(5000, () => console.log('http://localhost:5000/set-cookies'));

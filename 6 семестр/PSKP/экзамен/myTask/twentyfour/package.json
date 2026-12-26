@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "oracledb": "^7.0.0",
+    "sequelize": "^6.37.8"
+  }
+}

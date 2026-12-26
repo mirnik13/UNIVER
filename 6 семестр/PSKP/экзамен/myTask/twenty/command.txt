@@ -1,0 +1,2 @@
+curl -X DELETE http://localhost:5000/api/celebrities/1
+

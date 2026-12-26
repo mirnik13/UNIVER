@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "graphql": "^16.14.2",
+    "oracledb": "^7.0.0"
+  }
+}

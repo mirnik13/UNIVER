@@ -1,0 +1,65 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+// Подключаем драйвер oracledb для работы с Oracle БД
+const oracledb = require('oracledb');
+
+// ---------- КОНФИГУРАЦИЯ ПОДКЛЮЧЕНИЯ К ORACLE ----------
+const dbConfig = {
+    user: 'KPIZZA',
+    password: '555555',
+    connectString: 'localhost:1521/KIPIZZA_PDB'
+};
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ----------
+const server = http.createServer(async (req, res) => {
+    // Проверяем: метод DELETE и путь начинается с /api/celebrities/
+    if (req.method === 'DELETE' && req.url.startsWith('/api/celebrities/')) {
+        // Извлекаем ID из URL (после третьего слеша)
+        // Например, /api/celebrities/42 -> id = '42'
+        const id = req.url.split('/')[3];
+        if (!id) {
+            // Если ID отсутствует – 400 Bad Request
+            res.writeHead(400, { 'Content-Type': 'application/json' });
+            return res.end(JSON.stringify({ error: 'Missing id' }));
+        }
+
+        let conn;
+        try {
+            // Устанавливаем соединение с Oracle
+            conn = await oracledb.getConnection(dbConfig);
+
+            // Выполняем DELETE-запрос с параметром :id
+            // Используем bind variable для защиты от SQL-инъекций
+            const result = await conn.execute(
+                `DELETE FROM Celebrities WHERE id = :id`,
+                [id], // массив значений для подстановки
+                { autoCommit: true } // автоматическая фиксация транзакции
+            );
+
+            // rowsAffected – количество удалённых строк (0, если запись не найдена)
+            if (result.rowsAffected === 0) {
+                res.writeHead(404, { 'Content-Type': 'application/json' });
+                return res.end(JSON.stringify({ error: 'Record not found' }));
+            }
+
+            // Успешный ответ – статус 200 и JSON с количеством удалённых записей
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ status: 'deleted', rowsAffected: result.rowsAffected }));
+        } catch (err) {
+            // Обработка ошибок (проблемы с БД, невалидный ID и т.д.)
+            console.error(err);
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: err.message }));
+        } finally {
+            // Всегда освобождаем соединение (возвращаем в пул или закрываем)
+            if (conn) conn.close();
+        }
+    } else {
+        // Если запрос не DELETE или путь не соответствует – 404 Not Found
+        res.writeHead(404);
+        res.end();
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+server.listen(5000, () => console.log('DELETE http://localhost:5000/api/celebrities/{id}'));

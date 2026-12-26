@@ -1,0 +1,25 @@
+Задание 36. Node.JS: WebSocket, пересылка json-сообщений.
+
+=== ЗАПУСК ===
+
+npm install
+1. node index.js
+2. node client.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Клиент шлёт JSON, сервер отвечает JSON с echo и serverTime.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+WebSocket передаёт текст/бинарные фреймы — JSON кладём в строку.
+Клиент: JSON.stringify(obj) → ws.send().
+Сервер: JSON.parse(data) → обработка → JSON.stringify() → ws.send().
+
+Отличие от HTTP JSON (задание 21): постоянное соединение, без заголовков Content-Type на каждое сообщение.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab11/11-04.js — сервер JSON.parse / JSON.stringify
+- lab11/11-04a.js — клиент с JSON
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 21; билет 36.

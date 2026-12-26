@@ -1,0 +1,114 @@
+// Подключаем встроенные модули: http – для сервера, url – для разбора адресов
+const http = require('http');
+const url = require('url');
+
+// ---------- ОБРАБОТЧИК ЗАПРОСОВ ----------
+const handler = (req, res) => {
+    // Разбираем URL, извлекаем путь без параметров (query string игнорируется)
+    const { pathname } = url.parse(req.url);
+    // Разбиваем путь на сегменты, отбрасывая пустые элементы
+    // Например, /calc/add/10/5 → ['calc', 'add', '10', '5']
+    const parts = pathname.split('/').filter(p => p);
+
+    // Проверяем: первый сегмент = 'calc', и всего 4 сегмента (calc, операция, a, b)
+    if (parts[0] === 'calc' && parts.length === 4) {
+        const operation = parts[1];      // add, sub, mul, div
+        const a = parseFloat(parts[2]);  // первый операнд
+        const b = parseFloat(parts[3]);  // второй операнд
+        let result;
+        let valid = true;
+
+        // Выполняем операцию в зависимости от operation
+        switch (operation) {
+            case 'add':
+                result = a + b;
+                break;
+            case 'sub':
+                result = a - b;
+                break;
+            case 'mul':
+                result = a * b;
+                break;
+            case 'div':
+                // Отдельная проверка деления на ноль
+                if (b === 0) {
+                    res.writeHead(400, { 'Content-Type': 'text/plain' });
+                    return res.end('Error: Division by zero');
+                }
+                result = a / b;
+                break;
+            default:
+                // Неизвестная операция
+                valid = false;
+        }
+
+        // Если операция валидна и результат – число (не NaN)
+        if (valid && !isNaN(result)) {
+            res.writeHead(200, { 'Content-Type': 'text/plain' });
+            res.end(`Result: ${result}`);
+        } else {
+            // Если операция неизвестна или числа некорректны
+            res.writeHead(400, { 'Content-Type': 'text/plain' });
+            res.end('Invalid operation or numbers');
+        }
+    } else {
+        // Если путь не соответствует шаблону /calc/операция/число/число – 404
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Not Found');
+    }
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+const server = http.createServer();
+server.listen(5000, () => console.log('Server running at http://localhost:5000'))
+        .on('error', (e) => console.log('Error:', e.code))
+        .on('request', handler);
+
+-=====================================================
+
+
+
+// Подключаем встроенный модуль http для отправки HTTP-запросов
+const http = require('http');
+
+// ---------- МАССИВ ТЕСТОВЫХ ОПЕРАЦИЙ ----------
+// Каждый элемент — массив из трёх значений: [операция, a, b]
+// Последняя операция — деление на ноль (ожидается ошибка 400)
+const operations = [
+    ['add', 10, 5],
+    ['sub', 10, 5],
+    ['mul', 10, 5],
+    ['div', 10, 5],
+    ['div', 10, 0]   // ошибка деления на ноль
+];
+
+// ---------- ОТПРАВКА GET-ЗАПРОСОВ ДЛЯ КАЖДОЙ ОПЕРАЦИИ ----------
+// Используем forEach, чтобы пройти по массиву операций
+operations.forEach(([op, a, b]) => {
+    // Формируем путь в формате /calc/операция/a/b
+    // Например, /calc/add/10/5, /calc/div/10/0
+    const options = {
+        hostname: 'localhost',   // сервер на локальной машине
+        port: 5000,              // порт, на котором слушает сервер из предыдущего примера
+        path: `/calc/${op}/${a}/${b}`, // динамический путь
+        method: 'GET'            // используем GET, т.к. параметры передаются в URL
+    };
+
+    // Создаём HTTP-запрос с опциями и обработчиком ответа
+    const req = http.request(options, (res) => {
+        let body = '';
+        // Событие 'data' – каждый фрагмент ответа добавляем к строке
+        res.on('data', chunk => body += chunk);
+        // Событие 'end' – ответ полностью получен
+        res.on('end', () => {
+            // Выводим в консоль: операцию, аргументы, статус-код и тело ответа
+            console.log(`${op}(${a},${b}) → ${res.statusCode} → ${body}`);
+        });
+    });
+
+    // Обработчик ошибок (например, сервер недоступен)
+    req.on('error', err => console.error(err.message));
+
+    // Завершаем запрос (для GET нет тела, просто end())
+    req.end();
+});

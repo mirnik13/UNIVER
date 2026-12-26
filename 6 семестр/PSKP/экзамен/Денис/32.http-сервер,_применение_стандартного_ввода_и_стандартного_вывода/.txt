@@ -1,0 +1,33 @@
+Задание 32. Node.JS: http-сервер, применение стандартного ввода и стандартного вывода.
+
+=== ЗАПУСК ===
+
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+1. Браузер или curl: http://localhost:5000/
+   В консоли сервера (stdout): GET /
+
+2. В консоли сервера ввести: stop
+   Сервер останавливается.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+process.stdout — стандартный вывод (консоль). Логируем запросы: method + url.
+process.stdin — стандартный ввод (клавиатура), тоже поток (Stream).
+
+process.stdin.setEncoding('utf-8') — читаем строки, не Buffer.
+process.stdin.on('readable') — данные готовы к чтению.
+process.stdin.read() — забрать порцию из буфера (в цикле while, пока !== null).
+
+HTTP-сервер работает асинхронно (event loop), stdin обрабатывается параллельно.
+
+Команда stop → server.close() → process.exit(0).
+
+Потоки stdin/stdout — те же Stream API (readable/read), что у HTTP req/res.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab5/05-01.js — process.stdin.on('readable'), process.stdin.read(), команды sd/sc/ss
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 44 (exec/spawn, stdin); билет 32.

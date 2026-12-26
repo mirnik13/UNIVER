@@ -1,0 +1,90 @@
+Задание 42. Node.JS: http-сервер, чтение/запись/изменение в MongoDB.
+
+http://localhost:5000/api/faculties
+Body
+raw → JSON
+{
+    "faculty": "EXAM",
+    "faculty_name": "Exam Faculty"
+}
+{
+    "faculty": "EXAM",
+    "faculty_name": "Updated Name"
+}
+http://localhost:5000/api/faculties/EXAM
+put без юрл факультета
+
+
+
+
+
+
+
+=== БД ===
+
+cd docker
+docker compose up -d
+
+MongoDB: localhost:27017, user exam / 1111, БД EXAM_PSKP, коллекция faculty.
+
+=== ЗАПУСК ===
+
+Из папки задания (не из docker/):
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl (JSON в Bash — одинарные кавычки).
+
+GET — все факультеты:
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties
+  CMD:        curl http://localhost:5000/api/faculties
+  Bash:       curl http://localhost:5000/api/faculties
+
+POST — вставка:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Exam Faculty\"}"
+  CMD:        curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Exam Faculty\"}"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"faculty":"EXAM","faculty_name":"Exam Faculty"}'
+
+PUT — изменение:
+  PowerShell: curl.exe --% -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Updated Name\"}"
+  CMD:        curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"faculty_name\":\"Updated Name\"}"
+  Bash:       curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"faculty":"EXAM","faculty_name":"Updated Name"}'
+
+DELETE — удаление (сначала POST, потом):
+  PowerShell: curl.exe --% -X DELETE http://localhost:5000/api/faculties/EXAM
+  CMD:        curl -X DELETE http://localhost:5000/api/faculties/EXAM
+  Bash:       curl -X DELETE http://localhost:5000/api/faculties/EXAM
+
+400 Bad Request — битый JSON (POST/PUT):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{broken"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{broken'
+
+405 Method Not Allowed — GET на /api/faculties/EXAM (только DELETE):
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties/EXAM
+  Bash:       curl http://localhost:5000/api/faculties/EXAM
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+NoSQL: документы в коллекции (не таблицы/SQL).
+
+MongoClient → connect → db.collection('faculty').
+
+GET: find({}).toArray() — чтение.
+POST: insertOne() — запись.
+PUT: findOneAndUpdate({ faculty }, { $set: ... }) — изменение.
+DELETE: findOneAndDelete({ faculty: id }) — удаление, ключ из URI /api/faculties/:id.
+
+{ returnDocument: 'after' } // верни документ ПОСЛЕ обновления
+
+Отличие от SQL (38–41): нет INSERT/UPDATE строками, операторы MongoDB.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab15/15-01.js — MongoClient, CRUD /api/faculties
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 42.

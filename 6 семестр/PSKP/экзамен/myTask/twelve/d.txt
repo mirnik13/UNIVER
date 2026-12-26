@@ -1,0 +1,137 @@
+// Подключаем встроенные модули: http – для HTTP-сервера, fs – для чтения файлов, path – для путей
+// Подключаем WebSocketServer из библиотеки ws
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { WebSocketServer } = require('ws');
+
+// ---------- ЗАГРУЗКА HTML-ФАЙЛА ПРИ СТАРТЕ ----------
+const indexHtmlPath = path.join(__dirname, 'index.html');
+let cachedHtml = null;
+
+try {
+    // Читаем файл синхронно один раз при старте (эффективнее, чем читать при каждом запросе)
+    cachedHtml = fs.readFileSync(indexHtmlPath, 'utf8');
+    console.log('index.html loaded');
+} catch (err) {
+    // Если файл отсутствует – выводим ошибку и используем заглушку
+    console.error('Error reading index.html:', err.message);
+    cachedHtml = '<h1>index.html not found</h1>';
+}
+
+// ---------- HTTP-ОБРАБОТЧИК ----------
+// Отдаёт HTML-страницу по корневому пути GET /
+const httpHandler = (req, res) => {
+    if (req.url === '/' && req.method === 'GET') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        return res.end(cachedHtml);
+    }
+    // Все остальные запросы – 404
+    res.writeHead(404, { 'Content-Type': 'text/plain' });
+    res.end('Not Found');
+};
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА И WEBSOCKET-СЕРВЕРА ----------
+// Создаём HTTP-сервер с обработчиком
+const server = http.createServer(httpHandler);
+
+// Создаём WebSocket-сервер, привязанный к тому же HTTP-серверу.
+// Это позволяет использовать один порт и для HTTP, и для WebSocket (порт 3033).
+const wss = new WebSocketServer({ server });
+
+// ---------- ОБРАБОТКА WEBSOCKET-ПОДКЛЮЧЕНИЙ ----------
+wss.on('connection', (ws) => {
+    console.log('Browser connected');
+
+    // Счётчик для отправки 5 автоматических сообщений
+    let counter = 1;
+    // Интервал: каждую секунду отправляем сообщение, пока counter <= 5
+    const interval = setInterval(() => {
+        if (counter <= 5) {
+            const msg = `Auto message ${counter}`;
+            ws.send(msg); // отправляем текстовое сообщение
+            console.log(`Sent: ${msg}`);
+            counter++;
+        } else {
+            clearInterval(interval); // останавливаем таймер после 5 сообщений
+            console.log('Finished sending 5 auto messages');
+        }
+    }, 1000);
+
+    // Обработка входящих сообщений от клиента (эхо)
+    ws.on('message', (msg) => {
+        const messageStr = msg.toString();
+        console.log(`Received from client: ${messageStr}`);
+        ws.send(`Echo: ${messageStr}`); // отправляем обратно с префиксом "Echo: "
+    });
+
+    // Обработка закрытия соединения
+    ws.on('close', () => {
+        clearInterval(interval); // важно очистить интервал, чтобы избежать утечек памяти
+        console.log('Browser disconnected');
+    });
+
+    // Обработка ошибок WebSocket
+    ws.on('error', (err) => console.error('WS error:', err.message));
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+server.listen(3033, () => {
+    console.log('Server running at http://localhost:3033');
+});
+
+
+=====================
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>WebSocket Auto Messages</title>
+    <!--
+        Эта HTML-страница является клиентом для WebSocket-сервера (запущенного на Node.js).
+        Она подключается к серверу, отображает приходящие сообщения в элементе <pre>,
+        и выводит статус подключения.
+    -->
+</head>
+<body>
+    <h2>WebSocket</h2>
+    <!-- Элемент <pre> для отображения лога сообщений (сохраняет форматирование) -->
+    <pre id="log"></pre>
+    <script>
+        // Создаём WebSocket-клиент, подключающийся к серверу по адресу ws://localhost:3033
+        // (порт и путь должны совпадать с серверными настройками)
+        const ws = new WebSocket('ws://localhost:3033');
+
+        // ---------- ОБРАБОТЧИКИ СОБЫТИЙ ----------
+
+        // Событие 'open' – соединение установлено
+        ws.onopen = () => {
+            log('Connected to server');
+            // После подключения сервер автоматически начнёт отправлять 5 сообщений
+            // (см. логику сервера: setInterval с 5 сообщениями)
+        };
+
+        // Событие 'message' – получено текстовое сообщение от сервера
+        ws.onmessage = (e) => {
+            // Выводим полученное сообщение в лог (e.data – строка)
+            log(e.data);
+        };
+
+        // Событие 'close' – соединение закрыто (по любой причине)
+        ws.onclose = () => {
+            log('Disconnected');
+        };
+
+        // Вспомогательная функция для добавления строки в лог
+        function log(msg) {
+            // Добавляем сообщение в элемент <pre>, каждое с новой строки
+            document.getElementById('log').textContent += msg + '\n';
+        }
+
+        // (Опционально) Можно отправлять сообщения на сервер, но в данном примере
+        // клиент только получает сообщения и ничего не отправляет (кроме эхо-ответа,
+        // если бы мы реализовали ws.send(), но сервер и так шлёт эхо на входящие)
+    </script>
+</body>
+</html>

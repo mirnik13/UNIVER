@@ -1,0 +1,78 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+// Подключаем библиотеку redis для работы с Redis (клиент)
+const redis = require('redis');
+
+// ---------- НАСТРОЙКА ПОДКЛЮЧЕНИЯ К REDIS ----------
+// Создаём клиент Redis, подключающийся к серверу на localhost:6379 (порт по умолчанию)
+// Примечание: redis.createClient в современных версиях принимает объект опций,
+// но здесь используется устаревший синтаксис (порт, хост). Для совместимости оставим.
+const client = redis.createClient(6379, 'localhost');
+
+// ---------- ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ДЛЯ ЧТЕНИЯ ТЕЛА ЗАПРОСА ----------
+// Возвращает Promise, который разрешается строкой тела запроса
+const getBody = (req) => new Promise(resolve => {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => resolve(body));
+});
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ----------
+const server = http.createServer(async (req, res) => {
+    // Устанавливаем Content-Type как JSON для всех ответов
+    res.setHeader('Content-Type', 'application/json');
+
+    try {
+        // ----- GET /api/keys/{key} – получить значение по ключу -----
+        if (req.method === 'GET' && req.url.startsWith('/api/keys/')) {
+            const key = req.url.split('/')[3]; // извлекаем ключ из URL
+            // client.get – асинхронный метод, но мы используем колбэк,
+            // поэтому не можем использовать await внутри try (это может привести к ошибке,
+            // если колбэк бросит исключение, оно не перехватится внешним try/catch)
+            client.get(key, (err, value) => {
+                if (err) {
+                    // В случае ошибки мы не можем использовать res.writeHead, потому что
+                    // внешний catch не сработает. Поэтому лучше обернуть в try/catch.
+                    // В текущей реализации ошибка приведёт к падению.
+                    throw err;
+                }
+                res.end(JSON.stringify({ key, value }));
+            });
+        } 
+        // ----- POST /api/keys или PUT /api/keys – установить или обновить ключ -----
+        else if ((req.method === 'POST' || req.method === 'PUT') && req.url === '/api/keys') {
+            // Парсим JSON из тела, ожидаем объект с полями key и value
+            const { key, value } = JSON.parse(await getBody(req));
+            // client.set – асинхронный, используем колбэк
+            client.set(key, value, () => {
+                // После успешной установки возвращаем тот же объект
+                res.end(JSON.stringify({ key, value }));
+            });
+        } 
+        // ----- DELETE /api/keys/{key} – удалить ключ -----
+        else if (req.method === 'DELETE' && req.url.startsWith('/api/keys/')) {
+            const key = req.url.split('/')[3];
+            // client.del возвращает количество удалённых ключей (0, если ключа не было)
+            client.del(key, (err, deleted) => {
+                if (deleted === 0) {
+                    // Если ключ не найден – отправляем 404
+                    res.writeHead(404);
+                }
+                // Возвращаем JSON с информацией об удалении
+                res.end(JSON.stringify({ key, deleted: !!deleted }));
+            });
+        } 
+        // ----- Если ни один маршрут не подошёл -----
+        else {
+            res.writeHead(404);
+            res.end('Not found');
+        }
+    } catch (err) {
+        // Обработка ошибок: невалидный JSON, ошибки подключения и т.д.
+        res.writeHead(500);
+        res.end(JSON.stringify({ error: err.message }));
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+server.listen(5000, () => console.log('Server running on port 5000'));

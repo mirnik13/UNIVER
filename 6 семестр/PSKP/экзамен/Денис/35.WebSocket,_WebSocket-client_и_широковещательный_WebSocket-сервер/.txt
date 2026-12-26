@@ -1,0 +1,30 @@
+Задание 35. Node.JS: WebSocket, client + широковещательный server.
+
+=== ЗАПУСК ===
+
+npm install
+1. node index.js
+2. node client.js Alice
+3. (опционально) node client.js Bob — второе окно
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Сообщение от одного клиента получают все подключённые клиенты (включая отправителя).
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Широковещание (broadcast): wss.clients.forEach → client.send() каждому с readyState === OPEN.
+
+WebSocket.Server хранит Set всех активных соединений в wss.clients.
+
+Отличие от задания 34: не ping/pong, а рассылка прикладных сообщений всем.
+
+Use case: чат, уведомления, live-обновления.
+
+Симметрия: один отправил — все получили (в т.ч. отправитель, если не фильтровать).
+
+=== ЛАБЫ (на что сослаться) ===
+- lab11/11-03.js — wss.clients.forEach, рассылка всем
+- lab11/11-04a.js — WS-клиент с именем из argv
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 20; билет 35.

@@ -1,0 +1,89 @@
+Задание 55. Node.JS: Nest.JS — модуль, контроллер, сервис + TypeORM (CRUD).
+
+=== БД ===
+
+Docker MSSQL: exam/38.../docker → docker compose up -d
+SQL-схема: exam/38.../docker/init.sql
+TypeORM-сущность: src/faculty.entity.ts
+
+=== ЗАВИСИМОСТИ (один раз) ===
+
+npm install
+
+(в .npmrc включён legacy-peer-deps — совместимость typeorm и mssql)
+
+=== ЗАПУСК ===
+npm install
+node start.js
+postman
+get
+http://localhost:5000/api/faculties
+post
+http://localhost:5000/api/faculties
+Body → raw → JSON: {"faculty":"EXAM","facultyName":"Exam Faculty"}
+put
+http://localhost:5000/api/faculties
+Body → raw → JSON: {"faculty":"EXAM","facultyName":"Updated Name"}
+delete
+http://localhost:5000/api/faculties/EXAM
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl.
+
+GET:
+  PowerShell: curl.exe --% http://localhost:5000/api/faculties
+  CMD:        curl http://localhost:5000/api/faculties
+  Bash:       curl http://localhost:5000/api/faculties
+
+POST:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"facultyName\":\"Exam Faculty\"}"
+  CMD:        curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"facultyName\":\"Exam Faculty\"}"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"faculty":"EXAM","facultyName":"Exam Faculty"}'
+
+PUT:
+  PowerShell: curl.exe --% -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"facultyName\":\"Updated Name\"}"
+  CMD:        curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{\"faculty\":\"EXAM\",\"facultyName\":\"Updated Name\"}"
+  Bash:       curl -X PUT http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{"faculty":"EXAM","facultyName":"Updated Name"}'
+
+DELETE:
+  PowerShell: curl.exe --% -X DELETE http://localhost:5000/api/faculties/EXAM
+  CMD:        curl -X DELETE http://localhost:5000/api/faculties/EXAM
+  Bash:       curl -X DELETE http://localhost:5000/api/faculties/EXAM
+
+400 Bad Request — POST/PUT без faculty или facultyName:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d "{}"
+  Bash:       curl -X POST http://localhost:5000/api/faculties -H "Content-Type: application/json" -d '{}'
+
+405 Method Not Allowed — PATCH на /api/faculties:
+  PowerShell: curl.exe --% -X PATCH http://localhost:5000/api/faculties
+  Bash:       curl -X PATCH http://localhost:5000/api/faculties
+
+Поля JSON: faculty, facultyName (camelCase) → колонки FACULTY, FACULTY_NAME.
+
+=== СТРУКТУРА ===
+start.js — ts-node и src/main.ts
+src/app.module.ts — TypeOrmModule.forRoot + forFeature([Faculty])
+src/faculty.entity.ts — @Entity, маппинг FACULTY
+src/faculty.controller.ts — GET/POST/PUT/DELETE
+src/faculty.service.ts — Repository: find, save, update, delete
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+TypeORM — ORM для Nest (аналог Sequelize в задании 45).
+
+Controller — HTTP-декораторы @Get/@Post/@Put/@Delete.
+Service — Repository<Faculty>: find(), save(), update(), delete().
+
+TypeOrmModule.forRoot — подключение; forFeature — репозиторий сущности.
+synchronize: false — схему создаёт init.sql.
+
+400 — BadRequestException, если в POST/PUT нет faculty или facultyName.
+405 — @All() на /api/faculties для нереализованных методов (PATCH, OPTIONS, …).
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/45... — Sequelize CRUD (тот же FACULTY)
+- exam/38–41... — тот же REST на сыром SQL
+- exam/54... — Nest module/controller/service
+
+Источник: PSKP_exam_questions_2026.md; билет 55.

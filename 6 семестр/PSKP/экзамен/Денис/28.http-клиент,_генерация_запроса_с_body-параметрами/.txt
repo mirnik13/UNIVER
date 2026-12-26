@@ -1,0 +1,32 @@
+Задание 28. Node.JS: http-клиент, генерация запроса с body-параметрами.
+
+=== ЗАПУСК ===
+
+1. Сервер: exam/20.HTTP-сервер, обработка body-параметров → node index.js
+2. Клиент: node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Вывод: 200 Result: 15
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Body-параметры — в теле POST-запроса, не в URL.
+Формат: application/x-www-form-urlencoded (op=add&a=10&b=5).
+
+Клиент:
+- headers['Content-Type'] — тип тела;
+- headers['Content-Length'] — длина тела в байтах (Buffer.byteLength);
+- req.write(body) — отправить тело;
+- req.end() — завершить запрос.
+
+На сервере (задание 20): req.on('data'/'end') → querystring.parse(body).
+
+Отличие от GET с query: параметры в теле, method: 'POST'.
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/20... — сервер POST /calc, querystring.parse
+- lab9/server.js — POST /task3/data (серверная сторона body)
+- lab8/08-00.js — POST /formparameter
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 15; билет 28.

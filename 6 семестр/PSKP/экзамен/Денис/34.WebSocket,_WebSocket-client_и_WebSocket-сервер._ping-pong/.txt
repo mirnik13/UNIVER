@@ -1,0 +1,32 @@
+Задание 34. Node.JS: WebSocket, client + server, ping/pong.
+
+=== ЗАПУСК ===
+
+npm install
+1. node index.js
+2. node client.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Каждые 5 сек: клиент шлёт ping и сообщение, сервер отвечает pong.
+В терминалах видны ping/pong и сообщения.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Ping/pong — служебные кадры WebSocket для проверки живости соединения.
+Не то же самое, что обычные message.
+
+Сервер: setInterval → ws.ping() всем клиентам.
+Флаг ws.isAlive: ping → false, pong → true. Если false — ws.terminate().
+
+Клиент: ws.ping(), событие ws.on('pong').
+
+Протокол WebSocket: ping/pong на уровне протокола (RFC 6455), keep-alive.
+
+ws.send() — прикладные сообщения, ping/pong — служебные.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab11/11-03.js — сервер ping/pong, isAlive
+- lab11/11-03a.js — клиент ping/pong
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 20 (ping/pong); билет 34.

@@ -1,0 +1,20 @@
+curl -X GET http://localhost:5000/calc/add/2/3
+
+curl -X GET http://localhost:5000/calc/mul/2/3
+
+curl -X GET http://localhost:5000/calc/sub/2/3
+
+curl -X GET http://localhost:5000/calc/div/2/3
+
+
+
+
+
+
+curl http://localhost:5000/calc/add/10/5   # Result: 15
+curl http://localhost:5000/calc/sub/10/5   # Result: 5
+curl http://localhost:5000/calc/mul/10/5   # Result: 50
+curl http://localhost:5000/calc/div/10/5   # Result: 2
+curl http://localhost:5000/calc/div/10/0   # Error: Division by zero
+curl http://localhost:5000/calc/pow/2/3    # Invalid operation or numbers
+curl http://localhost:5000/calc/add/10     # Not Found (недостаточно сегментов)

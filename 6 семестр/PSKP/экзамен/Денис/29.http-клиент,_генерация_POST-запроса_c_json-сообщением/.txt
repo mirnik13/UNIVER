@@ -1,0 +1,32 @@
+Задание 29. Node.JS: http-клиент, генерация POST-запроса c json-сообщением.
+
+=== ЗАПУСК ===
+
+1. Сервер: exam/21.HTTP-сервер, обработка json-сообщения (в запросе и ответе) → node index.js
+2. Клиент: node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Вывод: 200 {"op":"add","a":10,"b":5,"result":15}
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+JSON в теле POST:
+- JSON.stringify({...}) — сериализация объекта в строку;
+- Content-Type: application/json;
+- Content-Length обязателен;
+- req.write(body) + req.end().
+
+Ответ тоже JSON — на клиенте можно JSON.parse(data) в res.on('end').
+
+Симметрия с заданием 21: сервер JSON.parse(body), клиент JSON.stringify.
+
+Отличие от задания 28: не querystring, а JSON.
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/21... — сервер POST /calc, JSON.parse / JSON.stringify
+- lab8/08-00.js — POST /json
+- lab9/server.js — POST /task4/calc (JSON)
+- lab3/task5/index.html — fetch + JSON (браузерный клиент, для сравнения)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 16; билет 29.

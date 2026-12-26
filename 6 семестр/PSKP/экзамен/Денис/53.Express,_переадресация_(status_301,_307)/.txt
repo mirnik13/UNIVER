@@ -1,0 +1,65 @@
+Задание 53. Node.JS: Express — переадресация (301, 307).
+
+=== ЗАПУСК ===
+npm install
+node index.js
+postman
+get
+http://localhost:5000/permanent
+(отключить Automatically follow redirects → увидеть 301)
+get
+http://localhost:5000/temporary
+(ответ 307)
+get
+http://localhost:5000/target
+(целевая страница: Target page)
+браузер
+http://localhost:5000/permanent
+(браузер сам перейдёт на /target)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl.
+
+301 Moved Permanently (ответ: HTTP/1.1 301, Location: /target):
+  PowerShell: curl.exe --% -v http://localhost:5000/permanent
+  CMD:        curl -v http://localhost:5000/permanent
+  Bash:       curl -v http://localhost:5000/permanent
+
+307 Temporary Redirect (ответ: HTTP/1.1 307, Location: /target):
+  PowerShell: curl.exe --% -v http://localhost:5000/temporary
+  CMD:        curl -v http://localhost:5000/temporary
+  Bash:       curl -v http://localhost:5000/temporary
+
+Следовать редиректу (ответ: Target page):
+  PowerShell: curl.exe --% -L http://localhost:5000/permanent
+  CMD:        curl -L http://localhost:5000/permanent
+  Bash:       curl -L http://localhost:5000/permanent
+
+В Postman: отключить «Automatically follow redirects», чтобы увидеть 301/307.
+
+405 Method Not Allowed — POST вместо GET:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/permanent
+  Bash:       curl -X POST http://localhost:5000/permanent
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Redirect — статус 3xx + заголовок Location: клиент делает новый запрос по другому URL.
+
+res.redirect(301, '/target') — постоянный (301 Moved Permanently).
+res.redirect(307, '/target') — временный (307 Temporary Redirect), метод запроса сохраняется.
+
+Express: res.redirect([status], path).
+
+301 vs 307: 301 — URL сменился навсегда; 307 — временно, важен для POST (метод не меняется на GET).
+
+301 — постоянный, метод может смениться на GET
+302 — временный, метод может смениться на GET
+307 — временный, метод сохраняется (POST остаётся POST)
+308 — постоянный, метод сохраняется (POST остаётся POST)
+
+=== ЛАБЫ (на что сослаться) ===
+- lab21_5/21-01.js — res.redirect('/resource')
+- методичка, вопрос 42 — res.redirect([status], path)
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 53.

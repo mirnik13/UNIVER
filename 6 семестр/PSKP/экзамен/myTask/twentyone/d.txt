@@ -1,0 +1,141 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+// Подключаем драйвер MongoDB для работы с базой данных
+const { MongoClient } = require('mongodb');
+
+// ---------- НАСТРОЙКА ПОДКЛЮЧЕНИЯ К MONGODB ----------
+// URI подключения к локальной базе данных BSTU (MongoDB по умолчанию на порту 27017)
+const uri = 'mongodb://localhost:27017/BSTU';
+// Создаём клиент MongoDB
+const client = new MongoClient(uri);
+// Переменная для объекта базы данных (будет инициализирована после подключения)
+let db;
+
+// ---------- ВСПОМОГАТЕЛЬНАЯ ФУНКЦИЯ ДЛЯ ЧТЕНИЯ ТЕЛА ЗАПРОСА ----------
+// Возвращает Promise, который разрешается строкой тела запроса
+const getBody = (req) => {
+    return new Promise((resolve, reject) => {
+        let body = '';
+        req.on('data', chunk => body += chunk);   // собираем фрагменты
+        req.on('end', () => resolve(body));       // когда данные закончились – разрешаем
+        req.on('error', reject);                  // обрабатываем ошибки потока
+    });
+};
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ----------
+const server = http.createServer(async (req, res) => {
+    // Устанавливаем Content-Type для всех ответов как JSON с кодировкой UTF-8
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+    try {
+        // ----- GET /api/celebrities – получить всех знаменитостей -----
+        if (req.method === 'GET' && req.url === '/api/celebrities') {
+            // Ищем все документы в коллекции Celebrities и преобразуем в массив
+            const docs = await db.collection('Celebrities').find({}).toArray();
+            res.writeHead(200);
+            return res.end(JSON.stringify(docs));
+        }
+
+        // ----- POST /api/celebrities – добавить новую знаменитость -----
+        if (req.method === 'POST' && req.url === '/api/celebrities') {
+            const body = await getBody(req);
+            let data;
+            try {
+                data = JSON.parse(body); // парсим JSON из тела
+            } catch {
+                throw new Error('Invalid JSON');
+            }
+            // Проверяем обязательное поле full_name
+            if (!data.full_name) {
+                res.writeHead(400);
+                return res.end(JSON.stringify({ error: 'Missing full_name' }));
+            }
+            // Вставляем документ в коллекцию (MongoDB автоматически создаст _id)
+            const result = await db.collection('Celebrities').insertOne(data);
+            // Находим только что вставленный документ по _id
+            const newDoc = await db.collection('Celebrities').findOne({ _id: result.insertedId });
+            res.writeHead(201); // Created
+            return res.end(JSON.stringify(newDoc));
+        }
+
+        // ----- PUT /api/celebrities/{id} – обновить знаменитость по _id -----
+        if (req.method === 'PUT' && req.url.startsWith('/api/celebrities/')) {
+            const id = req.url.split('/')[3]; // извлекаем id из URL
+            if (!id) throw new Error('Missing id');
+
+            const body = await getBody(req);
+            let update;
+            try {
+                update = JSON.parse(body);
+            } catch {
+                throw new Error('Invalid JSON');
+            }
+            // Импортируем ObjectId для работы с _id (требуется для преобразования строки в ObjectId)
+            const { ObjectId } = require('mongodb');
+            // Обновляем документ: ищем по _id, применяем $set с переданными полями
+            // returnDocument: 'after' – возвращаем обновлённый документ
+            const result = await db.collection('Celebrities').findOneAndUpdate(
+                { _id: new ObjectId(id) },
+                { $set: update },
+                { returnDocument: 'after' }
+            );
+            if (!result) {
+                res.writeHead(404);
+                return res.end(JSON.stringify({ error: 'Not found' }));
+            }
+            res.writeHead(200);
+            return res.end(JSON.stringify(result));
+        }
+
+        // ----- DELETE /api/celebrities/{id} – удалить знаменитость по _id -----
+        if (req.method === 'DELETE' && req.url.startsWith('/api/celebrities/')) {
+            const id = req.url.split('/')[3];
+            if (!id) throw new Error('Missing id');
+            const { ObjectId } = require('mongodb');
+            const result = await db.collection('Celebrities').findOneAndDelete(
+                { _id: new ObjectId(id) }
+            );
+            if (!result) {
+                res.writeHead(404);
+                return res.end(JSON.stringify({ error: 'Not found' }));
+            }
+            res.writeHead(200);
+            return res.end(JSON.stringify({ deleted: result }));
+        }
+
+        // ----- Обработка неподдерживаемых методов для существующих путей (405) -----
+        if (req.url === '/api/celebrities' || req.url.startsWith('/api/celebrities/')) {
+            res.writeHead(405);
+            return res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+        }
+
+        // ----- Все остальные пути – 404 Not Found -----
+        res.writeHead(404);
+        res.end(JSON.stringify({ error: 'Not found' }));
+    } catch (err) {
+        // Любая ошибка (невалидный JSON, проблемы с БД) – 500 Internal Server Error
+        console.error(err);
+        res.writeHead(500);
+        res.end(JSON.stringify({ error: err.message }));
+    }
+});
+
+// ---------- ПОДКЛЮЧЕНИЕ К MONGODB И ЗАПУСК СЕРВЕРА ----------
+client.connect()
+    .then(() => {
+        // После успешного подключения сохраняем объект базы данных (имя 'Celebrities')
+        db = client.db('Celebrities');
+        // Пытаемся создать коллекцию (если её нет) – это не обязательно, можно и не делать
+        return db.createCollection('Celebrities').catch(() => {});
+    })
+    .then(() => {
+        // Запускаем сервер на порту 5000
+        server.listen(5000, () => {
+            console.log('MongoDB + HTTP server: http://localhost:5000/api/celebrities');
+        });
+    })
+    .catch(err => {
+        // Если не удалось подключиться к MongoDB – выводим ошибку и завершаем процесс
+        console.error('MongoDB connection error:', err.message);
+        process.exit(1);
+    });

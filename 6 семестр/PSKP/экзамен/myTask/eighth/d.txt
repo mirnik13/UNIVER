@@ -1,0 +1,113 @@
+curl -X POST http://localhost:3023/upload --data-binary @test.txt
+
+// Подключаем встроенные модули: http для создания сервера, fs для работы с файловой системой, path для работы с путями
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+// ---------- НАСТРОЙКА ПАПКИ ДЛЯ ЗАГРУЗОК ----------
+// Определяем путь к папке uploads (в той же директории, где запущен скрипт)
+const uploadDir = path.join(__dirname, 'uploads');
+// Если папка не существует – создаём её (синхронно, чтобы убедиться, что она есть до обработки запросов)
+if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir);
+
+// ---------- ОБРАБОТЧИК ЗАПРОСОВ ----------
+const handler = (req, res) => {
+    // Проверяем, что запрос – POST и путь /upload
+    if (req.method === 'POST' && req.url === '/upload') {
+        // Генерируем уникальное имя файла на основе текущей временной метки (чтобы избежать конфликтов)
+        const fileName = `uploaded_${Date.now()}.txt`;
+        // Полный путь к файлу в папке uploads
+        const filePath = path.join(uploadDir, fileName);
+        // Создаём поток для записи в файл
+        const dest = fs.createWriteStream(filePath);
+
+        // ---------- ПРИЁМ ДАННЫХ ----------
+        // Направляем входящий поток (req) в файловый поток (dest) – это аналог "трубы" (pipe)
+        // Данные автоматически записываются в файл по мере поступления
+        req.pipe(dest);
+
+        // ---------- ОБРАБОТКА УСПЕШНОЙ ЗАГРУЗКИ ----------
+        // Когда файл полностью записан, поток dest генерирует событие 'finish'
+        dest.on('finish', () => {
+            // Отправляем клиенту ответ со статусом 200 и JSON с именем загруженного файла
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ status: 'uploaded', file: fileName }));
+        });
+
+        // ---------- ОБРАБОТКА ОШИБОК ----------
+        // Если при записи файла произошла ошибка (например, недостаточно места на диске)
+        dest.on('error', (err) => {
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: err.message }));
+        });
+    } else {
+        // Если запрос не POST /upload – возвращаем 404 Not Found
+        res.writeHead(404, { 'Content-Type': 'text/plain' });
+        res.end('Not Found');
+    }
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+// Создаём экземпляр сервера (без передачи handler сразу, чтобы сначала настроить события)
+const server = http.createServer();
+
+// Запускаем сервер на порту 3023 и выводим сообщение в консоль
+server.listen(3023, () => console.log('Server: http://localhost:3023/upload (POST)'))
+      // Обработчик ошибок при запуске (например, порт занят)
+      .on('error', (e) => console.log('Error:', e.code))
+      // Назначаем обработчик входящих запросов (можно было передать его в createServer, но здесь делаем через событие 'request')
+      .on('request', handler);
+
+---------------аа------------
+
+// Подключаем встроенные модули: http – для отправки запросов, fs – для работы с файлами, path – для работы с путями
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+// ---------- НАСТРОЙКА ФАЙЛА ДЛЯ ОТПРАВКИ ----------
+// Путь к файлу, который будем загружать на сервер (должен существовать)
+const fileToUpload = path.join(__dirname, 'myfile.txt');
+// Создаём поток для чтения файла (читаем по кусочкам, а не целиком в память)
+const fileStream = fs.createReadStream(fileToUpload);
+// Извлекаем имя файла из полного пути (например, 'myfile.txt')
+const fileName = path.basename(fileToUpload);
+
+// ---------- НАСТРОЙКА HTTP-ЗАПРОСА ----------
+// Опции запроса: адрес, порт, путь, метод POST, заголовки
+const options = {
+    hostname: 'localhost',          // сервер на локальной машине
+    port: 3023,                     // порт, на котором слушает сервер из предыдущего примера
+    path: '/upload',                // конечная точка для загрузки
+    method: 'POST',
+    headers: {
+        // 'application/octet-stream' – двоичные данные (подходит для любых файлов)
+        'Content-Type': 'application/octet-stream',
+        // Content-Length – размер файла в байтах (сервер может использовать для контроля)
+        'Content-Length': fs.statSync(fileToUpload).size,
+        // Кастомный заголовок X-Filename – передаём имя файла, чтобы сервер мог сохранить под правильным именем
+        'X-Filename': fileName
+    }
+};
+
+// Создаём HTTP-запрос с переданными опциями
+const req = http.request(options, (res) => {
+    // Переменная для накопления тела ответа (сервер ожидает JSON)
+    let data = '';
+    res.on('data', chunk => data += chunk);
+    res.on('end', () => {
+        // Когда ответ получен полностью – выводим статус и распарсенный JSON
+        console.log(res.statusCode, JSON.parse(data));
+    });
+});
+
+// Обработчик ошибок запроса (например, сервер недоступен)
+req.on('error', err => console.error(err.message));
+
+// ---------- ОТПРАВКА ФАЙЛА ----------
+// Направляем поток чтения файла в поток запроса (аналог pipe)
+// Данные отправляются по мере чтения, не загружая весь файл в память
+fileStream.pipe(req);
+// Когда файл полностью прочитан, завершаем запрос (req.end())
+fileStream.on('end', () => req.end());

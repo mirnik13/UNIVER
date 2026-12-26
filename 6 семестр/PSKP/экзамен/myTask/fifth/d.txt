@@ -1,0 +1,110 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+
+// ---------- СОЗДАНИЕ HTTP-СЕРВЕРА ----------
+// Создаём сервер с обработчиком запросов (req, res)
+const server = http.createServer((req, res) => {
+    // Проверяем, что метод запроса – POST или PUT
+    // Только эти методы ожидают тело с данными
+    if (req.method === 'POST' || req.method === 'PUT') {
+        // Переменная для накопления тела запроса (по частям)
+        let body = '';
+
+        // Событие 'data' – каждый раз, когда приходит новый кусок данных
+        req.on('data', chunk => {
+            body += chunk; // добавляем кусок к общей строке
+        });
+
+        // Событие 'end' – все данные получены (больше кусков не будет)
+        req.on('end', () => {
+            try {
+                // Пытаемся распарсить собранную строку как JSON
+                const parsedBody = JSON.parse(body);
+
+                // Успешный ответ – статус 200 и JSON с полученными данными
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({
+                    message: 'Body received',
+                    data: parsedBody
+                }));
+            } catch (err) {
+                // Если JSON невалидный – возвращаем ошибку 400 (Bad Request)
+                res.writeHead(400, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ error: 'Invalid JSON' }));
+            }
+        });
+
+        // ---------- ОБРАБОТКА ОШИБОК ПОТОКА ----------
+        // Если при чтении запроса произойдёт ошибка (например, клиент разорвал соединение)
+        req.on('error', (err) => {
+            console.error('Request error:', err.message);
+            res.writeHead(500, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ error: 'Internal Server Error' }));
+        });
+    } else {
+        // Если метод не POST и не PUT – возвращаем 405 Method Not Allowed
+        res.writeHead(405, { 'Content-Type': 'text/plain' });
+        res.end('Method Not Allowed (use POST/PUT)');
+    }
+});
+
+// ---------- ЗАПУСК СЕРВЕРА ----------
+// Слушаем порт 3020 и выводим сообщение в консоль
+server.listen(3020, () => console.log('Server: http://localhost:3020'));
+
+
+
+------------
+
+
+// Подключаем встроенный модуль http для отправки HTTP-запросов
+const http = require('http');
+
+// ---------- ПОДГОТОВКА ДАННЫХ ДЛЯ ОТПРАВКИ ----------
+// Преобразуем объект в JSON-строку
+const postData = JSON.stringify({
+    name: 'Alice',
+    age: 30
+});
+
+// ---------- НАСТРОЙКА ОПЦИЙ ЗАПРОСА ----------
+const options = {
+    hostname: 'localhost',   // сервер на локальной машине
+    port: 3020,              // порт, на котором слушает сервер
+    path: '/',               // корневой путь (сервер принимает любые пути)
+    method: 'POST',          // метод POST (сервер принимает POST и PUT)
+    headers: {
+        // Указываем, что отправляем JSON
+        'Content-Type': 'application/json',
+        // Content-Length – длина тела в байтах (обязательный заголовок для POST/PUT)
+        'Content-Length': Buffer.byteLength(postData)
+    }
+};
+
+// ---------- ОТПРАВКА ЗАПРОСА ----------
+// Создаём HTTP-запрос с опциями и передаём колбэк для обработки ответа
+const req = http.request(options, (res) => {
+    // Переменная для накопления тела ответа
+    let data = '';
+
+    // Событие 'data' – каждый кусок ответа добавляем к строке
+    res.on('data', chunk => data += chunk);
+
+    // Событие 'end' – ответ полностью получен
+    res.on('end', () => {
+        // Выводим статус и парсим JSON-ответ от сервера
+        console.log(res.statusCode, JSON.parse(data));
+    });
+});
+
+// ---------- ОТПРАВКА ТЕЛА ЗАПРОСА ----------
+// Записываем данные в тело запроса (отправляем JSON)
+req.write(postData);
+// Завершаем отправку (говорим, что больше данных не будет)
+req.end();
+
+// ---------- ОБРАБОТКА ОШИБОК ----------
+// Если при отправке произошла ошибка (например, сервер недоступен)
+req.on('error', (err) => {
+    console.error('Request error:', err.message);
+});

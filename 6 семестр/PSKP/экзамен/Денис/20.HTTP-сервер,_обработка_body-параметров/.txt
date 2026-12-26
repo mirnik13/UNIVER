@@ -1,0 +1,81 @@
+Задание 20. Node.JS: HTTP-сервер, обработка body-параметров.
+
+=== ЗАПУСК ===
+
+node index.js
+Postman: POST /calc, Body → x-www-form-urlencoded → op=add, a=10, b=5 → 200, Result: 15
+«Параметры в body, не в URL; Node читает поток через data/end, парсит querystring.parse»
+GET /calc → 405; POST с op=pow → 404
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+POST /calc (ответ: Result: 15):
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -d "op=add&a=10&b=5"
+  CMD:        curl -X POST http://localhost:5000/calc -d "op=add&a=10&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -d "op=add&a=10&b=5"
+
+400 Bad Request — пустое body:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc
+  CMD:        curl -X POST http://localhost:5000/calc
+  Bash:       curl -X POST http://localhost:5000/calc
+
+400 Bad Request — не все поля:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -d "op=add&a=10"
+  Bash:       curl -X POST http://localhost:5000/calc -d "op=add&a=10"
+
+400 Bad Request — a или b не число:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -d "op=add&a=ten&b=5"
+  Bash:       curl -X POST http://localhost:5000/calc -d "op=add&a=ten&b=5"
+
+404 Not Found — неизвестная операция:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc -d "op=pow&a=2&b=3"
+  Bash:       curl -X POST http://localhost:5000/calc -d "op=pow&a=2&b=3"
+
+405 Method Not Allowed — GET вместо POST:
+  PowerShell: curl.exe --% http://localhost:5000/calc
+  Bash:       curl http://localhost:5000/calc
+
+404 Not Found — другой путь:
+  PowerShell: curl.exe --% http://localhost:5000/other
+  Bash:       curl http://localhost:5000/other
+
+В Postman: POST, URL /calc, Body → x-www-form-urlencoded → op, a, b
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Body-параметры — в теле POST-запроса, не в URL.
+
+Два основных формата тела (enctype у <form>):
+
+1. application/x-www-form-urlencoded (наш пример в коде):
+   - тот же формат, что query: op=add&a=10&b=5;
+   - пары key=value, разделитель «&», пробел → «+»;
+   - boundary НЕ используется;
+   - парсим: querystring.parse(body).
+
+2. multipart/form-data (задание 25; upload файлов — задание 23):
+   - для файлов и бинарных данных;
+   - в заголовке Content-Type указывается boundary, например:
+     Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+   - boundary — разделитель частей в теле запроса (каждое поле/файл — отдельная часть);
+   - вручную не парсят — нужна библиотека (multiparty, formidable, multer в Express).
+
+Node.js body сам не парсит. req — поток:
+- req.on('data') — получаем фрагменты тела (подписка на событие);
+- req.on('end') — тело собрано, вызываем querystring.parse(body).
+
+createServer(callback) = подписка на событие request.
+
+Если спросят про форму в браузере — <form method="POST" enctype="application/x-www-form-urlencoded"> шлёт body без boundary.
+Если спросят «а boundary?» — это только multipart/form-data, см. задание 25 и lab8/upload.
+Если спросят про ошибки/валидацию — 400 (нет op/a/b, a/b не число), 404 (неизвестная op), 405 (GET на /calc).
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — POST /formparameter, req.on('data'/'end'), querystring.parse
+- lab8/08-00.js — POST /upload (multipart + boundary) — для сравнения, не для этого задания
+- lab9/server.js — POST /task3/data, body + querystring.parse
+- lab1/01-03.js — сбор тела запроса через data/end
+- exam/pskp.md, вопрос 25 — enctype, boundary в multipart/form-data
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 10.

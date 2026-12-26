@@ -1,0 +1,34 @@
+Задание 26. Node.JS: http-клиент, генерация запроса с route-параметрами.
+
+=== ЗАПУСК ===
+
+1. Сервер (другое окно): exam/18.HTTP-сервер, обработка route(uri)-параметров → node index.js
+2. Клиент: node index.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Вывод: 200 Result: 15
+
+path: '/calc/add/10/5' — route-параметры в URI, не в query.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+HTTP-клиент — программа, отправляющая запрос на сервер и обрабатывающая ответ.
+В Node.js: модуль http, метод http.request(options, callback).
+
+options.path — URI с route-параметрами: /calc/add/10/5.
+http.request не парсит URL сам — path задаём вручную (или url.format).
+
+Callback получает res (IncomingMessage) — тоже поток:
+res.on('data'), res.on('end') — собираем тело ответа.
+
+req.end() — завершить отправку запроса (для GET тело пустое).
+
+Симметрия с сервером (задание 18): сервер split('/'), клиент собирает path.
+
+=== ЛАБЫ (на что сослаться) ===
+- exam/18... — сервер /calc/{op}/{a}/{b}
+- lab13/13-04.js — net-клиент, события data/close (аналогия с http-клиентом)
+- lab1/01-03.js — потоки data/end
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 14 (GET query — аналог); билет 26.

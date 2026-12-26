@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Отправка данных</title>
+</head>
+<body>
+    <h2>Отправить данные (x-www-form-urlencoded)</h2>
+    <form method="POST" action="/submit" enctype="application/x-www-form-urlencoded">
+        <label>Имя:</label>
+        <input type="text" name="name" required><br>
+        
+        <label>Возраст:</label>
+        <input type="number" name="age" required><br>
+        
+        <label>Email:</label>
+        <input type="email" name="email" required><br>
+        
+        <button type="submit">Отправить</button>
+    </form>
+</body>
+</html>

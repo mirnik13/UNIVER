@@ -1,0 +1,5 @@
+curl "http://localhost:5000/calc?op=add&a=10&b=5"
+
+curl "http://localhost:5000/calc?op=div&a=10&b=2"
+
+curl "http://localhost:5000/calc?op=div&a=10&b=0"

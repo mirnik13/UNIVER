@@ -1,0 +1,66 @@
+Задание 47. Node.JS: Express — обработка route (URI)-параметров.
+
+=== ЗАПУСК ===
+npm install
+node index.js
+postman или браузер
+get
+http://localhost:5000/calc/add/10/5
+get
+http://localhost:5000/calc/mul/3/7
+post
+http://localhost:5000/calc/add/10/5
+(ответ 405)
+
+=== ДЕМОНСТРАЦИЯ ===
+
+Postman, браузер или curl. PowerShell: curl.exe --%. CMD и Bash: curl.
+
+http://localhost:5000/calc/add/10/5
+Ответ: Result: 15
+
+http://localhost:5000/calc/mul/3/7
+Ответ: Result: 21
+
+curl (sub/10/5):
+  PowerShell: curl.exe --% http://localhost:5000/calc/sub/10/5
+  CMD:        curl http://localhost:5000/calc/sub/10/5
+  Bash:       curl http://localhost:5000/calc/sub/10/5
+
+400 Bad Request — невалидные URI-параметры:
+
+http://localhost:5000/calc/add/ten/5
+  (a не число)
+
+http://localhost:5000/calc/add/10
+  (не хватает :b — URI не /calc/:op/:a/:b)
+
+curl (400):
+  PowerShell: curl.exe --% http://localhost:5000/calc/add/ten/5
+  PowerShell: curl.exe --% http://localhost:5000/calc/add/10
+
+404 Not Found — неизвестная операция:
+  http://localhost:5000/calc/pow/1/2
+
+405 Method Not Allowed — POST на существующий calc-URI:
+  PowerShell: curl.exe --% -X POST http://localhost:5000/calc/add/10/5
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Route (URI)-параметры — часть пути URL: /calc/:op/:a/:b.
+
+В Express шаблон :op, :a, :b — значения в req.params.
+
+400 — путь начинается с /calc/, но параметры невалидны (не числа или неполный URI).
+404 — неизвестная операция или маршрут не найден.
+405 — URI правильный, HTTP-метод не GET.
+
+Отличие от query (задание 48): параметры внутри пути, не после ?.
+
+Аналог задания 18 (чистый http): там pathname.split('/'), здесь Express парсит сам.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab19_3/routes/routes.js — path: '/api/items/:id', req.params.id
+- exam/18... — калькулятор /calc/op/a/b на чистом http
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md; билет 47.

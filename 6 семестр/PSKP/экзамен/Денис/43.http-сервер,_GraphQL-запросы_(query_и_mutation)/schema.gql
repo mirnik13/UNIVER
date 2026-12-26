@@ -1,0 +1,38 @@
+# GraphQL Schema Definition Language (SDL) для задачи 43
+#
+# schema — корневые типы Query (чтение) и Mutation (изменение)
+# GraphQL — строгая типизация: String!, [Faculty] и т.д.
+#
+# ОСОБЕННОСТЬ ЗАДАНИЯ (папка «GraphQL query и mutation»):
+#   SDL-схема: type Query (чтение) и type Mutation (изменение).
+# Где в схеме:
+#   - Query.getFaculties — query;
+#   - Mutation.setFaculty, deleteFaculty — mutation.
+
+schema {
+    query: Query      # все операции чтения
+    mutation: Mutation # все операции записи
+}
+
+# Тип Faculty — соответствует строке таблицы FACULTY в SQL
+type Faculty {
+    FACULTY: String!       # ! — обязательное поле (non-null)
+    FACULTY_NAME: String    # nullable — может быть null
+}
+
+# [ОСОБЕННОСТЬ: GraphQL query] операции чтения
+type Query {
+    getFaculties: [Faculty]  # массив Faculty (может быть пустым)
+}
+
+# FacultyInput — входной тип для mutation (без ! на FACULTY_NAME — опционально)
+input FacultyInput {
+    FACULTY: String!
+    FACULTY_NAME: String
+}
+
+# [ОСОБЕННОСТЬ: GraphQL mutation] операции записи
+type Mutation {
+    setFaculty(faculty: FacultyInput!): Faculty   # upsert, возвращает Faculty
+    deleteFaculty(faculty: String!): Faculty      # удаление по коду
+}

@@ -1,0 +1,19 @@
+curl http://localhost:5000/api/celebrities/1
+
+curl -X POST http://localhost:5000/api/celebrities -H "Content-Type: application/json" -d "{\"full_name\":\"Leonardo DiCaprio\",\"nationality\":\"USA\",\"req_photo_path\":\"/leo.jpg\"}"
+
+
+curl -X PUT http://localhost:5000/api/celebrities/4 -H "Content-Type: application/json" -d "{\"full_name\":\"Leonardo DiCaprio\",\"nationality\":\"USA\",\"req_photo_path\":\"/new/path.jpg\"}"
+{"id":4,"full_name":"Leonardo DiCaprio","nationality":"USA","req_photo_path":"/new/path.jpg"}
+
+curl -X DELETE http://localhost:5000/api/celebrities/4
+
+
+
+
+http://localhost:5000/api/celebrities
+{
+    "full_name": "Leonardo DiCaprio",
+    "nationality": "USA",
+    "req_photo_path": "/leo.jpg"
+}

@@ -1,0 +1,75 @@
+// Подключаем встроенные модули: http – для сервера, fs – для работы с файловой системой, path – для работы с путями
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+// Определяем путь к файлу, который будем отдавать (sample.txt в той же папке)
+const FILE = path.join(__dirname, 'sample.txt');
+
+// ---------- ОБРАБОТЧИК ЗАПРОСОВ ----------
+const handler = (req, res) => {
+    // Проверяем: запрошен путь /download и файл существует
+    if (req.url === '/download' && fs.existsSync(FILE)) {
+        // Устанавливаем заголовки для принудительного скачивания:
+        // - Content-Type: application/octet-stream – говорит браузеру, что это двоичные данные (не текст/картинка)
+        // - Content-Disposition: attachment – заставляет браузер предложить сохранить файл, а не открывать его
+        res.writeHead(200, {
+            'Content-Type': 'application/octet-stream',
+            'Content-Disposition': 'attachment; filename="sample.txt"'
+        });
+
+        // Создаём поток для чтения файла и направляем его в поток ответа (pipe).
+        // Данные передаются по частям, не загружая весь файл в память (эффективно для больших файлов).
+        fs.createReadStream(FILE).pipe(res);
+    } else {
+        // Если путь не /download или файл отсутствует – возвращаем 404
+        res.writeHead(404);
+        res.end('File not found');
+    }
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+const server = http.createServer();
+server.listen(3022, () => console.log('Server: http://localhost:3022/download'))
+      .on('request', handler); // назначаем обработчик запросов
+
+-----------------------------------------
+
+// Подключаем встроенные модули: http – для отправки запроса, fs – для записи файла, path – для работы с путями
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+// ---------- НАСТРОЙКА ЗАПРОСА ----------
+// Опции подключения: локальный сервер, порт 3022, путь /download, метод GET
+const options = {
+    hostname: 'localhost',
+    port: 3022,
+    path: '/download',
+    method: 'GET'
+};
+
+// Отправляем GET-запрос на сервер
+const req = http.request(options, (res) => {
+    // Проверяем статус ответа – если не 200, выводим ошибку и завершаем
+    if (res.statusCode !== 200) {
+        console.error(`Error: ${res.statusCode}`);
+        return;
+    }
+
+    // Создаём поток для записи в файл downloaded_sample.txt в текущей папке
+    const fileStream = fs.createWriteStream(path.join(__dirname, 'downloaded_sample.txt'));
+
+    // Направляем поток ответа (входящие данные) в файловый поток
+    // Данные записываются по мере поступления, без загрузки всего файла в память
+    res.pipe(fileStream);
+
+    // Когда файл полностью записан, выводим сообщение об успехе
+    fileStream.on('finish', () => console.log('File downloaded successfully'));
+});
+
+// Завершаем запрос (отправляем)
+req.end();
+
+// Обработчик ошибок (например, сервер недоступен)
+req.on('error', (err) => console.error('Request error:', err.message));

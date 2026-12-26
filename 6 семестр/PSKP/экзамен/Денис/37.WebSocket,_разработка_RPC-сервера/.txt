@@ -1,0 +1,30 @@
+Задание 37. Node.JS: WebSocket, разработка RPC-сервера.
+
+=== ЗАПУСК ===
+
+npm install
+1. node index.js
+2. node client.js
+
+=== ДЕМОНСТРАЦИЯ ===
+
+sum(1,2,3) = 6
+mul(2,3,4) = 24
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+RPC (Remote Procedure Call) — вызов процедуры на удалённом сервере как локальной функции.
+
+Пакет rpc-websockets поверх WebSocket:
+- server.register('имя', fn).public() — регистрация метода;
+- client.call('имя', params) — удалённый вызов, Promise с результатом.
+
+JSON-RPC — текстовый протокол RPC с JSON (см. теорию билета, вопрос 62).
+
+Отличие от задания 36: не произвольные сообщения, а именованные методы с параметрами и return.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab11/11-05.js — RPC-сервер, register, public/protected
+- lab11/11-05a.js — RPC-клиент, client.call, login
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 21; билет 37.

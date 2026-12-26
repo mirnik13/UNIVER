@@ -1,0 +1,64 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+
+// ---------- ОБРАБОТЧИК ВХОДЯЩИХ ЗАПРОСОВ ----------
+// Функция, которая будет вызываться при каждом запросе к серверу
+const handler = (req, res) => {
+    // Логируем метод (GET, POST и т.д.) и URL запроса в стандартный вывод (stdout)
+    // process.stdout.write – аналог console.log, но без автоматического перевода строки
+    process.stdout.write(`${req.method} ${req.url}\n`);
+    
+    // Устанавливаем статус 200 (OK) и заголовок Content-Type с кодировкой UTF-8
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    // Отправляем тело ответа – "OK"
+    res.end('OK');
+};
+
+// ---------- СОЗДАНИЕ И ЗАПУСК СЕРВЕРА ----------
+// Создаём экземпляр сервера (без обработчика, чтобы настроить его позже)
+const server = http.createServer();
+
+// Запускаем сервер на порту 5000
+server.listen(5000, () => {
+    // При успешном запуске выводим сообщение в stdout
+    process.stdout.write('Server running at http://localhost:5000\n');
+})
+// Обработчик ошибок при запуске (например, порт уже занят)
+.on('error', (e) => console.error('Server error:', e.code))
+// Назначаем обработчик запросов (можно было передать в createServer, но здесь через событие)
+.on('request', handler);
+
+// ---------- НАСТРОЙКА СТАНДАРТНОГО ВВОДА (stdin) ДЛЯ УПРАВЛЕНИЯ СЕРВЕРОМ ----------
+// Устанавливаем кодировку для ввода, чтобы корректно читать символы
+process.stdin.setEncoding('utf-8');
+// Выводим подсказку для пользователя
+process.stdout.write('Type "stop" to shutdown server\n> ');
+
+// Слушаем событие 'readable' – когда в stdin появляются данные
+process.stdin.on('readable', () => {
+    let chunk;
+    // Читаем все доступные данные из буфера в цикле
+    while ((chunk = process.stdin.read()) !== null) {
+        // Удаляем пробелы и символы перевода строки
+        const input = chunk.trim();
+        
+        // Обработка команды "stop" – остановка сервера
+        if (input === 'stop') {
+            process.stdout.write('Shutting down server...\n');
+            // server.close() – останавливает приём новых соединений и завершает существующие
+            server.close(() => {
+                // После закрытия сервера выводим сообщение и завершаем процесс
+                process.stdout.write('Server closed. Goodbye!\n');
+                process.exit(0); // корректный выход с кодом 0
+            });
+        } 
+        // Команда "help" – выводит список доступных команд
+        else if (input === 'help') {
+            process.stdout.write('Commands: stop - shutdown server\n> ');
+        } 
+        // Неизвестная команда
+        else {
+            process.stdout.write(`Unknown command: ${input}\n> `);
+        }
+    }
+});

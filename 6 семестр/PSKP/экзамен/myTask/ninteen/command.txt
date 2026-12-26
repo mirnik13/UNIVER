@@ -1,0 +1,8 @@
+curl -X PUT http://localhost:5000/api/celebrities/2 -H "Content-Type: application/json" -d "{\"full_name\":\"Donald Knuth\",\"nationality\":\"USA\",\"req_photo_path\":\"/photos/knuth.jpg\"}"
+
+
+{
+    "full_name": "Tom Hanks",
+    "nationality": "USA",
+    "req_photo_path": "/photos/tom_updated.jpg"
+}

@@ -1,0 +1,84 @@
+// Подключаем встроенный модуль http для создания HTTP-сервера
+const http = require('http');
+// Подключаем драйвер oracledb для работы с Oracle БД
+const oracledb = require('oracledb');
+
+// ---------- КОНФИГУРАЦИЯ ПОДКЛЮЧЕНИЯ К ORACLE ----------
+// Объект с параметрами подключения к базе данных
+const dbConfig = {
+    user: 'KPIZZA',               // имя пользователя
+    password: '555555',           // пароль
+    connectString: 'localhost:1521/KIPIZZA_PDB' // адрес, порт и сервис
+};
+
+// Глобальная переменная для пула соединений (будет инициализирована позже)
+// Используется для повторного использования соединений, что повышает производительность
+let pool = null;
+
+// ---------- ОСНОВНОЙ ОБРАБОТЧИК HTTP-ЗАПРОСОВ ----------
+// Функция handler вызывается при каждом входящем запросе
+const handler = async (req, res) => {
+    // Устанавливаем заголовок Content-Type для всех ответов как JSON с кодировкой UTF-8
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+    // Обрабатываем только GET-запросы к пути /api/celebrities
+    if (req.method === 'GET' && req.url === '/api/celebrities') {
+        let connection;
+        try {
+            // Получаем соединение из пула (ожидаем, пока одно освободится)
+            connection = await pool.getConnection();
+
+            // Выполняем SELECT-запрос к таблице Celebrities
+            // Используем outFormat: oracledb.OUT_FORMAT_OBJECT для получения строк как объектов
+            const result = await connection.execute(
+                `SELECT id, full_name, nationality, req_photo_path FROM Celebrities`,
+                [], // массив параметров (в данном случае нет параметров)
+                { outFormat: oracledb.OUT_FORMAT_OBJECT }
+            );
+
+            // Успешный ответ – 200 OK, отправляем массив строк (result.rows) в JSON
+            res.writeHead(200);
+            res.end(JSON.stringify(result.rows));
+        } catch (err) {
+            // При любой ошибке (БД, сетевой) возвращаем 500 и текст ошибки
+            console.error(err);
+            res.writeHead(500);
+            res.end(JSON.stringify({ error: err.message }));
+        } finally {
+            // Гарантированно освобождаем соединение (возвращаем в пул)
+            // Даже если произошла ошибка, соединение должно быть закрыто
+            if (connection) connection.close();
+        }
+    } 
+    // Если запрос к /api/celebrities, но метод не GET – возвращаем 405 Method Not Allowed
+    else if (req.url === '/api/celebrities') {
+        res.writeHead(405);
+        res.end(JSON.stringify({ error: 'Method Not Allowed' }));
+    } 
+    // Все остальные пути – 404 Not Found
+    else {
+        res.writeHead(404);
+        res.end(JSON.stringify({ error: 'Not found' }));
+    }
+};
+
+// ---------- ИНИЦИАЛИЗАЦИЯ ПУЛА СОЕДИНЕНИЙ И ЗАПУСК СЕРВЕРА ----------
+// oracledb.createPool создаёт пул соединений с БД.
+// В колбэке получаем созданный пул или ошибку.
+oracledb.createPool(dbConfig, (err, createdPool) => {
+    if (err) {
+        // Если не удалось создать пул – выводим ошибку и завершаем процесс (сервер не запускается)
+        console.error('Ошибка создания пула соединений:', err.message);
+        return;
+    }
+
+    // Сохраняем пул в глобальной переменной для использования в обработчике
+    pool = createdPool;
+
+    // Создаём HTTP-сервер с нашим обработчиком
+    const server = http.createServer(handler);
+    // Запускаем сервер на порту 5000
+    server.listen(5000, () => {
+        console.log('HTTP сервер запущен на http://localhost:5000/api/celebrities');
+    });
+});

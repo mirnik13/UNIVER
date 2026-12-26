@@ -1,0 +1,1 @@
+curl -X POST http://localhost:3020 -H "Content-Type: application/json" -d "{\"name\":\"Alice\",\"age\":30}"

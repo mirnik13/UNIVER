@@ -1,0 +1,48 @@
+Задание 25. Node.JS: обработка POST-запроса с content-type: multipart/form-data.
+
+=== ЗАПУСК ===
+
+npm install
+node index.js
+
+=== ДЕМОНСТРАЦИЯ (браузер) ===
+
+http://localhost:5000/form
+→ заполнить поля, отправить форму
+
+Ответ — JSON с распарсенными fields и списком имён files.
+
+POST с urlencoded вместо multipart → 415 Unsupported Media Type.
+
+=== ЧТО ГОВОРИТЬ НА ЭКЗАМЕНЕ ===
+
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary...
+boundary генерирует клиент, разделяет части тела (поля и файлы).
+
+Отличие от задания 24 (urlencoded):
+- urlencoded: op=add&a=10, querystring.parse, boundary нет;
+- multipart: части с заголовками, файлы как бинарные данные, boundary в теле.
+
+Отличие от задания 23 (upload):
+- задание 23 — сохранить файл на диск (upload);
+- задание 25 — распарсить multipart по Content-Type (fields + files).
+
+Проверяем req.headers['content-type'].includes('multipart/form-data').
+Node.js multipart сам не парсит — multiparty.Form().parse(req, callback).
+req передаётся в form.parse — библиотека читает поток и находит boundary.
+
+callback: fields — текстовые поля { name: ['test'] }, files — загруженные файлы.
+
+createServer(callback) = подписка на событие request.
+
+Если спросят про Express — multer.
+Если спросят, можно ли вручную — теоретически да, на практике используют библиотеку.
+
+=== ЛАБЫ (на что сослаться) ===
+- lab8/08-00.js — POST /upload, multiparty.Form, boundary
+- lab8/form2.html — enctype="multipart/form-data"
+- задание 23 (.txt) — upload файлов на диск
+- задание 20 (.txt) — сравнение urlencoded vs multipart/boundary
+- exam/pskp.md, вопрос 25 — enctype, boundary
+
+Источник: PSKP_EkzamenatsionnyeVoprosyVesna.md, вопрос 12; билет 25.
