@@ -1,0 +1,24 @@
+cd E:\Универ\5 семестр\SP\labs\lab5\x64\Debug
+regsvr32 /i OS14_HTCOM.dll
+runas /user:HTUser01 cmd
+		  02	
+
+cd /d E:\Универ\5 семестр\SP\labs\lab5\x64\Debug
+1)OS14_CREATE.exe 30 4 4 4 "../HT/test.ht"
+Параметры: емкость 2000, снимок каждые 3 сек, ключ 4б, данные 4б, имя test.ht, группа доступа HT
+2) OS14_START.exe test.ht
+3) OS14_02.exe test.ht
+4) OS14_03.exe test.ht
+5) OS14_04.exe test.ht
+6) OS14_STOP.exe test.ht
+
+OS14_START.exe "../HT/test.ht"
+OS14_START.exe "../HT/test.ht" "HTUser02" "123"
+
+-->regsvr32 /u OS14_HTCOM.dll
+
+lusrmgr.msc
+
+
+runas /user:HTUser01 /savecred "OS13_START.exe test.ht"
+1) OS14_CREATE.exe 30 4 4 4 test.ht HT
