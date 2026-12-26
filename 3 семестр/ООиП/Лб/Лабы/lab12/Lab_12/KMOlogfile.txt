@@ -1,0 +1,82 @@
+11.12.2024 18:11:40
+|-------DiskInfo-------|
+Название: C:\
+Тип: Fixed
+Объем диска: 559814995968
+Свободное пространство: 275385147392
+Метка диска: 
+Файловой системе : NTFS
+Название: D:\
+Тип: Fixed
+Объем диска: 512108785664
+Свободное пространство: 210828943360
+Метка диска: Новый том
+Файловой системе : NTFS
+Название: E:\
+Тип: Fixed
+Объем диска: 439695175680
+Свободное пространство: 128584617984
+Метка диска: Новый том
+Файловой системе : NTFS
+Название: F:\
+Тип: Removable
+|-------FileInfo-------|
+|-------DirInfo-------|
+Подкаталоги:
+C:\Program Files\7-Zip
+C:\Program Files\AMD
+C:\Program Files\Application Verifier
+C:\Program Files\Bonjour
+C:\Program Files\Common Files
+C:\Program Files\dotnet
+C:\Program Files\IIS
+C:\Program Files\Internet Explorer
+C:\Program Files\Microsoft Office
+C:\Program Files\Microsoft Office 15
+C:\Program Files\Microsoft SQL Server
+C:\Program Files\Microsoft Update Health Tools
+C:\Program Files\Microsoft Visual Studio
+C:\Program Files\ModifiableWindowsApps
+C:\Program Files\MSBuild
+C:\Program Files\MsEdgeCrashpad
+C:\Program Files\NVIDIA Corporation
+C:\Program Files\Oracle
+C:\Program Files\PCHealthCheck
+C:\Program Files\Reference Assemblies
+C:\Program Files\RUXIM
+C:\Program Files\Uninstall Information
+C:\Program Files\visualstudio
+C:\Program Files\Windows Defender
+C:\Program Files\Windows Defender Advanced Threat Protection
+C:\Program Files\Windows Mail
+C:\Program Files\Windows Media Player
+C:\Program Files\Windows Multimedia Platform
+C:\Program Files\Windows NT
+C:\Program Files\Windows Photo Viewer
+C:\Program Files\Windows Portable Devices
+C:\Program Files\Windows Security
+C:\Program Files\Windows Sidebar
+C:\Program Files\WindowsApps
+C:\Program Files\WindowsPowerShell
+Количество поддиректориев: 35
+
+
+Файлы:
+C:\Program Files\desktop.ini
+C:\Program Files\msedge_installer.log
+Количество файлов: 2
+Дата создания директория: 07.12.2019 12:14:52
+Родительский каталог: C:\
+|-------DirInfo-------|
+Подкаталоги:
+E:\Универ\3 семестр\ООиП\Лб\Лабы\lab12\Lab_12
+Количество поддиректориев: 1
+
+
+Файлы:
+E:\Универ\3 семестр\ООиП\Лб\Лабы\lab12\12_Потоки_файловая система.pdf
+E:\Универ\3 семестр\ООиП\Лб\Лабы\lab12\~$веты на вопросы.docx
+E:\Универ\3 семестр\ООиП\Лб\Лабы\lab12\Ответы на вопросы.docx
+Количество файлов: 3
+Дата создания директория: 03.09.2024 17:36:29
+Родительский каталог: E:\Универ\3 семестр\ООиП\Лб\Лабы
