@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<people>
+    <person>
+        <name>Nikita Secxndary</name>
+        <group>6</group>
+        <status>student</status>
+    </person>
+    <person>
+        <name>Miron</name>
+        <group>6</group>
+        <status>student</status>
+    </person>
+    <person>
+        <name>Miron Nikita</name>
+        <group>6</group>
+        <status>student</status>
+    </person>
+</people>

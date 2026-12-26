@@ -1,0 +1,22 @@
+{
+  "name": "secxmail",
+  "version": "1.0.3",
+  "description": "This package simply steals the nodemail package and allows you to only send a message to my e-mail.",
+  "main": "m0603.js",
+  "scripts": {
+    "test": "send('hello world!')"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+secxndary.git"
+  },
+  "author": "secxndary",
+  "license": "GuDev Tech Inc.",
+  "bugs": {
+    "url": "https://github.com/secxndary/PSKP_Labs_5sem/issues"
+  },
+  "homepage": "https://github.com/secxndary/PSKP_Labs_5sem",
+  "dependencies": {
+    "nodemailer": "^7.0.11"
+  }
+}

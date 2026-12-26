@@ -1,0 +1,2 @@
+zgm50hRFG3OmVi0f
+mongodb+srv://nikmiron75_db_user:zgm50hRFG3OmVi0f@cluster0.mb3bpmw.mongodb.net/?appName=Cluster0
