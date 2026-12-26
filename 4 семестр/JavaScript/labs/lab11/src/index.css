@@ -1,0 +1,70 @@
+body {
+  font-family: 'Courier New', monospace;
+  background: #000;
+  color: #f00;
+  margin: 0;
+  padding: 0;
+}
+
+.posts-container {
+  max-width: 700px;
+  margin: 3rem auto;
+  background: #111;
+  padding: 2rem;
+  border: 2px solid #f00;
+  border-radius: 12px;
+}
+
+.post-form input,
+.post-form textarea,
+.post-item input,
+.post-item textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background: #222;
+  color: #f00;
+  border: 1px solid #f00;
+  border-radius: 4px;
+}
+
+
+
+.post-form button {
+  background: #f00;
+  color: #000;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.post-item {
+  border-bottom: 1px solid #333;
+  padding: 1rem 0;
+}
+
+.post-item h2 {
+  margin: 0 0 0.75rem;
+  color: #f00;
+}
+
+.post-item p {
+  color: #ccc;
+}
+
+.post-item button {
+  background: transparent;
+  color: #f00;
+  border: 1px solid #f00;
+  padding: 0.5rem;
+  margin-right: 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.post-item button:hover {
+  background: #f00;
+  color: #000;
+}
