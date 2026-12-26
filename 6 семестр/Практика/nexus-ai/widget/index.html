@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI Widget Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="demo-page">
+    <h1>Nexus AI</h1>
+    <p>Демо-страница. Откройте чат кнопкой в правом нижнем углу.</p>
+    <p class="hint">Укажите свой <code>PROJECT_ID</code> в начале <code>script.js</code>.</p>
+  </main>
+
+  <!-- Чат-виджет -->
+  <div id="nexus-widget" class="nexus-widget">
+    <button id="nexus-toggle" class="nexus-toggle" aria-label="Открыть чат" type="button">
+      <svg class="icon-chat" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H9l-4 4v-4.5A2.5 2.5 0 0 1 4 13.5v-8Z" />
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+      </svg>
+    </button>
+
+    <div id="nexus-panel" class="nexus-panel" hidden>
+      <header class="nexus-header">
+        <div>
+          <strong>Nexus AI</strong>
+          <span>Онлайн</span>
+        </div>
+      </header>
+
+      <div id="nexus-messages" class="nexus-messages">
+        <div class="msg bot">Привет! Задайте любой вопрос.</div>
+      </div>
+
+      <form id="nexus-form" class="nexus-form">
+        <input
+          id="nexus-input"
+          type="text"
+          placeholder="Ваше сообщение..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="nexus-send" aria-label="Отправить">➤</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

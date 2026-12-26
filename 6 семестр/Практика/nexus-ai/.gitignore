@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+*.pyc
+*.db
+.env
+.venv/
+venv/
+backend/storage/*
+!backend/storage/.gitkeep
+backend/temp_uploads/
+backend/uploads/
+*.sqlite3
+
+# Локальные секреты / ключи
+ключ.txt
+*ключ*.txt
+secrets.txt
+api_keys.txt
