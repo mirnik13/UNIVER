@@ -1,0 +1,49 @@
+<mxfile host="Electron">
+  <diagram name="Страница-1" id="7p8tbEFmZM32Hje4RDis">
+    <mxGraphModel dx="732" dy="618" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1" value="Начало" vertex="1">
+          <mxGeometry height="40" width="120" x="354" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;" value="Ввод: ДатаНачала, ДатаОкончания,&lt;br&gt;ПослРабДень" vertex="1">
+          <mxGeometry height="50" width="280" x="274" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="calc1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="D_Конец = ДатаОкончания - ПослРабДень&lt;br&gt;РабДоОкончания = ЦелаяЧасть(D_Конец / 4) * 2 + Макс(0, (D_Конец MOD 4) - 2)" vertex="1">
+          <mxGeometry height="60" width="480" x="174" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;" target="calc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="calc2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="D_Начало = ДатаНачала - ПослРабДень - 1&lt;br&gt;РабДоНачала = ЦелаяЧасть(D_Начало / 4) * 2 + Макс(0, (D_Начало MOD 4) - 2)" vertex="1">
+          <mxGeometry height="60" width="480" x="174" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="calc1" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;" target="calc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="calcTotal" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="СуммаДней = РабДоОкончания - РабДоНачала" vertex="1">
+          <mxGeometry height="50" width="300" x="264" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="calc2" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;" target="calcTotal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="output" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;" value="Вывод: СуммаДней" vertex="1">
+          <mxGeometry height="50" width="170" x="329" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="calcTotal" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;" target="output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fontStyle=1" value="Конец" vertex="1">
+          <mxGeometry height="40" width="120" x="354" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="output" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

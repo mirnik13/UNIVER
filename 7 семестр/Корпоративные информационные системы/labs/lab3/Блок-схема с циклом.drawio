@@ -1,0 +1,101 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="7p8tbEFmZM32Hje4RDis">
+    <mxGraphModel dx="1042" dy="634" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;fontStyle=1" value="Начало" vertex="1">
+          <mxGeometry height="40" width="120" x="360" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="input" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=none;" value="Ввод: ДатаНачала, ДатаОкончания,&lt;br&gt;ПослРабДень" vertex="1">
+          <mxGeometry height="50" width="260" x="290" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;" target="input">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="init" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;" value="СуммаДней = 0&lt;br&gt;ТекДата = ДатаНачала&lt;br&gt;Остаток = (ТекДата - ПослРабДень) MOD 4" vertex="1">
+          <mxGeometry height="60" width="300" x="270" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="input" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;" target="init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="loopCond" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=none;" value="ТекДата &amp;lt;= ДатаОкончания?" vertex="1">
+          <mxGeometry height="80" width="220" x="310" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;" target="loopCond">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mathCond" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=none;" value="Остаток == 0&lt;br&gt;ИЛИ&lt;br&gt;Остаток == 3 ?" vertex="1">
+          <mxGeometry height="80" width="220" x="310" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="e_loop_yes" edge="1" parent="1" source="loopCond" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;" target="mathCond">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_loop_yes" connectable="0" parent="e_loop_yes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;labelBackgroundColor=none;" value="Да" vertex="1">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actionYes" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;" value="СуммаДней = СуммаДней + 1" vertex="1">
+          <mxGeometry height="50" width="200" x="110" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="e_math_yes" edge="1" parent="1" source="mathCond" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;rounded=0;curved=0;" target="actionYes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_math_yes" connectable="0" parent="e_math_yes" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;labelBackgroundColor=none;" value="Да" vertex="1">
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actionNext" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;" value="ТекДата = ТекДата + 1 день&lt;br&gt;Остаток = (Остаток + 1) MOD 4" vertex="1">
+          <mxGeometry height="50" width="220" x="530" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="e_math_no" edge="1" parent="1" source="mathCond" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;rounded=0;curved=0;" target="actionNext">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lbl_math_no" connectable="0" parent="e_math_no" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=default;labelBackgroundColor=none;" value="Нет" vertex="1">
+          <mxGeometry relative="1" x="-0.5" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_merge" edge="1" parent="1" source="actionYes" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;fillColor=none;" target="actionNext">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_loopback" edge="1" parent="1" source="actionNext" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;fillColor=none;rounded=0;curved=0;" target="loopCond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="640" y="640" />
+              <mxPoint x="60" y="640" />
+              <mxPoint x="60" y="320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="output" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=none;" value="Вывод: СуммаДней" vertex="1">
+          <mxGeometry height="50" width="160" x="630" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="e_loop_no" edge="1" parent="1" source="loopCond" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;fillColor=none;" target="output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl_loop_no" connectable="0" parent="e_loop_no" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;labelBackgroundColor=none;" value="Нет" vertex="1">
+          <mxGeometry relative="1" x="-0.3" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=none;fontStyle=1" value="Конец" vertex="1">
+          <mxGeometry height="40" width="120" x="650" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="e_end" edge="1" parent="1" source="output" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0.5;entryY=0;fillColor=none;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
