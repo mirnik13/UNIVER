@@ -1,0 +1,3032 @@
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16du="http://schemas.microsoft.com/office/word/2023/wordml/word16du" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16sdtfl="http://schemas.microsoft.com/office/word/2024/wordml/sdtformatlock" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh w16sdtfl w16du wp14">
+  <w:body>
+    <w:p w14:paraId="71B42C5A" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:left="71" w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:bookmarkStart w:id="0" w:name="_Hlk221825051"/>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Учреждение образования</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="281666B1" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>«Белорусский государственный технологический университет»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7E6E60A6" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="6B7EC407" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="793326F7" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="3A6ADD9F" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="30C4FB66" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="0FED3B58" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="1B0A56CB" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:color w:val="FFFFFF" w:themeColor="background1"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="76B06995" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="68CF700A" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="790A13A9" w14:textId="4A33C0DF" w:rsidR="00FB5CC0" w:rsidRPr="002F6F00" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Лабораторная работа №</w:t>
+      </w:r>
+      <w:r w:rsidR="00643E58">
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>9</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="12A1270B" w14:textId="0FAD4F5D" w:rsidR="00FB5CC0" w:rsidRPr="002F6F00" w:rsidRDefault="00643E58">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rStyle w:val="a3"/>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="SimSun" w:cs="Times New Roman"/>
+          <w:bCs/>
+          <w:iCs/>
+          <w:color w:val="0D0D0D"/>
+          <w:szCs w:val="28"/>
+          <w:lang w:eastAsia="zh-CN"/>
+        </w:rPr>
+        <w:t>Специальный язык запросов</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4B639328" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="46114E48" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="20F4F773" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="70C5C1B4" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="2237" w:firstLine="6264"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Выполнил: </w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6DA508CE" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:jc w:val="right"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">   Студент 4 курса 6 группы ФИТ</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6F4FAEC2" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLineChars="2240" w:firstLine="6272"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Мирон Никита Витальевич</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="5EF04648" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="42C51119" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="1D2DB6DD" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="7DCCFA66" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="3BAF0B26" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="454B8074" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="7C8BBF33" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="1832F84C" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:after="200" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Calibri" w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>2026 г.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="766C3D52" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00FB5CC0">
+      <w:pPr>
+        <w:keepNext/>
+        <w:keepLines/>
+        <w:spacing w:before="360" w:after="360" w:line="240" w:lineRule="auto"/>
+        <w:outlineLvl w:val="0"/>
+        <w:rPr>
+          <w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+          <w:b/>
+          <w:bCs/>
+          <w:snapToGrid w:val="0"/>
+          <w:color w:val="000000" w:themeColor="text1"/>
+          <w:szCs w:val="32"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="31795818" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:keepNext/>
+        <w:keepLines/>
+        <w:spacing w:before="360" w:after="360" w:line="240" w:lineRule="auto"/>
+        <w:outlineLvl w:val="0"/>
+        <w:rPr>
+          <w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+          <w:snapToGrid w:val="0"/>
+          <w:color w:val="000000" w:themeColor="text1"/>
+          <w:szCs w:val="32"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+          <w:b/>
+          <w:bCs/>
+          <w:snapToGrid w:val="0"/>
+          <w:color w:val="000000" w:themeColor="text1"/>
+          <w:szCs w:val="32"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Введение</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1708E01C" w14:textId="5C4BB720" w:rsidR="00203564" w:rsidRPr="00E51BB0" w:rsidRDefault="00000000" w:rsidP="00203564">
+      <w:pPr>
+        <w:pBdr>
+          <w:top w:val="nil"/>
+          <w:left w:val="nil"/>
+          <w:bottom w:val="nil"/>
+          <w:right w:val="nil"/>
+          <w:between w:val="nil"/>
+        </w:pBdr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="1134"/>
+        </w:tabs>
+        <w:ind w:firstLine="510"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:szCs w:val="28"/>
+          <w:highlight w:val="yellow"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:b/>
+          <w:bCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Цель работы</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">: </w:t>
+      </w:r>
+      <w:r w:rsidR="00F40D21" w:rsidRPr="00F40D21">
+        <w:rPr>
+          <w:rFonts w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t> получить навык создания отчётов с написанием запросов на специальном языке запросов в среде «1С:Предприятие 8».</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3AD7B9B1" w14:textId="4A8A40ED" w:rsidR="002508ED" w:rsidRDefault="002508ED" w:rsidP="002508ED">
+      <w:pPr>
+        <w:pBdr>
+          <w:top w:val="nil"/>
+          <w:left w:val="nil"/>
+          <w:bottom w:val="nil"/>
+          <w:right w:val="nil"/>
+          <w:between w:val="nil"/>
+        </w:pBdr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="1134"/>
+        </w:tabs>
+        <w:ind w:firstLine="510"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:eastAsia="Times New Roman" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="74D8DD8D" w14:textId="00FB8389" w:rsidR="00FB5CC0" w:rsidRDefault="00000000" w:rsidP="002508ED">
+      <w:pPr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="1134"/>
+        </w:tabs>
+        <w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Задачи</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>:</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="248DAFEB" w14:textId="77777777" w:rsidR="00F82842" w:rsidRDefault="00F82842" w:rsidP="002508ED">
+      <w:pPr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="1134"/>
+        </w:tabs>
+        <w:spacing w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="510"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="53D8AEFF" w14:textId="77777777" w:rsidR="009F20F2" w:rsidRPr="00A14664" w:rsidRDefault="009F20F2" w:rsidP="00A14664">
+      <w:pPr>
+        <w:pStyle w:val="ng-star-inserted"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="6"/>
+        </w:numPr>
+        <w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>
+        <w:spacing w:before="0" w:beforeAutospacing="0" w:after="105" w:afterAutospacing="0" w:line="315" w:lineRule="atLeast"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:color w:val="1B1B1E"/>
+          <w:sz w:val="28"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00A14664">
+        <w:rPr>
+          <w:rStyle w:val="ng-star-inserted1"/>
+          <w:color w:val="1B1B1E"/>
+          <w:sz w:val="28"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Настройка регистра сведений «ИсторияЦен» и документа «УстановкаЦен» для регистрации цен номенклатуры.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="31C25291" w14:textId="6C0F0D8A" w:rsidR="007F1B66" w:rsidRPr="00A14664" w:rsidRDefault="007F1B66" w:rsidP="00A14664">
+      <w:pPr>
+        <w:pStyle w:val="ng-star-inserted"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="6"/>
+        </w:numPr>
+        <w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>
+        <w:spacing w:before="0" w:beforeAutospacing="0" w:after="105" w:afterAutospacing="0" w:line="315" w:lineRule="atLeast"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:color w:val="1B1B1E"/>
+          <w:sz w:val="28"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00A14664">
+        <w:rPr>
+          <w:rStyle w:val="ng-star-inserted1"/>
+          <w:color w:val="1B1B1E"/>
+          <w:sz w:val="28"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Разработка отчёта «ПрайсЛист» с использованием внутреннего соединения виртуальных таблиц регистра сведений и регистра накопления.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7600E5C1" w14:textId="52A0CE5D" w:rsidR="001818F7" w:rsidRPr="00A14664" w:rsidRDefault="001818F7" w:rsidP="001818F7">
+      <w:pPr>
+        <w:pStyle w:val="ng-star-inserted"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="6"/>
+        </w:numPr>
+        <w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>
+        <w:spacing w:before="0" w:beforeAutospacing="0" w:after="105" w:afterAutospacing="0" w:line="315" w:lineRule="atLeast"/>
+        <w:rPr>
+          <w:color w:val="1B1B1E"/>
+          <w:sz w:val="28"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00A14664">
+        <w:rPr>
+          <w:rStyle w:val="ng-star-inserted1"/>
+          <w:color w:val="1B1B1E"/>
+          <w:sz w:val="28"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Создание комплекса аналитических отчётов для промышленного предприятия: общего прайс-листа, отчёта по дефицитным товарам и отчёта по товарам без цены или вне учёта.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7A7CFE9C" w14:textId="77777777" w:rsidR="00FB5CC0" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:spacing w:line="278" w:lineRule="auto"/>
+        <w:jc w:val="left"/>
+        <w:rPr>
+          <w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+          <w:snapToGrid w:val="0"/>
+          <w:color w:val="000000" w:themeColor="text1"/>
+          <w:szCs w:val="32"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:eastAsiaTheme="majorEastAsia" w:cstheme="majorBidi"/>
+          <w:snapToGrid w:val="0"/>
+          <w:color w:val="000000" w:themeColor="text1"/>
+          <w:szCs w:val="32"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:br w:type="page"/>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2840957E" w14:textId="2B729B4A" w:rsidR="00FB5CC0" w:rsidRDefault="00000000" w:rsidP="005D1E2A">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:numPr>
+          <w:ilvl w:val="0"/>
+          <w:numId w:val="5"/>
+        </w:numPr>
+        <w:rPr>
+          <w:lang w:val="en-US"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:lastRenderedPageBreak/>
+        <w:t>Ход работы</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="243DF257" w14:textId="75EFDFF5" w:rsidR="005D1E2A" w:rsidRPr="008461E6" w:rsidRDefault="005D1E2A" w:rsidP="005D1E2A">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:ind w:left="709"/>
+        <w:rPr>
+          <w:bCs/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="005D1E2A">
+        <w:t xml:space="preserve">1.1 </w:t>
+      </w:r>
+      <w:r w:rsidR="00A45C7B" w:rsidRPr="00A45C7B">
+        <w:rPr>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Настройка регистров и разработка отчёта «ПрайсЛист»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4F1B96E9" w14:textId="0B301521" w:rsidR="00A574FB" w:rsidRPr="001D315B" w:rsidRDefault="007C23A2" w:rsidP="00A574FB">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="0" w:line="240" w:lineRule="auto"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="007C23A2">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve">На первом этапе в информационной базе ООО «КнигиТорг» был создан периодический регистр сведений «ИсторияЦен» с периодичностью «В пределах дня» и режимом записи «Подчинение регистратору». </w:t>
+      </w:r>
+      <w:r w:rsidR="001D315B" w:rsidRPr="001D315B">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Свойства регистра сведений «История цен»</w:t>
+      </w:r>
+      <w:r w:rsidR="001D315B">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> представлены на рисунке 1.1.</w:t>
+      </w:r>
+      <w:r w:rsidRPr="007C23A2">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Измерением регистра является Номенклатура, ресурсом — неотрицательное числовое поле Цена. Для регистрации изменения цен создан документ «УстановкаЦен» с табличной частью «Перечень», содержащей реквизиты Номенклатура и `Цена».</w:t>
+      </w:r>
+      <w:r w:rsidR="00A574FB" w:rsidRPr="00A574FB">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="00A574FB" w:rsidRPr="001D315B">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Структура данных документа «Установка цен»</w:t>
+      </w:r>
+      <w:r w:rsidR="00A574FB">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> представлена на рисунке 1.2</w:t>
+      </w:r>
+      <w:r w:rsidR="004F4422">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4313B33A" w14:textId="70795A29" w:rsidR="007C23A2" w:rsidRDefault="007C23A2" w:rsidP="00A574FB">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="709"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="007C23A2">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> С помощью Конструктора движений настроено формирование записей регистра «ИсторияЦен» при проведении документа. Документы поступления и реализации уже настроены на формирование движений «Приход» и «Расход» по регистру «ОстаткиНаСкладах». Все объекты и отчёты выведены в командный интерфейс подсистемы «Заказы».</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="07A52956" w14:textId="77777777" w:rsidR="008932E7" w:rsidRDefault="008932E7" w:rsidP="00A574FB">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="709"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="2C748C65" w14:textId="7C1B0206" w:rsidR="00C25614" w:rsidRDefault="008932E7" w:rsidP="008932E7">
+      <w:pPr>
+        <w:ind w:firstLine="709"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="001576FB">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="33299EA9" wp14:editId="4EACA1FE">
+            <wp:extent cx="4373715" cy="4613564"/>
+            <wp:effectExtent l="0" t="0" r="8255" b="0"/>
+            <wp:docPr id="205749447" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="205749447" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId9"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="4376000" cy="4615975"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="406799EA" w14:textId="217DA025" w:rsidR="00C62F86" w:rsidRDefault="005C0466" w:rsidP="00C62F86">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Рисунок </w:t>
+      </w:r>
+      <w:r w:rsidR="00C62F86">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">1.1 – </w:t>
+      </w:r>
+      <w:r w:rsidR="007C23A2" w:rsidRPr="001D315B">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Свойства регистра сведений «История цен»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3CA89C8F" w14:textId="49BB8C24" w:rsidR="0053269C" w:rsidRPr="008932E7" w:rsidRDefault="008932E7" w:rsidP="008932E7">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="006536FF">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="02EDF1A7" wp14:editId="6614DEFD">
+            <wp:extent cx="4259552" cy="4412673"/>
+            <wp:effectExtent l="0" t="0" r="8255" b="6985"/>
+            <wp:docPr id="213118281" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="213118281" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId10"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="4264630" cy="4417933"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="2238BC91" w14:textId="2B926E3B" w:rsidR="0053269C" w:rsidRPr="001D315B" w:rsidRDefault="0053269C" w:rsidP="0053269C">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Рисунок 1.2 – </w:t>
+      </w:r>
+      <w:r w:rsidRPr="001D315B">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Структура данных документа «Установка цен»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6E47E5F0" w14:textId="1487A85E" w:rsidR="00BD08BE" w:rsidRDefault="00BD08BE" w:rsidP="00BD08BE">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:tab/>
+      </w:r>
+      <w:r w:rsidRPr="00BD08BE">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Для построения прайс-листа был создан отчёт «ПрайсЛист» на основе Системы Компоновки Данных (СКД). В Конструкторе запросов были выбраны две виртуальные таблицы: ИсторияЦен.СрезПоследних и ОстаткиНаСкладах.Остатки. На вкладке «Объединения/Псевдонимы» поля были переименованы в ПрайсНоменклатура, ПрайсЦена и ПрайсКоличествоОстаток.</w:t>
+      </w:r>
+      <w:r w:rsidR="004F4422">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> Это представлено на рисунке 1.3.</w:t>
+      </w:r>
+      <w:r w:rsidRPr="00BD08BE">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> На вкладке «Связи» настроено внутреннее соединение таблиц по полю Номенклатура (рисунок 1.4). Итоговый текст запроса приведён в листинге 1.1.</w:t>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="ae"/>
+        <w:tblW w:w="0" w:type="auto"/>
+        <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="9345"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00BD08BE" w14:paraId="2BF0CEF9" w14:textId="77777777" w:rsidTr="00EE0267">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="9345" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="63233BF6" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ВЫБРАТЬ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="59C03291" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИсторияЦенСрезПоследних.Номенклатура КАК ПрайсНоменклатура,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="3D60DB96" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИсторияЦенСрезПоследних.Цена КАК ПрайсЦена,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="47D4ED72" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ОстаткиНаСкладахОстатки.КоличествоОстаток КАК ПрайсКоличествоОстаток</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4EA61417" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ИЗ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="545DA2DA" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>РегистрСведений.ИсторияЦен.СрезПоследних КАК ИсторияЦенСрезПоследних</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="273D5FA3" w14:textId="77777777" w:rsidR="00E1749D" w:rsidRPr="00E1749D" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ВНУТРЕННЕЕ СОЕДИНЕНИЕ РегистрНакопления.ОстаткиНаСкладах.Остатки КАК ОстаткиНаСкладахОстатки</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="50782358" w14:textId="788AACE7" w:rsidR="00BD08BE" w:rsidRPr="00B527EB" w:rsidRDefault="00E1749D" w:rsidP="00E1749D">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:szCs w:val="28"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00E1749D">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ПО ИсторияЦенСрезПоследних.Номенклатура = ОстаткиНаСкладахОстатки.Номенклатура</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="5040DE6E" w14:textId="7BA8AFD8" w:rsidR="00BD08BE" w:rsidRDefault="00BD08BE" w:rsidP="00BD08BE">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:t xml:space="preserve">Листинг 1.1 – </w:t>
+      </w:r>
+      <w:r w:rsidR="00E1749D" w:rsidRPr="00B54AA9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Запрос для отчёта «ПрайсЛист» с внутренним соединением</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1855A4AA" w14:textId="734B0633" w:rsidR="00BD08BE" w:rsidRDefault="008B4D08" w:rsidP="008B4D08">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00444DAC">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="2039C638" wp14:editId="63761733">
+            <wp:extent cx="5940425" cy="3126105"/>
+            <wp:effectExtent l="0" t="0" r="3175" b="0"/>
+            <wp:docPr id="1135615269" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1135615269" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId11"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5940425" cy="3126105"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3FEE0CA9" w14:textId="68CAA28C" w:rsidR="005F749D" w:rsidRDefault="005F749D" w:rsidP="005F749D">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Рисунок 1.3 – </w:t>
+      </w:r>
+      <w:r w:rsidRPr="00B54AA9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Настройка псевдонимов полей в конструкторе запроса</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="10B6174C" w14:textId="1E5DDEC8" w:rsidR="005F749D" w:rsidRDefault="008B4D08" w:rsidP="005F749D">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="002749E7">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="12385F8C" wp14:editId="17B63CE0">
+            <wp:extent cx="5940425" cy="2996565"/>
+            <wp:effectExtent l="0" t="0" r="3175" b="0"/>
+            <wp:docPr id="1991125476" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1991125476" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId12"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5940425" cy="2996565"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="612D1714" w14:textId="2698B417" w:rsidR="005F749D" w:rsidRPr="005F749D" w:rsidRDefault="005F749D" w:rsidP="008B4D08">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="005F749D">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Рисунок 1.4 — Настройка внутреннего соединения таблиц на вкладке «Связи»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1CB6CB91" w14:textId="3A918ADA" w:rsidR="00FF7B7E" w:rsidRPr="005F749D" w:rsidRDefault="005F749D" w:rsidP="00FF7B7E">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="005F749D">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>В настройках СКД задан тип отчёта «Список» с выводом всех трёх полей. При проверке в пользовательском режиме отчёт вывел исключительно товар «Книга», для которого одновременно установлена цена и зафиксированы поступления.</w:t>
+      </w:r>
+      <w:r w:rsidR="00FF7B7E" w:rsidRPr="00FF7B7E">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="00FF7B7E" w:rsidRPr="00B54AA9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Результат формирования отчёта «Прайс лист»</w:t>
+      </w:r>
+      <w:r w:rsidR="00FF7B7E">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> представлен на рисунке 1.5.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7BD54612" w14:textId="2BAC426F" w:rsidR="005F749D" w:rsidRDefault="005F749D" w:rsidP="005F749D">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="4763607D" w14:textId="3E8308A9" w:rsidR="005F749D" w:rsidRDefault="008B4D08" w:rsidP="008B4D08">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="708"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00690C6F">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="43EFFFCE" wp14:editId="69355574">
+            <wp:extent cx="5553850" cy="2495898"/>
+            <wp:effectExtent l="0" t="0" r="8890" b="0"/>
+            <wp:docPr id="1709372356" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1709372356" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId13"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5553850" cy="2495898"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="317B3DC7" w14:textId="07E17898" w:rsidR="00E90B31" w:rsidRPr="008B4D08" w:rsidRDefault="005F749D" w:rsidP="008B4D08">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="005F749D">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Рисунок 1.</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>5</w:t>
+      </w:r>
+      <w:r w:rsidRPr="005F749D">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> — </w:t>
+      </w:r>
+      <w:r w:rsidRPr="00B54AA9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Результат формирования отчёта «Прайс лист»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0A4C1F80" w14:textId="1C638893" w:rsidR="00056798" w:rsidRPr="0030368F" w:rsidRDefault="00056798" w:rsidP="00E90B31">
+      <w:pPr>
+        <w:pStyle w:val="af4"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="0030368F">
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve">1.2 </w:t>
+      </w:r>
+      <w:r w:rsidR="0039723E" w:rsidRPr="0039723E">
+        <w:rPr>
+          <w:b/>
+          <w:bCs/>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Разработка комплекса отчётов для анализа товаров</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3E2E6155" w14:textId="125FFA96" w:rsidR="00880159" w:rsidRDefault="00880159" w:rsidP="006813A6">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00880159">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Для выполнения второго задания были разработаны три специализированных отчёта с использованием различных типов соединений и условий отбора.</w:t>
+      </w:r>
+      <w:r w:rsidR="00107BE0" w:rsidRPr="00107BE0">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="00107BE0" w:rsidRPr="00363CB4">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Запрос для общего прайс-листа </w:t>
+      </w:r>
+      <w:r w:rsidR="00107BE0">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>представлен в листинге 1.2</w:t>
+      </w:r>
+      <w:r w:rsidR="008C58C1">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve">, а </w:t>
+      </w:r>
+      <w:r w:rsidR="008C58C1">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>н</w:t>
+      </w:r>
+      <w:r w:rsidR="008C58C1" w:rsidRPr="00160C0B">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>астройка набора данных отчёта «ПрайсЛистОбщий»</w:t>
+      </w:r>
+      <w:r w:rsidR="008C58C1">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> на рисунке 1.6.</w:t>
+      </w:r>
+      <w:r w:rsidR="00107BE0">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0380497B" w14:textId="77777777" w:rsidR="00153D03" w:rsidRDefault="00153D03" w:rsidP="00875263">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="ae"/>
+        <w:tblW w:w="0" w:type="auto"/>
+        <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="9345"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00153D03" w14:paraId="37277B29" w14:textId="77777777" w:rsidTr="00EE0267">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="9345" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="0A12B0B8" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ВЫБРАТЬ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="0A123307" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИсторияЦенСрезПоследних.Номенклатура КАК Номенклатура,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="773C3F26" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИсторияЦенСрезПоследних.Цена КАК Цена,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="5D4F8A11" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ЕСТЬNULL(ОстаткиНаСкладахОстатки.КоличествоОстаток, 0) КАК Количество</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4F70925B" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ИЗ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="2CAB8148" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>РегистрСведений.ИсторияЦен.СрезПоследних КАК ИсторияЦенСрезПоследних</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4A8B60ED" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ЛЕВОЕ СОЕДИНЕНИЕ РегистрНакопления.ОстаткиНаСкладах.Остатки КАК ОстаткиНаСкладахОстатки</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="369CC467" w14:textId="60123FA9" w:rsidR="00153D03" w:rsidRPr="00B527EB" w:rsidRDefault="00153D03" w:rsidP="00153D03">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:szCs w:val="28"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00153D03">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ПО ИсторияЦенСрезПоследних.Номенклатура = ОстаткиНаСкладахОстатки.Номенклатура</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="74C15F8D" w14:textId="77777777" w:rsidR="00153D03" w:rsidRDefault="00153D03" w:rsidP="00875263">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="77A2F0EB" w14:textId="3463B942" w:rsidR="001D3008" w:rsidRPr="001741A9" w:rsidRDefault="001D3008" w:rsidP="001741A9">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00160C0B">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Рисунок 1.6 — Настройка набора данных отчёта «ПрайсЛистОбщий»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="70127B2A" w14:textId="3028582E" w:rsidR="00265AB9" w:rsidRPr="006813A6" w:rsidRDefault="001D3008" w:rsidP="00265AB9">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="001D3008">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve">Для выявления дефицита использовано </w:t>
+      </w:r>
+      <w:r w:rsidR="006813A6">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>левое соединение</w:t>
+      </w:r>
+      <w:r w:rsidRPr="001D3008">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> справочника Номенклатура с виртуальной таблицей ОстаткиНаСкладах.Остатки в разрезе складов</w:t>
+      </w:r>
+      <w:r w:rsidR="006813A6">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>.</w:t>
+      </w:r>
+      <w:r w:rsidR="00265AB9" w:rsidRPr="00265AB9">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="00265AB9" w:rsidRPr="006813A6">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Настройка набора данных отчёта «ДефицитныеТовары»</w:t>
+      </w:r>
+      <w:r w:rsidR="004824FB">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> представлена на рисунке 1.7.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="53F3CE58" w14:textId="761F2569" w:rsidR="00DA0257" w:rsidRPr="006813A6" w:rsidRDefault="00666BC0" w:rsidP="006813A6">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00C7518E">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="23EB19DE" wp14:editId="0D4C22B5">
+            <wp:extent cx="5940425" cy="2881630"/>
+            <wp:effectExtent l="0" t="0" r="3175" b="0"/>
+            <wp:docPr id="1126205341" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1126205341" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId14"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5940425" cy="2881630"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="1BB169DA" w14:textId="04470A9A" w:rsidR="001741A9" w:rsidRPr="006813A6" w:rsidRDefault="00E75F11" w:rsidP="001741A9">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="006813A6">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:t>Рисунок 1.7 — Настройка набора данных отчёта «ДефицитныеТовары»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6D586657" w14:textId="3BA0A1B1" w:rsidR="00DA0257" w:rsidRPr="001741A9" w:rsidRDefault="00DA0257" w:rsidP="00DA0257">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00DA0257">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Для поиска товаров с неустановленной ценой или отсутствующими движениями прихода и расхода использовано ПОЛНОЕ СОЕДИНЕНИЕ справочника Номенклатура с таблицами ИсторияЦен.СрезПоследних и ОстаткиНаСкладах.Обороты.</w:t>
+      </w:r>
+      <w:r w:rsidR="001741A9" w:rsidRPr="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="001741A9" w:rsidRPr="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Запрос с полным соединением и оператором выбора</w:t>
+      </w:r>
+      <w:r w:rsidR="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> представлен в листинге 1.4, а</w:t>
+      </w:r>
+      <w:r w:rsidRPr="00DA0257">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>н</w:t>
+      </w:r>
+      <w:r w:rsidR="001741A9" w:rsidRPr="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>астройка запроса отчёта «Товары без цены и вне учёта»</w:t>
+      </w:r>
+      <w:r w:rsidR="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> — на рисунке 1.8.</w:t>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="ae"/>
+        <w:tblW w:w="0" w:type="auto"/>
+        <w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="9345"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00D144DD" w14:paraId="36E8FB37" w14:textId="77777777" w:rsidTr="00EE0267">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="9345" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="14AC77AD" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ВЫБРАТЬ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="3777DC39" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>СпрНоменклатура.Ссылка КАК Номенклатура,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="0C484F47" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИсторияЦенСрезПоследних.Цена КАК Цена,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4D15FEBB" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ЕСТЬNULL(ОстаткиНаСкладахОбороты.КоличествоПриход, 0) КАК Приход,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="5FDA1EA7" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ЕСТЬNULL(ОстаткиНаСкладахОбороты.КоличествоРасход, 0) КАК Расход,</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4DD6DAE3" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ВЫБОР</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="469817B9" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>КОГДА ИсторияЦенСрезПоследних.Цена ЕСТЬ NULL</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="53D2E534" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>И ЕСТЬNULL(ОстаткиНаСкладахОбороты.КоличествоПриход, 0) = 0</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="5CAFE34A" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>И ЕСТЬNULL(ОстаткиНаСкладахОбороты.КоличествоРасход, 0) = 0</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="62AF8132" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ТОГДА "Нет цены и вне учета"</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="01FC49EA" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>КОГДА ИсторияЦенСрезПоследних.Цена ЕСТЬ NULL</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="46AC34F4" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ТОГДА "Не установлена цена"</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="57784F28" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИНАЧЕ "Вне учета (нет движений)"</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="3D818C32" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>КОНЕЦ КАК Статус</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="2DEC2BC3" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ИЗ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="5857AA43" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>Справочник.Номенклатура КАК СпрНоменклатура</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="362B9EB0" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ПОЛНОЕ СОЕДИНЕНИЕ РегистрСведений.ИсторияЦен.СрезПоследних КАК ИсторияЦенСрезПоследних</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="42739151" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ПО СпрНоменклатура.Ссылка = ИсторияЦенСрезПоследних.Номенклатура</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="669A9FEC" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:lastRenderedPageBreak/>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ПОЛНОЕ СОЕДИНЕНИЕ РегистрНакопления.ОстаткиНаСкладах.Обороты КАК ОстаткиНаСкладахОбороты</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="54F61639" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ПО СпрНоменклатура.Ссылка = ОстаткиНаСкладахОбороты.Номенклатура</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="7FBF5B59" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:t>ГДЕ</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="6B2072F2" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>(ИсторияЦенСрезПоследних.Цена ЕСТЬ NULL</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="56E69371" w14:textId="77777777" w:rsidR="00D144DD" w:rsidRPr="00D144DD" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>ИЛИ (ЕСТЬNULL(ОстаткиНаСкладахОбороты.КоличествоПриход, 0) = 0</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="6CEC0E2E" w14:textId="66B334AF" w:rsidR="00D144DD" w:rsidRPr="00B527EB" w:rsidRDefault="00D144DD" w:rsidP="00D144DD">
+            <w:pPr>
+              <w:spacing w:after="0"/>
+              <w:jc w:val="left"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:szCs w:val="28"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+            </w:r>
+            <w:r w:rsidRPr="00D144DD">
+              <w:rPr>
+                <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/>
+                <w:sz w:val="22"/>
+              </w:rPr>
+              <w:tab/>
+              <w:t>И ЕСТЬNULL(ОстаткиНаСкладахОбороты.КоличествоРасход, 0) = 0))</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="5DA34941" w14:textId="77777777" w:rsidR="0064732B" w:rsidRDefault="00D144DD" w:rsidP="0064732B">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:t>Листинг 1.</w:t>
+      </w:r>
+      <w:r w:rsidR="0064732B">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>4</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> –</w:t>
+      </w:r>
+      <w:r w:rsidRPr="001D3008">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="0064732B" w:rsidRPr="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Запрос с полным соединением и оператором выбора</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="45529CFF" w14:textId="394E21A3" w:rsidR="00C85537" w:rsidRPr="0064732B" w:rsidRDefault="00611786" w:rsidP="0064732B">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="0008153B">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="056D4D80" wp14:editId="4D42CE76">
+            <wp:extent cx="5940425" cy="3016885"/>
+            <wp:effectExtent l="0" t="0" r="3175" b="0"/>
+            <wp:docPr id="1227233182" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1227233182" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId15"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5940425" cy="3016885"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="22FA343D" w14:textId="682DD7CE" w:rsidR="00D144DD" w:rsidRPr="001741A9" w:rsidRDefault="00C85537" w:rsidP="00D144DD">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="001741A9">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Рисунок 1.8 — Настройка запроса отчёта «Товары без цены и вне учёта»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="5E037DC9" w14:textId="61263DA9" w:rsidR="00C85537" w:rsidRDefault="00C85537" w:rsidP="00C85537">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00C85537">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Результаты тестирования всех трёх отчётов в режиме «1С:Предприятие» представлены на рисунках 1.9–1.11. Отчёт «Прайс лист общий» вывел товары с ценами и общим итогом 90 шт. Отчёт «Дефицитные товары» выявил отрицательный остаток по позиции «ручка»</w:t>
+      </w:r>
+      <w:r w:rsidR="00AB7CAB">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidRPr="00C85537">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>и товары без учётных записей. Отчёт «Товары без цены и вне учёта» корректно определил статусы для каждой проблемной позиции.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="17D2AD9A" w14:textId="4A20E99B" w:rsidR="000D7C67" w:rsidRDefault="000D7C67" w:rsidP="000D7C67">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00006E37">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="6BAEBC4B" wp14:editId="297A730C">
+            <wp:extent cx="3867690" cy="3267531"/>
+            <wp:effectExtent l="0" t="0" r="0" b="9525"/>
+            <wp:docPr id="981643351" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="981643351" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId16"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="3867690" cy="3267531"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0A7853FC" w14:textId="7D2D5E85" w:rsidR="00C85537" w:rsidRPr="00AB7CAB" w:rsidRDefault="00C85537" w:rsidP="00AB7CAB">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00AB7CAB">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Рисунок 1.9 — Сформированный отчёт «Прайс лист общий»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="7F6CB0F3" w14:textId="5C9BE1FF" w:rsidR="00C85537" w:rsidRDefault="000D7C67" w:rsidP="000D7C67">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00A92B41">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="6339DBDC" wp14:editId="3DB47A29">
+            <wp:extent cx="3905795" cy="2695951"/>
+            <wp:effectExtent l="0" t="0" r="0" b="9525"/>
+            <wp:docPr id="1473765328" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="1473765328" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId17"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="3905795" cy="2695951"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="072BF2A2" w14:textId="53D252D1" w:rsidR="00C85537" w:rsidRPr="00AB7CAB" w:rsidRDefault="00C85537" w:rsidP="00AB7CAB">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00AB7CAB">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Рисунок 1.10 — Сформированный отчёт «Дефицитные товары»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6CB30B64" w14:textId="17274467" w:rsidR="00C85537" w:rsidRDefault="000D7C67" w:rsidP="000D7C67">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:i/>
+          <w:iCs/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="007D404F">
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <w:lastRenderedPageBreak/>
+        <w:drawing>
+          <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="5877E401" wp14:editId="0A72EA3C">
+            <wp:extent cx="5940425" cy="2327275"/>
+            <wp:effectExtent l="0" t="0" r="3175" b="0"/>
+            <wp:docPr id="948157288" name="Рисунок 1"/>
+            <wp:cNvGraphicFramePr>
+              <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+            </wp:cNvGraphicFramePr>
+            <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+              <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                  <pic:nvPicPr>
+                    <pic:cNvPr id="948157288" name=""/>
+                    <pic:cNvPicPr/>
+                  </pic:nvPicPr>
+                  <pic:blipFill>
+                    <a:blip r:embed="rId18"/>
+                    <a:stretch>
+                      <a:fillRect/>
+                    </a:stretch>
+                  </pic:blipFill>
+                  <pic:spPr>
+                    <a:xfrm>
+                      <a:off x="0" y="0"/>
+                      <a:ext cx="5940425" cy="2327275"/>
+                    </a:xfrm>
+                    <a:prstGeom prst="rect">
+                      <a:avLst/>
+                    </a:prstGeom>
+                  </pic:spPr>
+                </pic:pic>
+              </a:graphicData>
+            </a:graphic>
+          </wp:inline>
+        </w:drawing>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="370D3696" w14:textId="45A09163" w:rsidR="00C85537" w:rsidRDefault="00C85537" w:rsidP="00AB7CAB">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00AB7CAB">
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+        <w:t>Рисунок 1.11 — Сформированный отчёт «Товары без цены и вне учёта»</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="6ED440ED" w14:textId="180F4F95" w:rsidR="00BA0260" w:rsidRDefault="00BA0260" w:rsidP="00BA0260">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:ind w:firstLine="708"/>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Таким образом, п</w:t>
+      </w:r>
+      <w:r w:rsidRPr="00C85537">
+        <w:rPr>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>олученные навыки позволяют создавать сложные аналитические выборки любой структуры для отчётов и алгоритмов в среде 1С.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="213AFBA2" w14:textId="77777777" w:rsidR="00BA0260" w:rsidRPr="00AB7CAB" w:rsidRDefault="00BA0260" w:rsidP="00BA0260">
+      <w:pPr>
+        <w:spacing w:before="280" w:after="280" w:line="240" w:lineRule="auto"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:rFonts w:cs="Times New Roman"/>
+          <w:szCs w:val="28"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="20A67889" w14:textId="77777777" w:rsidR="00153D03" w:rsidRPr="00153D03" w:rsidRDefault="00153D03" w:rsidP="00875263">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="2177669C" w14:textId="660ECD1B" w:rsidR="00681C7F" w:rsidRDefault="00B45323" w:rsidP="001D3008">
+      <w:pPr>
+        <w:spacing w:after="0"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r w:rsidRPr="00B45323">
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:br/>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="0F63CDED" w14:textId="27E67DF0" w:rsidR="00AB3D1C" w:rsidRDefault="00AB3D1C" w:rsidP="00EA58A1">
+      <w:pPr>
+        <w:pStyle w:val="af4"/>
+        <w:ind w:firstLine="708"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:snapToGrid w:val="0"/>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:bookmarkEnd w:id="0"/>
+    <w:p w14:paraId="4988A31A" w14:textId="0DEE1583" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+      <w:r>
+        <w:lastRenderedPageBreak/>
+        <w:t>Заключение</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3B1B9439" w14:textId="13185590" w:rsidR="006255D8" w:rsidRDefault="00C85537" w:rsidP="00C85537">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:ind w:firstLine="708"/>
+      </w:pPr>
+      <w:r w:rsidRPr="00C85537">
+        <w:rPr>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">В ходе выполнения лабораторной работы № 9 были изучены и практически освоены возможности специального языка запросов платформы «1С:Предприятие 8». Были отработаны навыки работы с Конструктором запросов, задания псевдонимов полей и таблиц для предотвращения неоднозначности имён, а также объединения данных из различных виртуальных таблиц регистров сведений </w:t>
+      </w:r>
+      <w:r w:rsidR="00FB00A8">
+        <w:rPr>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidRPr="00C85537">
+        <w:rPr>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>(.СрезПоследних) и регистров накопления (.Остатки, .Обороты).</w:t>
+      </w:r>
+      <w:r w:rsidRPr="00C85537">
+        <w:rPr>
+          <w:b w:val="0"/>
+          <w:bCs/>
+        </w:rPr>
+        <w:br/>
+        <w:t>Полученные навыки позволяют создавать сложные аналитические выборки любой структуры для отчётов и алгоритмов в среде 1С.</w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="3CDB71FB" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="14836352" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="20632D1A" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="232BD663" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="0F62F290" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="172399E0" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="73D3E82A" w14:textId="77777777" w:rsidR="006255D8" w:rsidRDefault="006255D8">
+      <w:pPr>
+        <w:pStyle w:val="af6"/>
+        <w:jc w:val="center"/>
+      </w:pPr>
+    </w:p>
+    <w:p w14:paraId="5DDAAF72" w14:textId="6C2815B3" w:rsidR="00FB5CC0" w:rsidRDefault="009A6B59" w:rsidP="009A6B59">
+      <w:pPr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="237"/>
+          <w:tab w:val="center" w:pos="5017"/>
+        </w:tabs>
+        <w:spacing w:after="0"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:tab/>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:lang w:eastAsia="ru-RU"/>
+        </w:rPr>
+        <w:tab/>
+      </w:r>
+    </w:p>
+    <w:sectPr w:rsidR="00FB5CC0">
+      <w:footerReference w:type="default" r:id="rId19"/>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="1138" w:right="562" w:bottom="851" w:left="1310" w:header="708" w:footer="708" w:gutter="0"/>
+      <w:cols w:space="708"/>
+      <w:titlePg/>
+      <w:docGrid w:linePitch="381"/>
+    </w:sectPr>
+  </w:body>
+</w:document>
