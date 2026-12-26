@@ -1,0 +1,13 @@
+void function foo(char ch, string str, uint number)
+{
+	var uint ui;
+
+	return;
+}
+
+main
+{
+	var string str;
+	str = foo('d' , "ds" );
+
+}
